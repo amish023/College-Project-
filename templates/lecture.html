@@ -3,12 +3,12 @@
 
 {% block content %}
 <div class="mb-4">
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-        <div class="d-flex align-items-center gap-2">
-            <a href="{{ url_for('module', module_id=lecture.module_id) }}" class="btn btn-outline-secondary btn-sm rounded-pill">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <a href="{{ url_for('module', module_id=lecture.module_id) }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
                 <i class="bi bi-arrow-left me-1"></i>Back to {{ lecture.module_name }}
             </a>
-            <a href="{{ url_for('subject_detail', subject_id=lecture.subject_id) }}" class="text-secondary small text-decoration-none">
+            <a href="{{ url_for('subject_detail', subject_id=lecture.subject_id) }}" class="text-info small text-decoration-none fw-semibold">
                 {{ lecture.subject_name }}
             </a>
         </div>
@@ -16,12 +16,12 @@
         <!-- Sibling Topic Navigation -->
         <div class="d-flex align-items-center gap-2">
             {% if prev_lecture %}
-                <a href="{{ url_for('lecture', lecture_id=prev_lecture.id) }}" class="btn btn-light btn-sm rounded-pill border" title="{{ prev_lecture.topic_name }}">
+                <a href="{{ url_for('lecture', lecture_id=prev_lecture.id) }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="{{ prev_lecture.topic_name }}">
                     <i class="bi bi-chevron-left me-1"></i>Prev Topic
                 </a>
             {% endif %}
             {% if next_lecture %}
-                <a href="{{ url_for('lecture', lecture_id=next_lecture.id) }}" class="btn btn-light btn-sm rounded-pill border" title="{{ next_lecture.topic_name }}">
+                <a href="{{ url_for('lecture', lecture_id=next_lecture.id) }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="{{ next_lecture.topic_name }}">
                     Next Topic<i class="bi bi-chevron-right ms-1"></i>
                 </a>
             {% endif %}
@@ -30,17 +30,17 @@
 
     <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge bg-primary-subtle text-primary fw-bold">{{ lecture.subject_name }}</span>
-                <span class="badge bg-light text-secondary border">Module {{ lecture.module_seq }}: {{ lecture.module_name }}</span>
-                <span class="badge bg-info-subtle text-info fw-semibold">Topic Lecture</span>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge-iris-glow">{{ lecture.subject_name }}</span>
+                <span class="badge-glass-pill">Module {{ lecture.module_seq }}: {{ lecture.module_name }}</span>
+                <span class="badge bg-info-subtle rounded-pill px-3 py-1 fw-semibold">Topic Lecture</span>
             </div>
-            <h1 class="h3 fw-bold text-dark mb-0">{{ lecture.topic_name or lecture.title }}</h1>
+            <h1 class="h3 fw-bold text-white mb-0">{{ lecture.topic_name or lecture.title }}</h1>
         </div>
 
         <!-- Completion status & action -->
         <div class="d-flex align-items-center gap-2">
-            <button id="complete-lecture-btn" class="btn {% if lecture.watch_status == 'COMPLETED' %}btn-success{% else %}btn-secondary{% endif %} rounded-pill px-4 fw-semibold" {% if lecture.watch_status == 'COMPLETED' or lecture.watch_progress < 90.0 %}disabled{% endif %}>
+            <button id="complete-lecture-btn" class="btn {% if lecture.watch_status == 'COMPLETED' %}btn-success{% else %}btn-outline-secondary{% endif %} rounded-pill px-4 fw-semibold" {% if lecture.watch_status == 'COMPLETED' or lecture.watch_progress < 90.0 %}disabled{% endif %}>
                 {% if lecture.watch_status == 'COMPLETED' %}
                     <i class="bi bi-check-circle-fill me-2"></i>Completed ✅
                 {% else %}
@@ -59,35 +59,35 @@
         </div>
 
         <!-- Watch Progress Bar -->
-        <div class="card card-modern p-3">
+        <div class="glass-card p-3">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="small fw-bold text-secondary">
-                    <i class="bi bi-eye-fill me-1 text-primary"></i>Topic Lecture Watch Progress
+                    <i class="bi bi-eye-fill me-1 text-info"></i>Topic Lecture Watch Progress
                 </span>
-                <span id="lecture-progress-text" class="small fw-bold text-primary">{{ lecture.watch_progress }}%</span>
+                <span id="lecture-progress-text" class="small fw-bold text-info">{{ lecture.watch_progress }}%</span>
             </div>
             <div class="progress-bar-custom">
                 <div id="lecture-progress-bar" class="progress-bar-fill" style="width: {{ lecture.watch_progress }}%;"></div>
             </div>
             <small class="text-muted mt-2 d-block" style="font-size: 0.76rem;">
-                <i class="bi bi-shield-lock me-1"></i>Playback is tracked continuously. You must watch at least 90% to mark this topic complete and unlock assessments.
+                <i class="bi bi-shield-lock me-1"></i>Playback is tracked continuously. Watch at least 90% to mark this topic complete and unlock assessments.
             </small>
         </div>
     </div>
 
     <!-- Side Panel: Module Topics Playlist & Assignment Status -->
-    <div class="col-lg-4">
+    <div class="col-lg-4 d-flex flex-column gap-3">
         <!-- Module Topics Navigation List -->
-        <div class="card card-modern p-3 mb-3">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-list-ol text-primary me-2"></i>Module Topics</h6>
-                <span class="badge bg-light text-secondary border small">{{ sibling_lectures|length }} Topics</span>
+        <div class="glass-card p-3">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-list-ol text-primary me-2"></i>Module Topics</h6>
+                <span class="badge-glass-pill py-1 px-2">{{ sibling_lectures|length }} Topics</span>
             </div>
-            <div class="list-group list-group-flush small" style="max-height: 220px; overflow-y: auto;">
+            <div class="list-group list-group-flush small" style="max-height: 230px; overflow-y: auto;">
                 {% for sl in sibling_lectures %}
-                <a href="{{ url_for('lecture', lecture_id=sl.id) }}" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between p-2 rounded-2 mb-1 {% if sl.id == lecture.id %}bg-primary-subtle fw-bold text-primary border-primary{% endif %}">
+                <a href="{{ url_for('lecture', lecture_id=sl.id) }}" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between p-2 rounded-3 mb-1 {% if sl.id == lecture.id %}bg-primary-subtle fw-bold text-white border{% endif %}">
                     <span class="text-truncate me-2">
-                        <i class="bi bi-play-circle me-1 {% if sl.id == lecture.id %}text-primary{% else %}text-muted{% endif %}"></i>
+                        <i class="bi bi-play-circle me-1 {% if sl.id == lecture.id %}text-info{% else %}text-muted{% endif %}"></i>
                         {{ sl.topic_name or sl.title }}
                     </span>
                     {% if sl.watch_status == 'COMPLETED' %}
@@ -98,30 +98,30 @@
             </div>
         </div>
 
-        <div class="card card-modern p-4">
-            <h5 class="fw-bold mb-3 text-dark"><i class="bi bi-journal-text text-primary me-2"></i>Assessment Status</h5>
-            
+        <div class="glass-card p-4 flex-grow-1">
+            <h5 class="fw-bold mb-3 text-white"><i class="bi bi-journal-text text-info me-2"></i>Assessment Status</h5>
+
             {% if assignment %}
-                <div class="p-3 rounded-3 mb-3 {% if assignment_unlocked %}bg-success bg-opacity-10 border border-success border-opacity-25{% else %}bg-warning bg-opacity-10 border border-warning border-opacity-25{% endif %}">
+                <div class="p-3 rounded-4 mb-3" style="{% if assignment_unlocked %}background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);{% else %}background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3);{% endif %}">
                     {% if assignment_unlocked %}
                         <div class="text-success fw-bold mb-1">
                             <i class="bi bi-unlock-fill me-1"></i>UNLOCKED ✅
                         </div>
                         <p class="small text-secondary mb-3">Module assessment is available. Ready to evaluate your conceptual mastery?</p>
-                        <a href="{{ url_for('assignment', assignment_id=assignment.id) }}" class="btn btn-success w-100 rounded-pill fw-semibold shadow-sm">
+                        <a href="{{ url_for('assignment', assignment_id=assignment.id) }}" class="btn btn-iris-white w-100 py-2 fw-semibold">
                             <i class="bi bi-pencil-square me-1"></i>Take Assessment Now
                         </a>
                     {% else %}
-                        <div class="text-danger fw-bold mb-1">
+                        <div class="text-warning fw-bold mb-1">
                             <i class="bi bi-lock-fill me-1"></i>LOCKED 🔒
                         </div>
-                        <p class="small text-muted mb-0">The assessment unlocks automatically once this video reaches 90% completion on server tracking.</p>
+                        <p class="small text-secondary mb-0">The assessment unlocks automatically once this video reaches 90% completion on server tracking.</p>
                     {% endif %}
                 </div>
             {% endif %}
 
-            <div class="p-3 bg-light rounded-3 border">
-                <div class="small fw-semibold text-dark mb-1">Adaptive Learning Flow:</div>
+            <div class="glass-subtile p-3">
+                <div class="small fw-semibold text-white mb-1">Adaptive Learning Flow:</div>
                 <div class="small text-muted">1. Watch Topic Lecture &rarr; 2. Review Notes &rarr; 3. Take Assessment &rarr; 4. Update Topic Mastery</div>
             </div>
         </div>
@@ -129,7 +129,7 @@
 </div>
 
 <!-- Tabs: Transcript, AI Summary, Key Concepts, Revision Notes -->
-<div class="card card-modern p-4">
+<div class="glass-card p-4">
     <ul class="nav nav-tabs mb-4" id="lectureTab" role="tablist">
         <li class="nav-item">
             <button class="nav-link active fw-semibold" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary" type="button">
@@ -138,7 +138,7 @@
         </li>
         <li class="nav-item">
             <button class="nav-link fw-semibold" id="concepts-tab" data-bs-toggle="tab" data-bs-target="#concepts" type="button">
-                <i class="bi bi-diagram-3-fill text-indigo me-1"></i>Key Concepts
+                <i class="bi bi-diagram-3-fill text-info me-1"></i>Key Concepts
             </button>
         </li>
         <li class="nav-item">
@@ -161,40 +161,40 @@
     <div class="tab-content" id="lectureTabContent">
         <!-- 1. AI Summary -->
         <div class="tab-pane fade show active" id="summary">
-            <h5 class="fw-bold mb-3 text-dark">Topic Executive Summary</h5>
-            <div class="p-3 bg-light rounded-3 border text-secondary leading-relaxed">
+            <h5 class="fw-bold mb-3 text-white">Topic Executive Summary</h5>
+            <div class="glass-subtile p-3 text-secondary" style="line-height: 1.7;">
                 {{ notes.summary if notes else 'AI Summary generation is processing for this topic lecture.' }}
             </div>
         </div>
 
         <!-- 2. Key Concepts -->
         <div class="tab-pane fade" id="concepts">
-            <h5 class="fw-bold mb-3 text-dark">Core Theoretical Concepts</h5>
-            <div class="p-3 bg-light rounded-3 border text-secondary" style="white-space: pre-line;">
+            <h5 class="fw-bold mb-3 text-white">Core Theoretical Concepts</h5>
+            <div class="glass-subtile p-3 text-secondary" style="white-space: pre-line; line-height: 1.7;">
                 {{ notes.key_concepts if notes else 'Key concepts available upon lecture analysis.' }}
             </div>
         </div>
 
         <!-- 3. Revision Notes -->
         <div class="tab-pane fade" id="notes">
-            <h5 class="fw-bold mb-3 text-dark">Quick Revision Points</h5>
-            <div class="p-3 bg-light rounded-3 border text-secondary" style="white-space: pre-line;">
+            <h5 class="fw-bold mb-3 text-white">Quick Revision Points</h5>
+            <div class="glass-subtile p-3 text-secondary" style="white-space: pre-line; line-height: 1.7;">
                 {{ notes.revision_notes if notes else 'Revision notes available upon lecture analysis.' }}
             </div>
         </div>
 
         <!-- 4. Possible Questions -->
         <div class="tab-pane fade" id="questions">
-            <h5 class="fw-bold mb-3 text-dark">Probable Exam & Assessment Inquiries</h5>
-            <div class="p-3 bg-light rounded-3 border text-secondary" style="white-space: pre-line;">
+            <h5 class="fw-bold mb-3 text-white">Probable Exam & Assessment Inquiries</h5>
+            <div class="glass-subtile p-3 text-secondary" style="white-space: pre-line; line-height: 1.7;">
                 {{ notes.possible_questions if notes else 'Questions bank available upon lecture analysis.' }}
             </div>
         </div>
 
         <!-- 5. Transcript -->
         <div class="tab-pane fade" id="transcript">
-            <h5 class="fw-bold mb-3 text-dark">Topic Audio Transcript</h5>
-            <div class="p-3 bg-light rounded-3 border text-secondary small" style="max-height: 400px; overflow-y: auto;">
+            <h5 class="fw-bold mb-3 text-white">Topic Audio Transcript</h5>
+            <div class="glass-subtile p-3 text-secondary small" style="max-height: 400px; overflow-y: auto; line-height: 1.7;">
                 {{ transcript.transcript_text if transcript else 'No transcript recorded for this lecture video.' }}
             </div>
         </div>

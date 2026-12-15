@@ -2,108 +2,269 @@
 {% block title %}Personalised Learning — Student Dashboard{% endblock %}
 
 {% block content %}
-<!-- Top Welcome Banner -->
-<div class="top-banner mb-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+{% set avg_score = (attempt_stats.avg_score or 0)|float %}
+{% set avg_acc = (attempt_stats.avg_accuracy or 0)|float %}
+{% set score_offset = 251.2 - (251.2 * ([avg_score, 100]|min) / 100.0) %}
+{% set acc_offset = 251.2 - (251.2 * ([avg_acc, 100]|min) / 100.0) %}
+{% set logged_hrs = (study_hours_data.total_hours or 0)|float %}
+{% set target_hrs = (pref.hours_per_week or 10)|float %}
+{% set hrs_pct = [((logged_hrs / target_hrs) * 100) if target_hrs > 0 else 0, 100]|min %}
+
+<!-- Top Greeting & Milestone Bar -->
+<div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-end gap-3 mb-4">
+    <div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="badge-glass-pill">
+                <i class="bi bi-mortarboard-fill text-primary"></i> Semester {{ student.current_semester }}
+            </span>
+            <span class="badge-glass-pill">
+                <i class="bi bi-sparkles text-info"></i> {{ pref.learning_style }} Style
+            </span>
+        </div>
+        <h1 class="greeting-text">{{ student_greeting }}</h1>
+        <p class="text-muted mb-0">Your AI-driven adaptive study path and mastery telemetry are synced.</p>
+    </div>
+
+    <div class="glass-card py-2 px-4 d-flex align-items-center gap-3" style="border-radius: 18px;">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge bg-light text-primary fw-bold px-3 py-1 rounded-pill">Semester {{ student.current_semester }}</span>
-                <span class="badge bg-white bg-opacity-25 text-white px-3 py-1 rounded-pill">{{ pref.learning_style }} Style</span>
-            </div>
-            <h1 class="greeting-text">{{ student_greeting }}</h1>
-            <p class="mb-0 text-white-50 fs-6">Ready to continue learning? Your adaptive study plan is active.</p>
+            <div class="metric-label" style="font-size: 0.68rem;">Target Milestone</div>
+            <div class="fw-bold text-white" style="font-size: 0.95rem;">{{ pref.learning_goal }}</div>
         </div>
-        <div class="bg-white bg-opacity-10 p-3 rounded-4 backdrop-blur text-end" style="min-width: 220px;">
-            <div class="small text-white-50 text-uppercase fw-semibold">Target Milestone</div>
-            <div class="fw-bold fs-5 text-white mb-1">{{ pref.learning_goal }}</div>
-            <div class="small text-warning fw-semibold">
-                <i class="bi bi-clock-history me-1"></i>{{ days_remaining }} days remaining ({{ pref.target_date }})
+        <div class="vr opacity-25"></div>
+        <div class="text-end text-nowrap">
+            <div class="fw-bold text-warning" style="font-size: 0.92rem;">
+                <i class="bi bi-clock-history me-1"></i>{{ days_remaining }} days left
             </div>
+            <div class="text-muted" style="font-size: 0.72rem;">Due {{ pref.target_date }}</div>
         </div>
     </div>
 </div>
 
-<!-- 4 Performance Metric Cards -->
-<div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">
-        <div class="card-modern metric-card">
-            <div>
-                <span class="metric-label">Average Performance</span>
-                <div class="metric-value text-primary">{{ attempt_stats.avg_score or '0.0' }}%</div>
-            </div>
-            <div class="metric-sub">
-                <i class="bi bi-bullseye text-primary me-1"></i>{{ attempt_stats.avg_accuracy or '0.0' }}% avg. accuracy
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-lg-3">
-        <div class="card-modern metric-card">
-            <div>
-                <span class="metric-label">Study Time</span>
-                <div class="metric-value text-info">{{ study_hours_data.total_hours or '0.0' }} <span class="fs-5 fw-normal text-muted">hrs</span></div>
-            </div>
-            <div class="metric-sub">
-                <i class="bi bi-clock text-info me-1"></i>{{ pref.hours_per_week }}h/week goal
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-lg-3">
-        <div class="card-modern metric-card">
-            <div>
-                <span class="metric-label">Lectures Completed</span>
-                <div class="metric-value text-success">{{ lecture_stats.completed_lectures or 0 }}</div>
-            </div>
-            <div class="metric-sub">
-                <i class="bi bi-play-circle-fill text-success me-1"></i>Verified video study
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-lg-3">
-        <div class="card-modern metric-card">
-            <div>
-                <span class="metric-label">Adaptive Assessments</span>
-                <div class="metric-value text-warning">{{ attempt_stats.total_attempts or 0 }}</div>
-            </div>
-            <div class="metric-sub">
-                <i class="bi bi-journal-check text-warning me-1"></i>Historical attempts
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Recommendations & To-Do Sections -->
+<!-- Option 1B Bento Hero Grid -->
 <div class="row g-4 mb-4">
-    <!-- Today's Priority Recommendations -->
+    <!-- Left Column (6 cols): AI Learning Path Hero Card -->
+    <div class="col-lg-6">
+        <div class="glass-hero-iris h-100 d-flex flex-column justify-content-between">
+            {% set top_rec = recommendations[0] if recommendations else None %}
+            <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                    <span class="badge-iris-glow">
+                        <i class="bi bi-stars"></i> Highly Recommended
+                    </span>
+                    <span class="badge-glass-pill">
+                        {% if top_rec %}
+                            Next Focus: {{ top_rec.subject_name }} &bull; {{ top_rec.topic_name }}
+                        {% else %}
+                            Next Focus: Explore Enrolled Subjects
+                        {% endif %}
+                    </span>
+                </div>
+
+                <h2 class="fw-bold text-white mb-3" style="font-size: 1.75rem; letter-spacing: -0.02em;">
+                    AI Learning Path Recommendations
+                </h2>
+
+                {% if top_rec %}
+                    <p class="text-secondary mb-3" style="font-size: 0.96rem; line-height: 1.6;">
+                        <strong class="text-white">{{ top_rec.activity }}</strong> — {{ top_rec.reason }}
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="badge {% if top_rec.priority == 'HIGH' %}badge-priority-high{% elif top_rec.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}">
+                            {{ top_rec.priority }} PRIORITY
+                        </span>
+                        <span class="badge-glass-pill">
+                            <i class="bi bi-clock"></i> {{ top_rec.duration }} mins suggested
+                        </span>
+                    </div>
+                {% else %}
+                    <p class="text-secondary mb-4" style="font-size: 0.96rem; line-height: 1.6;">
+                        Your ML mastery model is standing by. Watch your topic-wise lectures and complete an adaptive module assessment to unlock personalized weak-topic diagnostics.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+                <a href="{{ url_for('subjects') }}" class="btn btn-iris-white">
+                    Start Learning
+                </a>
+                <a href="{{ url_for('recommendations') }}" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+                    View All Insights <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Middle Column (3 cols): Circular Topic Mastery Gauges + Segmented Weekly Progress -->
+    <div class="col-md-6 col-lg-3 d-flex flex-column gap-4">
+        <!-- Circular Topic Mastery Card -->
+        <div class="glass-card flex-fill d-flex flex-column justify-content-between">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="fw-bold text-white mb-0">Topic Mastery</h6>
+                <span class="text-muted small">ML Engine</span>
+            </div>
+
+            <!-- Shared SVG Gradient -->
+            <svg width="0" height="0" class="position-absolute">
+                <defs>
+                    <linearGradient id="irisRingGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#a855f7" />
+                        <stop offset="100%" stop-color="#38bdf8" />
+                    </linearGradient>
+                    <linearGradient id="irisRingGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6366f1" />
+                        <stop offset="100%" stop-color="#10b981" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <div class="d-flex justify-content-around align-items-center py-2">
+                <div class="text-center">
+                    <div class="iris-gauge-wrap">
+                        <svg viewBox="0 0 96 96">
+                            <circle class="iris-gauge-bg" cx="48" cy="48" r="40"></circle>
+                            <circle class="iris-gauge-fill" cx="48" cy="48" r="40"
+                                stroke="url(#irisRingGrad1)"
+                                stroke-dasharray="251.2"
+                                stroke-dashoffset="{{ '%.2f'|format(score_offset) }}"></circle>
+                        </svg>
+                        <div class="iris-gauge-value">{{ '%.0f'|format(avg_score) }}%</div>
+                    </div>
+                    <div class="small text-muted mt-2 fw-semibold">Avg. Score</div>
+                </div>
+
+                <div class="text-center">
+                    <div class="iris-gauge-wrap">
+                        <svg viewBox="0 0 96 96">
+                            <circle class="iris-gauge-bg" cx="48" cy="48" r="40"></circle>
+                            <circle class="iris-gauge-fill" cx="48" cy="48" r="40"
+                                stroke="url(#irisRingGrad2)"
+                                stroke-dasharray="251.2"
+                                stroke-dashoffset="{{ '%.2f'|format(acc_offset) }}"></circle>
+                        </svg>
+                        <div class="iris-gauge-value">{{ '%.0f'|format(avg_acc) }}%</div>
+                    </div>
+                    <div class="small text-muted mt-2 fw-semibold">Accuracy</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Study Progress Segmented Card -->
+        <div class="glass-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h6 class="fw-bold text-white mb-0">Weekly Study Progress</h6>
+                <span class="small text-info fw-bold">{{ '%.0f'|format(hrs_pct) }}%</span>
+            </div>
+            <div class="d-flex justify-content-between small text-muted mb-2">
+                <span>Logged: <strong class="text-white">{{ logged_hrs }}h</strong></span>
+                <span>Target: <strong class="text-white">{{ pref.hours_per_week }}h/wk</strong></span>
+            </div>
+            <div class="segmented-bar-wrap mb-2">
+                <div class="segmented-bar-fill" style="width: {{ [hrs_pct, 8]|max if logged_hrs > 0 else 0 }}%;"></div>
+            </div>
+            <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+                <span>0h</span>
+                <span>{{ (pref.hours_per_week / 2)|round(1) }}h</span>
+                <span>Goal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column (3 cols): Quick Counters + Today's To-Do -->
+    <div class="col-md-12 col-lg-3 d-flex flex-column gap-4">
+        <!-- Lectures & Assessments Compact Stats -->
+        <div class="glass-card">
+            <div class="row g-2 text-center">
+                <div class="col-6">
+                    <div class="glass-subtile p-3">
+                        <div class="metric-label" style="font-size: 0.68rem;">Lectures Done</div>
+                        <div class="fs-3 fw-bold text-success mt-1">{{ lecture_stats.completed_lectures or 0 }}</div>
+                        <div class="text-muted" style="font-size: 0.72rem;">Verified &ge;90%</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="glass-subtile p-3">
+                        <div class="metric-label" style="font-size: 0.68rem;">Assessments</div>
+                        <div class="fs-3 fw-bold text-warning mt-1">{{ attempt_stats.total_attempts or 0 }}</div>
+                        <div class="text-muted" style="font-size: 0.72rem;">Attempts Logged</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's To-Do Card -->
+        <div class="glass-card flex-fill d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-calendar-check text-info me-2"></i>Today's To-Do</h6>
+                <a href="{{ url_for('todo') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1" style="font-size: 0.74rem;">Manage</a>
+            </div>
+
+            {% if tasks %}
+                <div class="d-flex flex-column gap-2 flex-grow-1">
+                    {% for task in tasks[:3] %}
+                    <div class="glass-subtile p-2 px-3 d-flex align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-2 text-truncate">
+                            <form action="{{ url_for('complete_todo', task_id=task.id) }}" method="POST" class="m-0">
+                                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-link p-0 text-secondary" title="Mark Complete">
+                                    <i class="bi bi-circle"></i>
+                                </button>
+                            </form>
+                            <div class="text-truncate">
+                                <div class="fw-semibold text-white text-truncate" style="font-size: 0.84rem;">{{ task.title }}</div>
+                                <small class="text-muted" style="font-size: 0.72rem;">{{ task.duration }}m &bull; {{ task.due_date }}</small>
+                            </div>
+                        </div>
+                        <span class="badge {% if task.priority == 'HIGH' %}badge-priority-high{% elif task.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}" style="font-size: 0.65rem;">
+                            {{ task.priority }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-3 text-muted my-auto">
+                    <p class="small mb-2">No pending study tasks for today.</p>
+                    <form action="{{ url_for('generate_study_plan') }}" method="POST" class="d-inline">
+                        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">
+                            <i class="bi bi-arrow-repeat me-1"></i>Generate Plan
+                        </button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Middle Section: Priority Recommendations List & Topic Mastery Pods -->
+<div class="row g-4 mb-4">
+    <!-- Priority Recommendations -->
     <div class="col-lg-7">
-        <div class="card-modern">
+        <div class="glass-card h-100">
             <div class="d-flex align-items-center justify-content-between mb-3">
                 <div>
-                    <h5 class="fw-bold mb-1"><i class="bi bi-stars text-warning me-2"></i>Today's AI Focus Recommendation</h5>
-                    <p class="text-muted small mb-0">Prioritized by the ML topic mastery engine</p>
+                    <h5 class="fw-bold text-white mb-1"><i class="bi bi-stars text-primary me-2"></i>Today's AI Focus Queue</h5>
+                    <p class="text-muted small mb-0">Prioritized by the ML topic mastery & priority engine</p>
                 </div>
                 <a href="{{ url_for('recommendations') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">View All</a>
             </div>
 
             {% if recommendations %}
                 {% for rec in recommendations %}
-                <div class="p-3 mb-2 rounded-3 border bg-light d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                <div class="glass-subtile p-3 mb-2 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
                     <div>
-                        <div class="d-flex align-items-center gap-2 mb-1">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                             <span class="badge {% if rec.priority == 'HIGH' %}badge-priority-high{% elif rec.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}">
                                 {{ rec.priority }} PRIORITY
                             </span>
-                            <span class="fw-bold text-dark">{{ rec.subject_name }} &rarr; {{ rec.topic_name }}</span>
+                            <span class="fw-bold text-white">{{ rec.subject_name }} &rarr; {{ rec.topic_name }}</span>
                         </div>
                         <p class="text-secondary small mb-1">{{ rec.activity }}</p>
                         <div class="text-muted" style="font-size: 0.78rem;">
-                            <i class="bi bi-info-circle me-1"></i>{{ rec.reason }}
+                            <i class="bi bi-info-circle text-info me-1"></i>{{ rec.reason }}
                         </div>
                     </div>
                     <div class="text-sm-end text-nowrap">
-                        <span class="badge bg-white text-dark border px-3 py-2 rounded-pill fw-semibold">{{ rec.duration }} mins</span>
+                        <span class="badge-glass-pill">{{ rec.duration }} mins</span>
                     </div>
                 </div>
                 {% endfor %}
@@ -116,142 +277,109 @@
         </div>
     </div>
 
-    <!-- Today's To-Do List -->
+    <!-- Topic Mastery Breakdown Pods -->
     <div class="col-lg-5">
-        <div class="card-modern">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <div>
-                    <h5 class="fw-bold mb-1"><i class="bi bi-calendar-check text-primary me-2"></i>Today's To-Do</h5>
-                    <p class="text-muted small mb-0">Daily study plan checklist</p>
-                </div>
-                <a href="{{ url_for('todo') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">Manage</a>
+        <div class="glass-card h-100 d-flex flex-column justify-content-between">
+            <div class="mb-3">
+                <h5 class="fw-bold text-white mb-1"><i class="bi bi-pie-chart-fill text-info me-2"></i>ML Topic Mastery Status</h5>
+                <p class="text-muted small mb-0">Live classification across enrolled topics</p>
             </div>
 
-            {% if tasks %}
-                <div class="list-group list-group-flush">
-                    {% for task in tasks %}
-                    <div class="list-group-item px-0 py-2 d-flex align-items-center justify-content-between border-0 border-bottom">
-                        <div class="d-flex align-items-center gap-2 text-truncate me-2">
-                            <form action="{{ url_for('complete_todo', task_id=task.id) }}" method="POST" class="m-0">
-                                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-                                <button type="submit" class="btn btn-link p-0 text-secondary" title="Mark Complete">
-                                    <i class="bi bi-circle fs-5"></i>
-                                </button>
-                            </form>
-                            <div class="text-truncate">
-                                <div class="fw-semibold text-dark text-truncate" style="font-size: 0.9rem;">{{ task.title }}</div>
-                                <small class="text-muted">{{ task.duration }} mins &bull; Due {{ task.due_date }}</small>
-                            </div>
-                        </div>
-                        <span class="badge {% if task.priority == 'HIGH' %}badge-priority-high{% elif task.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}">
-                            {{ task.priority }}
-                        </span>
+            <div class="d-flex flex-column gap-3">
+                <!-- Strong -->
+                <div class="p-3 rounded-4" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold text-success small text-uppercase">Strong Mastery</span>
+                        <span class="badge bg-success rounded-pill">{{ strong_topics|length }}</span>
                     </div>
-                    {% endfor %}
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for t in strong_topics[:4] %}
+                            <span class="badge-glass-pill py-1 px-2" style="font-size: 0.73rem;">{{ t.topic_name }}</span>
+                        {% else %}
+                            <span class="text-muted small">No strong topics recorded yet.</span>
+                        {% endfor %}
+                    </div>
                 </div>
-            {% else %}
-                <div class="text-center py-4 text-muted">
-                    <p class="mb-2">No pending study tasks for today.</p>
-                    <a href="{{ url_for('generate_study_plan') }}" class="btn btn-sm btn-primary rounded-pill">
-                        <i class="bi bi-arrow-repeat me-1"></i>Generate Tasks
-                    </a>
-                </div>
-            {% endif %}
-        </div>
-    </div>
-</div>
 
-<!-- Topic Mastery Status -->
-<div class="card-modern mb-4">
-    <h5 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Topic Mastery Overview (ML Evaluated)</h5>
-    <div class="row g-3">
-        <div class="col-md-4">
-            <div class="p-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="fw-bold text-success">STRONG MASTERY</span>
-                    <span class="badge bg-success rounded-pill">{{ strong_topics|length }}</span>
+                <!-- Moderate -->
+                <div class="p-3 rounded-4" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold text-warning small text-uppercase">Moderate Mastery</span>
+                        <span class="badge bg-warning text-dark rounded-pill">{{ moderate_topics|length }}</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for t in moderate_topics[:4] %}
+                            <span class="badge-glass-pill py-1 px-2" style="font-size: 0.73rem;">{{ t.topic_name }}</span>
+                        {% else %}
+                            <span class="text-muted small">No moderate topics recorded.</span>
+                        {% endfor %}
+                    </div>
                 </div>
-                <div class="small text-secondary">
-                    {% for t in strong_topics[:4] %}
-                        <span class="badge bg-white text-dark border me-1 mb-1">{{ t.topic_name }}</span>
-                    {% else %}
-                        <span class="text-muted">No strong topics recorded yet.</span>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="p-3 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="fw-bold text-warning-emphasis">MODERATE MASTERY</span>
-                    <span class="badge bg-warning rounded-pill">{{ moderate_topics|length }}</span>
-                </div>
-                <div class="small text-secondary">
-                    {% for t in moderate_topics[:4] %}
-                        <span class="badge bg-white text-dark border me-1 mb-1">{{ t.topic_name }}</span>
-                    {% else %}
-                        <span class="text-muted">No moderate topics recorded.</span>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="p-3 rounded-3 bg-danger bg-opacity-10 border border-danger border-opacity-25">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="fw-bold text-danger">WEAK / FOCUS REQUIRED</span>
-                    <span class="badge bg-danger rounded-pill">{{ weak_topics|length }}</span>
-                </div>
-                <div class="small text-secondary">
-                    {% for t in weak_topics[:4] %}
-                        <span class="badge bg-white text-danger border border-danger me-1 mb-1">{{ t.topic_name }}</span>
-                    {% else %}
-                        <span class="text-muted">Great job! No weak topics detected.</span>
-                    {% endfor %}
+                <!-- Weak -->
+                <div class="p-3 rounded-4" style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.25);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold text-danger small text-uppercase">Weak / Focus Required</span>
+                        <span class="badge bg-danger rounded-pill">{{ weak_topics|length }}</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for t in weak_topics[:4] %}
+                            <span class="badge badge-priority-high py-1 px-2" style="font-size: 0.73rem;">{{ t.topic_name }}</span>
+                        {% else %}
+                            <span class="text-muted small">Great job! No weak topics detected.</span>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- 4 Chart.js Visualizations (Section 37) -->
-<div class="row g-4 mb-4">
-    <!-- Chart 1: Performance Trend -->
+<!-- Learning Analytics Overview (4 Chart.js Visualizations) -->
+<div class="row g-4 mb-2">
     <div class="col-lg-6">
-        <div class="card-modern">
-            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-graph-up text-primary me-2"></i>Performance Trend (Recent Attempts)</h6>
-            <div style="height: 250px;">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-graph-up text-primary me-2"></i>Learning Analytics Overview</h6>
+                <span class="badge-glass-pill" style="font-size: 0.72rem;">Recent Attempts</span>
+            </div>
+            <div style="height: 255px;">
                 <canvas id="performanceTrendChart"></canvas>
             </div>
         </div>
     </div>
 
-    <!-- Chart 2: Subject Performance -->
     <div class="col-lg-6">
-        <div class="card-modern">
-            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-bar-chart-fill text-indigo me-2"></i>Subject-Wise Performance (%)</h6>
-            <div style="height: 250px;">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-bar-chart-fill text-info me-2"></i>Subject-Wise Performance (%)</h6>
+                <span class="badge-glass-pill" style="font-size: 0.72rem;">Accuracy</span>
+            </div>
+            <div style="height: 255px;">
                 <canvas id="subjectPerformanceChart"></canvas>
             </div>
         </div>
     </div>
 
-    <!-- Chart 3: Topic Mastery Breakdown -->
     <div class="col-lg-6">
-        <div class="card-modern">
-            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-pie-chart text-success me-2"></i>ML Topic Mastery Distribution</h6>
-            <div style="height: 250px;">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-pie-chart text-success me-2"></i>ML Topic Mastery Distribution</h6>
+                <span class="badge-glass-pill" style="font-size: 0.72rem;">Classification</span>
+            </div>
+            <div style="height: 255px;">
                 <canvas id="topicMasteryChart"></canvas>
             </div>
         </div>
     </div>
 
-    <!-- Chart 4: Weekly Study Hours -->
     <div class="col-lg-6">
-        <div class="card-modern">
-            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-clock-fill text-cyan me-2"></i>Weekly Study Distribution</h6>
-            <div style="height: 250px;">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-clock-fill text-cyan me-2"></i>Weekly Study Distribution</h6>
+                <span class="badge-glass-pill" style="font-size: 0.72rem;">Hours / Day</span>
+            </div>
+            <div style="height: 255px;">
                 <canvas id="weeklyStudyHoursChart"></canvas>
             </div>
         </div>

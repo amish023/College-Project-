@@ -3,22 +3,22 @@
 
 {% block content %}
 <div class="mb-4">
-    <a href="{{ url_for('subjects') }}" class="btn btn-outline-secondary btn-sm rounded-pill mb-3">
+    <a href="{{ url_for('subjects') }}" class="btn btn-outline-secondary btn-sm rounded-pill mb-3 px-3">
         <i class="bi bi-arrow-left me-1"></i>Back to My Subjects
     </a>
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <h1 class="h2 fw-bold text-dark mb-0">{{ subject.name }}</h1>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h1 class="h2 fw-bold text-white mb-0">{{ subject.name }}</h1>
                 {% if subject.code %}
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill">{{ subject.code }}</span>
+                    <span class="badge-iris-glow">{{ subject.code }}</span>
                 {% endif %}
             </div>
             <p class="text-secondary small mb-0">{{ subject.description }}</p>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-semibold shadow-sm">
-                <i class="bi bi-collection-play me-1 text-primary"></i>{{ modules|length }} Modules
+            <span class="badge-glass-pill px-3 py-2">
+                <i class="bi bi-collection-play me-1 text-info"></i>{{ modules|length }} Modules
             </span>
         </div>
     </div>
@@ -28,38 +28,38 @@
 <div class="row g-4">
     {% for m in modules %}
     <div class="col-12">
-        <div class="card card-modern shadow-sm border-0 overflow-hidden">
-            <div class="card-header bg-white border-bottom p-4">
+        <div class="glass-card p-0 overflow-hidden">
+            <div class="card-header p-4">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                     <div>
-                        <div class="d-flex align-items-center gap-2 mb-1">
-                            <span class="badge bg-primary px-3 py-1 rounded-pill fw-bold">Module {{ m.sequence_no }}</span>
-                            <h4 class="fw-bold text-dark mb-0">{{ m.name }}</h4>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="badge-iris-glow">Module {{ m.sequence_no }}</span>
+                            <h4 class="fw-bold text-white mb-0">{{ m.name }}</h4>
                         </div>
                         <p class="text-muted small mb-0">{{ m.description }}</p>
                     </div>
 
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex flex-wrap align-items-center gap-3">
                         <div class="text-end d-none d-md-block">
                             <small class="text-muted d-block fw-semibold">{{ m.completed_topics }} / {{ m.total_topics }} Topics Completed</small>
-                            <div class="progress-bar-custom mt-1" style="width: 140px;">
+                            <div class="progress-bar-custom mt-1" style="width: 150px;">
                                 <div class="progress-bar-fill" style="width: {{ m.watch_progress }}%;"></div>
                             </div>
                         </div>
 
                         {% if m.assignment_id %}
                             {% if m.assignment_unlocked %}
-                                <a href="{{ url_for('assignment', assignment_id=m.assignment_id) }}" class="btn btn-outline-success btn-sm rounded-pill fw-semibold px-3 shadow-sm">
+                                <a href="{{ url_for('assignment', assignment_id=m.assignment_id) }}" class="btn btn-outline-success btn-sm rounded-pill fw-semibold px-3">
                                     <i class="bi bi-unlock-fill me-1"></i>Take Assessment
                                 </a>
                             {% else %}
-                                <span class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill" title="Watch at least one topic lecture to unlock assessment">
-                                    <i class="bi bi-lock-fill me-1"></i>Assessment Locked 🔒
+                                <span class="badge-glass-pill" title="Watch at least one topic lecture to unlock assessment">
+                                    <i class="bi bi-lock-fill me-1 text-warning"></i>Assessment Locked 🔒
                                 </span>
                             {% endif %}
                         {% endif %}
 
-                        <a href="{{ url_for('module', module_id=m.id) }}" class="btn btn-light btn-sm rounded-pill px-3 border">
+                        <a href="{{ url_for('module', module_id=m.id) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
                             <i class="bi bi-folder2-open me-1"></i>Full Module
                         </a>
                     </div>
@@ -69,7 +69,7 @@
             <!-- Bifurcated Topic-Wise Lectures Table -->
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th style="width: 60px;" class="ps-4">#</th>
                             <th>Topic & Lecture Title</th>
@@ -83,19 +83,19 @@
                         <tr>
                             <td class="ps-4 fw-bold text-muted">{{ loop.index }}</td>
                             <td>
-                                <div class="fw-semibold text-dark">{{ top.topic_name }}</div>
+                                <div class="fw-semibold text-white">{{ top.topic_name }}</div>
                                 <div class="small text-muted">
                                     <i class="bi bi-youtube text-danger me-1"></i>{{ top.lecture_title or top.topic_name }}
                                 </div>
                             </td>
                             <td>
-                                <span class="badge bg-light text-secondary border px-2 py-1 rounded-pill">
-                                    <i class="bi bi-clock me-1"></i>{{ (top.duration_seconds // 60) if top.duration_seconds else 10 }} mins
+                                <span class="badge-glass-pill py-1 px-2">
+                                    <i class="bi bi-clock"></i>{{ (top.duration_seconds // 60) if top.duration_seconds else 10 }} mins
                                 </span>
                             </td>
                             <td>
                                 {% if top.watch_status == 'COMPLETED' %}
-                                    <span class="badge bg-success-subtle text-success fw-bold px-3 py-1 rounded-pill">
+                                    <span class="badge bg-success-subtle fw-bold px-3 py-1 rounded-pill">
                                         <i class="bi bi-check-circle-fill me-1"></i>Completed
                                     </span>
                                 {% elif top.watch_status == 'IN_PROGRESS' %}
@@ -103,19 +103,19 @@
                                         <div class="progress-bar-custom" style="width: 80px;">
                                             <div class="progress-bar-fill" style="width: {{ top.watch_progress }}%;"></div>
                                         </div>
-                                        <small class="text-muted fw-semibold">{{ top.watch_progress }}%</small>
+                                        <small class="text-info fw-semibold">{{ top.watch_progress }}%</small>
                                     </div>
                                 {% else %}
-                                    <span class="badge bg-light text-secondary border px-2 py-1 rounded-pill">Not Started</span>
+                                    <span class="badge-glass-pill py-1 px-2">Not Started</span>
                                 {% endif %}
                             </td>
                             <td class="text-end pe-4">
                                 {% if top.lecture_id %}
-                                    <a href="{{ url_for('lecture', lecture_id=top.lecture_id) }}" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
+                                    <a href="{{ url_for('lecture', lecture_id=top.lecture_id) }}" class="btn btn-iris-white btn-sm py-1 px-3">
                                         <i class="bi bi-play-fill me-1"></i>Watch
                                     </a>
                                 {% else %}
-                                    <button class="btn btn-light btn-sm rounded-pill px-3" disabled>No video</button>
+                                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" disabled>No video</button>
                                 {% endif %}
                             </td>
                         </tr>
@@ -131,9 +131,9 @@
     </div>
     {% else %}
     <div class="col-12">
-        <div class="card card-modern p-5 text-center text-muted">
-            <i class="bi bi-journal-x fs-1 mb-2"></i>
-            <h5>No curriculum modules recorded for this subject yet.</h5>
+        <div class="glass-card p-5 text-center text-muted">
+            <i class="bi bi-journal-x fs-1 mb-2 d-block"></i>
+            <h5 class="text-white">No curriculum modules recorded for this subject yet.</h5>
         </div>
     </div>
     {% endfor %}

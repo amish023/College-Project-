@@ -3,35 +3,36 @@
 
 {% block content %}
 <div class="mb-4">
-    <h1 class="h2 fw-bold text-dark mb-1">Student Performance Analytics</h1>
+    <span class="badge-iris-glow mb-2"><i class="bi bi-activity"></i> Telemetry & Mastery</span>
+    <h1 class="h2 fw-bold text-white mb-1">Student Performance Analytics</h1>
     <p class="text-secondary small mb-0">Multi-factor learning evidence, ML mastery assessments, and historical attempt trajectories.</p>
 </div>
 
 <!-- High-Level Overview Metrics -->
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
-        <div class="card-modern">
+        <div class="glass-card h-100">
             <span class="metric-label">Average Score</span>
             <div class="metric-value text-primary">{{ overall.avg_score or 0.0 }}%</div>
             <small class="text-muted">Assessment average</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card-modern">
+        <div class="glass-card h-100">
             <span class="metric-label">Average Accuracy</span>
             <div class="metric-value text-info">{{ overall.avg_accuracy or 0.0 }}%</div>
             <small class="text-muted">Precision rate</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card-modern">
+        <div class="glass-card h-100">
             <span class="metric-label">Total Attempts</span>
             <div class="metric-value text-warning">{{ overall.total_attempts or 0 }}</div>
             <small class="text-muted">Quizzes submitted</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card-modern">
+        <div class="glass-card h-100">
             <span class="metric-label">Active Study Time</span>
             <div class="metric-value text-success">{{ overall.total_study_hours or 0.0 }}h</div>
             <small class="text-muted">Recorded assessment hours</small>
@@ -40,12 +41,12 @@
 </div>
 
 <!-- Topic Mastery & Performance Table -->
-<div class="card card-modern shadow-sm border-0 p-4 mb-4">
-    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-cpu-fill text-primary me-2"></i>Topic Mastery & Explainable Analytics</h5>
-    
+<div class="glass-card p-4 mb-4">
+    <h5 class="fw-bold text-white mb-3"><i class="bi bi-cpu-fill text-primary me-2"></i>Topic Mastery & Explainable Analytics</h5>
+
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Subject</th>
                     <th>Topic</th>
@@ -60,10 +61,10 @@
             <tbody>
                 {% for r in rows %}
                 <tr>
-                    <td class="fw-semibold text-dark">{{ r.subject_name }}</td>
-                    <td>{{ r.topic_name }}</td>
+                    <td class="fw-semibold text-white">{{ r.subject_name }}</td>
+                    <td class="text-secondary">{{ r.topic_name }}</td>
                     <td>
-                        <span class="badge {% if r.mastery == 'STRONG' %}badge-mastery-strong{% elif r.mastery == 'MODERATE' %}badge-mastery-mod{% else %}badge-mastery-weak{% endif %}">
+                        <span class="badge rounded-pill {% if r.mastery == 'STRONG' %}badge-mastery-strong{% elif r.mastery == 'MODERATE' %}badge-mastery-mod{% else %}badge-mastery-weak{% endif %}">
                             {{ r.mastery }}
                         </span>
                     </td>
@@ -72,7 +73,7 @@
                             {{ r.priority_score }} ({{ r.priority }})
                         </span>
                     </td>
-                    <td class="fw-bold text-primary">{{ r.accuracy }}%</td>
+                    <td class="fw-bold text-info">{{ r.accuracy }}%</td>
                     <td>{{ r.attempts }}</td>
                     <td>{{ r.time_spent }} mins</td>
                     <td>
@@ -95,13 +96,13 @@
     </div>
 </div>
 
-<!-- Historical Attempts Table (Section 25: Never Overwrite History) -->
-<div class="card card-modern shadow-sm border-0 p-4">
-    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-clock-history text-secondary me-2"></i>Assessment History (Persistent Log)</h5>
-    
+<!-- Historical Attempts Table -->
+<div class="glass-card p-4">
+    <h5 class="fw-bold text-white mb-3"><i class="bi bi-clock-history text-info me-2"></i>Assessment History (Persistent Log)</h5>
+
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Attempt Date</th>
                     <th>Subject & Assessment</th>
@@ -117,7 +118,7 @@
                 <tr>
                     <td class="small text-muted">{{ att.submitted_at }}</td>
                     <td>
-                        <div class="fw-bold text-dark">{{ att.assignment_title }}</div>
+                        <div class="fw-bold text-white">{{ att.assignment_title }}</div>
                         <small class="text-muted">{{ att.subject_name }} &bull; {{ att.module_name }}</small>
                     </td>
                     <td class="fw-bold text-primary">{{ att.score }}%</td>

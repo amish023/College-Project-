@@ -38,7 +38,7 @@ function onPlayerError(e) {
     if (wrapper && !document.getElementById('yt-fallback-notice')) {
         const notice = document.createElement('div');
         notice.id = 'yt-fallback-notice';
-        notice.className = 'alert alert-light border mt-2 d-flex align-items-center justify-content-between p-2 px-3 rounded-pill';
+        notice.className = 'alert alert-info mt-2 d-flex align-items-center justify-content-between p-2 px-3 rounded-pill';
         notice.innerHTML = `<span><i class="bi bi-youtube text-danger me-2"></i>Having trouble playing in embedded mode?</span>
             <a href="https://www.youtube.com/watch?v=${window.lectureConfig.videoId}" target="_blank" class="btn btn-sm btn-outline-danger rounded-pill px-3">
                 <i class="bi bi-box-arrow-up-right me-1"></i>Watch on YouTube

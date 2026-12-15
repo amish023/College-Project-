@@ -4,10 +4,11 @@
 {% block content %}
 <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
     <div>
-        <h1 class="h2 fw-bold text-dark mb-1">Study To-Do List</h1>
+        <span class="badge-iris-glow mb-2"><i class="bi bi-list-check"></i> Task Queue</span>
+        <h1 class="h2 fw-bold text-white mb-1">Study To-Do List</h1>
         <p class="text-secondary small mb-0">Manage both AI-generated adaptive tasks and personal custom study items.</p>
     </div>
-    <button class="btn btn-primary rounded-pill px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+    <button class="btn btn-iris-white px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#addTaskModal">
         <i class="bi bi-plus-lg me-1"></i>Add Custom Task
     </button>
 </div>
@@ -15,11 +16,11 @@
 <div class="row g-4">
     <!-- Tasks Column -->
     <div class="col-lg-8">
-        <div class="card card-modern p-4">
-            <h5 class="fw-bold text-dark mb-3">All Active & Completed Tasks</h5>
+        <div class="glass-card p-4">
+            <h5 class="fw-bold text-white mb-3">All Active & Completed Tasks</h5>
 
             {% for task in tasks %}
-            <div class="task-row {% if task.status == 'COMPLETED' %}completed bg-light{% endif %}">
+            <div class="task-row {% if task.status == 'COMPLETED' %}completed{% endif %}">
                 <div class="d-flex align-items-center gap-3 text-truncate me-2">
                     <form action="{{ url_for('complete_todo', task_id=task.id) }}" method="POST" class="m-0">
                         <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
@@ -28,9 +29,9 @@
                         </button>
                     </form>
                     <div class="text-truncate">
-                        <div class="fw-bold text-dark text-truncate">{{ task.title }}</div>
+                        <div class="fw-bold text-white text-truncate">{{ task.title }}</div>
                         <small class="text-muted">
-                            <span class="badge bg-light text-secondary border me-1">{{ task.source }}</span>
+                            <span class="badge-glass-pill py-0 px-2 me-1">{{ task.source }}</span>
                             Due: {{ task.due_date }} &bull; {{ task.duration }} mins
                             {% if task.description %} &bull; {{ task.description }}{% endif %}
                         </small>
@@ -60,22 +61,22 @@
 
     <!-- Quick Tips / Sources Info -->
     <div class="col-lg-4">
-        <div class="card card-modern p-4">
-            <h6 class="fw-bold text-dark mb-2">Task Sources</h6>
+        <div class="glass-card p-4">
+            <h6 class="fw-bold text-white mb-2">Task Sources</h6>
             <p class="small text-muted mb-3">Tasks in this list originate from multiple sources across your study path:</p>
-            
+
             <div class="d-flex flex-column gap-2 small">
-                <div class="p-2 rounded bg-light border">
+                <div class="glass-subtile p-3">
                     <strong class="text-primary">AI:</strong> Dynamically scheduled study sessions for detected weak topics.
                 </div>
-                <div class="p-2 rounded bg-light border">
+                <div class="glass-subtile p-3">
                     <strong class="text-success">LECTURE:</strong> Video watch & note-taking items.
                 </div>
-                <div class="p-2 rounded bg-light border">
-                    <strong class="text-warning-emphasis">ASSIGNMENT:</strong> Adaptive quiz attempts and revisions.
+                <div class="glass-subtile p-3">
+                    <strong class="text-warning">ASSIGNMENT:</strong> Adaptive quiz attempts and revisions.
                 </div>
-                <div class="p-2 rounded bg-light border">
-                    <strong class="text-secondary">MANUAL:</strong> Custom study reminders added by you.
+                <div class="glass-subtile p-3">
+                    <strong class="text-info">MANUAL:</strong> Custom study reminders added by you.
                 </div>
             </div>
         </div>
@@ -85,44 +86,44 @@
 <!-- Modal: Add Custom Task -->
 <div class="modal fade" id="addTaskModal" tabindex="-1">
     <div class="modal-dialog">
-        <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-content rounded-4">
             <div class="modal-header border-bottom">
-                <h5 class="modal-title fw-bold">Add Custom Study Task</h5>
+                <h5 class="modal-title fw-bold text-white">Add Custom Study Task</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <form action="{{ url_for('add_todo') }}" method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                 <div class="modal-body p-4">
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small">Task Title</label>
+                        <label class="form-label fw-semibold small text-secondary">Task Title</label>
                         <input type="text" name="title" class="form-control" placeholder="e.g. Practice 10 Tree Traversal LeetCode problems" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small">Description / Notes</label>
+                        <label class="form-label fw-semibold small text-secondary">Description / Notes</label>
                         <textarea name="description" class="form-control" rows="2" placeholder="Optional details..."></textarea>
                     </div>
                     <div class="row g-3 mb-3">
                         <div class="col-6">
-                            <label class="form-label fw-semibold small">Priority</label>
+                            <label class="form-label fw-semibold small text-secondary">Priority</label>
                             <select name="priority" class="form-select">
-                                <option value="HIGH">🔴 High</option>
-                                <option value="MEDIUM" selected>🟡 Medium</option>
-                                <option value="LOW">🟢 Low</option>
+                                <option value="HIGH">High</option>
+                                <option value="MEDIUM" selected>Medium</option>
+                                <option value="LOW">Low</option>
                             </select>
                         </div>
                         <div class="col-6">
-                            <label class="form-label fw-semibold small">Duration (minutes)</label>
+                            <label class="form-label fw-semibold small text-secondary">Duration (minutes)</label>
                             <input type="number" name="duration" class="form-control" value="45" min="10" max="240">
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small">Due Date</label>
+                        <label class="form-label fw-semibold small text-secondary">Due Date</label>
                         <input type="date" name="due_date" class="form-control" value="{{ today }}" required>
                     </div>
                 </div>
                 <div class="modal-footer border-top">
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary rounded-pill px-4">Add Task</button>
+                    <button type="submit" class="btn btn-iris-white px-4">Add Task</button>
                 </div>
             </form>
         </div>
