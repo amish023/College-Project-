@@ -175,7 +175,7 @@ def initialize_student_topics(student_id):
 def index():
     if session.get('student_id'):
         return redirect(url_for('dashboard'))
-    return redirect(url_for('login'))
+    return render_template('landing.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
