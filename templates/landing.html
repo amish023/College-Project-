@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personalised Learning — AI-Based Adaptive Study Platform</title>
+    <title>Personalised Learning — Futuristic AI Adaptive Study Platform</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,156 +13,202 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
-    <!-- Dedicated Landing CSS -->
+    <!-- Dedicated Option C Landing Styles -->
     <link href="{{ url_for('static', filename='css/landing.css') }}" rel="stylesheet">
 </head>
-<body class="landing-body">
+<body>
 
-<!-- Diffused 3D Ambient Blobs -->
-<div class="landing-bg-orbs" aria-hidden="true">
-    <div class="la-orb la-orb-1"></div>
-    <div class="la-orb la-orb-2"></div>
-    <div class="la-orb la-orb-3"></div>
-</div>
+<!-- Full-Screen Futuristic Backdrop, Subtle Grid & Neural Particle Canvas -->
+<div class="fut-canvas-backdrop" aria-hidden="true"></div>
+<div class="fut-grid-overlay" aria-hidden="true"></div>
+<canvas id="neuralBgCanvas" aria-hidden="true"></canvas>
 
-<div class="landing-wrapper">
-    <!-- 1. STICKY RESPONSIVE NAVIGATION BAR -->
-    <header class="landing-nav-wrap">
-        <nav id="landingNavbar" class="landing-navbar navbar navbar-expand-lg">
+<div class="fut-page-shell">
+    <!-- 1. FLOATING DARK GLASS NAVIGATION BAR -->
+    <header class="fut-nav-header">
+        <nav id="landingNavbar" class="fut-navbar navbar navbar-expand-lg">
             <div class="container-fluid px-1">
-                <a class="la-brand" href="#hero">
-                    <span class="la-brand-icon">
-                        <i class="bi bi-stars"></i>
+                <a class="fut-brand" href="#hero">
+                    <span class="fut-brand-mark">
+                        <i class="bi bi-cpu-fill"></i>
                     </span>
                     <span>Personalised Learning</span>
                 </a>
 
-                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavCollapse" aria-controls="landingNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
-                    <i class="bi bi-list fs-3 text-dark"></i>
+                <button class="navbar-toggler fut-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavCollapse" aria-controls="landingNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list fs-4"></i>
                 </button>
 
                 <div class="collapse navbar-collapse" id="landingNavCollapse">
                     <ul class="navbar-nav mx-auto my-2 my-lg-0 align-items-lg-center gap-lg-1">
-                        <li class="nav-item"><a class="la-nav-link d-block" href="#hero">Home</a></li>
-                        <li class="nav-item"><a class="la-nav-link d-block" href="#features">Features</a></li>
-                        <li class="nav-item"><a class="la-nav-link d-block" href="#how-it-works">How It Works</a></li>
-                        <li class="nav-item"><a class="la-nav-link d-block" href="#about">About</a></li>
+                        <li class="nav-item"><a class="fut-nav-link d-block" href="#hero">Home</a></li>
+                        <li class="nav-item"><a class="fut-nav-link d-block" href="#features">Features</a></li>
+                        <li class="nav-item"><a class="fut-nav-link d-block" href="#how-it-works">How It Works</a></li>
+                        <li class="nav-item"><a class="fut-nav-link d-block" href="#about">About</a></li>
                     </ul>
-                    <div class="d-flex flex-column flex-lg-row gap-2 pt-2 pt-lg-0">
-                        <a href="{{ url_for('login') }}" class="btn btn-la-ghost btn-sm px-4 py-2">Login</a>
-                        <a href="{{ url_for('register') }}" class="btn btn-la-primary btn-sm px-4 py-2">Get Started</a>
+                    <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 pt-2 pt-lg-0">
+                        <a href="{{ url_for('login') }}" class="btn-fut-login text-center">Login</a>
+                        <a href="{{ url_for('register') }}" class="btn-fut-primary">
+                            Get Started <i class="bi bi-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- 2. HERO SECTION -->
-    <section id="hero" class="la-hero">
-        <div class="container" style="max-width: 1260px;">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-6">
-                    <div class="la-eyebrow mb-3">
-                        <i class="bi bi-cpu-fill"></i> AI-Powered Student Learning Platform
+    <!-- 2. FULL-SCREEN 100svh HERO SECTION -->
+    <section id="hero" class="hero-section">
+        <div class="fut-container">
+            <div class="hero-grid">
+                <!-- LEFT COLUMN -->
+                <div class="hero-enter">
+                    <div class="hero-label">
+                        <span class="hero-pulse-dot"></span>
+                        <span>AI-POWERED PERSONALIZED LEARNING PLATFORM</span>
                     </div>
-                    <h1 class="la-hero-title mb-4">
+
+                    <h1 class="hero-heading">
                         Learn Smarter.<br>
-                        <span class="la-gradient-text">Improve Faster.</span><br>
+                        <span class="hero-highlight">Improve Faster.</span><br>
                         Achieve More.
                     </h1>
-                    <p class="fs-5 text-secondary mb-4" style="max-width: 560px;">
-                        An AI-powered personalized learning platform that analyzes your academic performance, identifies weak topics, and generates adaptive study plans to help you achieve your learning goals.
+
+                    <p class="hero-description">
+                        An AI-powered personalized learning platform that analyzes academic performance, identifies weak topics, and generates adaptive study plans to help students achieve their learning goals.
                     </p>
-                    <div class="d-flex flex-wrap gap-3 mb-4">
-                        <a href="{{ url_for('register') }}" class="btn btn-la-primary px-4 py-3">
-                            Get Started <i class="bi bi-arrow-right ms-2"></i>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{{ url_for('register') }}" class="btn-fut-primary px-4 py-3">
+                            Get Started <i class="bi bi-arrow-right"></i>
                         </a>
-                        <a href="#features" class="btn btn-la-ghost px-4 py-3">
-                            <i class="bi bi-grid-fill me-2 text-primary"></i>Explore Features
+                        <a href="#features" class="btn-fut-secondary px-4 py-3">
+                            <i class="bi bi-grid-1x2-fill text-info"></i> Explore Features
                         </a>
                     </div>
-                    <div class="d-flex flex-wrap gap-4 small fw-semibold text-muted pt-1">
-                        <span><i class="bi bi-check-circle-fill text-primary me-1"></i>Semesters 1–8 Curriculum</span>
-                        <span><i class="bi bi-check-circle-fill text-primary me-1"></i>Scikit-Learn Mastery Model</span>
-                        <span><i class="bi bi-check-circle-fill text-primary me-1"></i>Adaptive Weekly Plans</span>
+
+                    <div class="hero-benefits-strip">
+                        <div class="hero-benefit-item">
+                            <span class="hero-benefit-icon"><i class="bi bi-bar-chart-line-fill"></i></span>
+                            <span>AI-Based Performance Analysis</span>
+                        </div>
+                        <div class="hero-benefit-item">
+                            <span class="hero-benefit-icon"><i class="bi bi-diagram-3-fill"></i></span>
+                            <span>Intelligent Topic Mastery</span>
+                        </div>
+                        <div class="hero-benefit-item">
+                            <span class="hero-benefit-icon"><i class="bi bi-calendar2-check-fill"></i></span>
+                            <span>Adaptive Weekly Study Plans</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Premium 3D Floating Student Dashboard Visual -->
-                <div class="col-lg-6">
-                    <div class="la-scene-3d">
-                        <div class="la-hero-card-3d">
-                            <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
-                                <div>
-                                    <div class="small fw-bold text-primary text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.05em;">Student Dashboard Preview</div>
-                                    <div class="fw-bold text-dark">Adaptive Mastery Telemetry &bull; Sem 5</div>
-                                </div>
-                                <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2 fw-bold">
-                                    ML Engine Active
-                                </span>
-                            </div>
+                <!-- RIGHT COLUMN: LARGE 3D FLOATING STUDENT DASHBOARD PREVIEW -->
+                <div class="hero-3d-stage hero-enter">
+                    <div class="hero-3d-glow" aria-hidden="true"></div>
 
-                            <!-- Topic Mastery Indicators -->
-                            <div class="row g-2 mb-3">
-                                <div class="col-4">
-                                    <div class="p-3 rounded-4 bg-white border text-center">
-                                        <div class="small text-muted fw-semibold" style="font-size: 0.72rem;">STRONG</div>
-                                        <div class="fs-4 fw-extrabold text-success">14</div>
-                                        <div class="text-muted" style="font-size: 0.7rem;">Topics Mastered</div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="p-3 rounded-4 bg-white border text-center">
-                                        <div class="small text-muted fw-semibold" style="font-size: 0.72rem;">MODERATE</div>
-                                        <div class="fs-4 fw-extrabold text-warning">6</div>
-                                        <div class="text-muted" style="font-size: 0.7rem;">In Progress</div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="p-3 rounded-4 bg-white border text-center">
-                                        <div class="small text-muted fw-semibold" style="font-size: 0.72rem;">WEAK</div>
-                                        <div class="fs-4 fw-extrabold text-danger">3</div>
-                                        <div class="text-muted" style="font-size: 0.7rem;">Priority Focus</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Animated Chart.js Progress Chart -->
-                            <div class="la-chart-box mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold text-light">Performance Trend</span>
-                                    <span class="badge bg-info bg-opacity-25 text-info rounded-pill" style="font-size: 0.7rem;">+14% Improvement</span>
-                                </div>
-                                <div style="height: 145px;">
-                                    <canvas id="heroLandingChart"></canvas>
-                                </div>
-                            </div>
-
-                            <!-- Adaptive Study-Plan Card -->
-                            <div class="p-3 rounded-4 border" style="background: rgba(79, 70, 229, 0.08);">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <div class="small fw-bold text-primary" style="font-size: 0.72rem;">TODAY'S ADAPTIVE STUDY PLAN</div>
-                                        <div class="fw-bold text-dark small">Compiler Design &rarr; LL(1) Parsing &bull; 45 mins</div>
-                                    </div>
-                                    <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1 fw-bold">HIGH</span>
-                                </div>
-                            </div>
+                    <!-- Floating Weak-Topic Detection Card -->
+                    <div class="float-3d-card float-weak-topic d-none d-lg-block">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                            <span class="small fw-bold text-uppercase" style="color:#fda4af; font-size:0.68rem;">Weak-Topic Detection</span>
+                            <span class="badge rounded-pill" style="background:rgba(244,63,94,0.22); color:#fda4af; font-size:0.65rem;">HIGH</span>
                         </div>
+                        <div class="fw-bold text-white" style="font-size:0.84rem;">Compiler Design &rarr; LL(1) Parsing</div>
+                        <div class="text-muted" style="font-size:0.72rem;">Sample metric: 48% quiz accuracy</div>
+                    </div>
 
-                        <!-- Floating AI Learning Assistant Bubble -->
-                        <div class="la-float-pill la-float-assistant d-flex align-items-center gap-3">
-                            <span class="la-ai-orb"><i class="bi bi-robot"></i></span>
+                    <!-- Primary 3D Tilted Dashboard Card -->
+                    <div class="hero-dashboard-3d">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom border-white border-opacity-10">
                             <div>
-                                <div class="fw-bold text-dark small">AI Learning Assistant</div>
-                                <div class="text-muted" style="font-size: 0.76rem;">Weak topic detected &bull; Schedule updated</div>
+                                <div class="text-uppercase fw-bold" style="color:#38bdf8; font-size:0.7rem; letter-spacing:0.08em;">Student Workspace &bull; Sample Preview</div>
+                                <div class="fw-bold text-white fs-6">Academic Performance &amp; Mastery</div>
+                            </div>
+                            <span class="badge rounded-pill px-3 py-2" style="background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.35); color:#6ee7b7; font-size:0.72rem;">
+                                Illustrative Telemetry
+                            </span>
+                        </div>
+
+                        <!-- Academic Performance + Topic Mastery Gauges -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <div class="dash-subcard h-100 d-flex align-items-center justify-content-around">
+                                    <div class="text-center">
+                                        <div class="dash-gauge-ring">
+                                            <svg viewBox="0 0 68 68">
+                                                <circle cx="34" cy="34" r="28" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"></circle>
+                                                <circle cx="34" cy="34" r="28" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="26" stroke-linecap="round"></circle>
+                                            </svg>
+                                            <span class="dash-gauge-val">85%</span>
+                                        </div>
+                                        <div class="text-muted mt-1 fw-semibold" style="font-size:0.72rem;">Sample Score</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="dash-gauge-ring">
+                                            <svg viewBox="0 0 68 68">
+                                                <circle cx="34" cy="34" r="28" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"></circle>
+                                                <circle cx="34" cy="34" r="28" fill="none" stroke="#a855f7" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="38" stroke-linecap="round"></circle>
+                                            </svg>
+                                            <span class="dash-gauge-val">78%</span>
+                                        </div>
+                                        <div class="text-muted mt-1 fw-semibold" style="font-size:0.72rem;">Sample Accuracy</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="dash-subcard h-100 d-flex flex-column justify-content-between">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-bold text-white" style="font-size:0.8rem;">Topic Mastery Breakdown</span>
+                                        <span class="text-info fw-bold" style="font-size:0.7rem;">ML Model</span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1" style="font-size:0.76rem;">
+                                        <div class="d-flex justify-content-between">
+                                            <span style="color:#6ee7b7;"><i class="bi bi-circle-fill me-1" style="font-size:0.5rem;"></i>Strong Mastery</span>
+                                            <strong class="text-white">14 topics</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span style="color:#fcd34d;"><i class="bi bi-circle-fill me-1" style="font-size:0.5rem;"></i>Moderate Mastery</span>
+                                            <strong class="text-white">6 topics</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span style="color:#fda4af;"><i class="bi bi-circle-fill me-1" style="font-size:0.5rem;"></i>Weak / Focus</span>
+                                            <strong class="text-white">3 topics</strong>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Floating ML Accuracy Badge -->
-                        <div class="la-float-pill la-float-ml d-none d-sm-flex align-items-center gap-2">
-                            <i class="bi bi-stars text-primary"></i>
-                            <span class="small fw-bold text-dark">96.5% ML F1-Score</span>
+                        <!-- Animated Chart.js Performance Graph -->
+                        <div class="dash-subcard mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-white" style="font-size:0.8rem;">Performance Progression (Illustrative Curve)</span>
+                                <span class="small fw-bold" style="color:#38bdf8; font-size:0.74rem;">6-Week Trend</span>
+                            </div>
+                            <div style="height: 145px;">
+                                <canvas id="heroLandingChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Personalized Study-Plan Preview -->
+                        <div class="dash-subcard d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: rgba(99, 102, 241, 0.14); border-color: rgba(139, 92, 246, 0.35);">
+                            <div>
+                                <div class="fw-bold text-uppercase" style="color:#7dd3fc; font-size:0.68rem;">Personalized Study-Plan Preview</div>
+                                <div class="fw-semibold text-white" style="font-size:0.86rem;">Today: Artificial Intelligence &rarr; A* Search Lecture + Quiz</div>
+                            </div>
+                            <span class="badge rounded-pill px-3 py-1" style="background:rgba(56,189,248,0.2); color:#bae6fd; font-size:0.74rem;">45 mins</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating AI Assistant Element -->
+                    <div class="float-3d-card float-ai-assistant d-flex align-items-center gap-3">
+                        <span class="fut-brand-mark flex-shrink-0" style="width:38px; height:38px; border-radius:50%;">
+                            <i class="bi bi-stars text-info"></i>
+                        </span>
+                        <div>
+                            <div class="fw-bold text-white" style="font-size:0.82rem;">AI Study Recommendation</div>
+                            <div class="text-muted" style="font-size:0.72rem;">Sample action: Review lecture notes before quiz</div>
                         </div>
                     </div>
                 </div>
@@ -171,47 +217,47 @@
     </section>
 
     <!-- 3. ABOUT THE PLATFORM -->
-    <section id="about" class="la-section">
-        <div class="container" style="max-width: 1260px;">
-            <div class="glass-panel p-4 p-lg-5 reveal-up">
+    <section id="about" class="fut-section fut-section-alt">
+        <div class="fut-container fut-reveal">
+            <div class="fut-glass-card p-4 p-lg-5">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-6">
-                        <span class="la-section-badge"><i class="bi bi-info-circle-fill"></i> About The Platform</span>
-                        <h2 class="la-section-title mb-3">
+                        <span class="fut-section-tag"><i class="bi bi-info-circle-fill"></i> About The Platform</span>
+                        <h2 class="fut-section-title mb-3">
                             AI-Based Personalized Learning System for Student Performance Analysis &amp; Adaptive Study Plan Generation
                         </h2>
-                        <p class="text-secondary mb-0">
-                            Built specifically for individual students, <strong>Personalised Learning</strong> eliminates one-size-fits-all schedules. By pairing tracked video lectures, structured AI notes, and gated assessments with trained machine learning classifiers, every study session focuses on what moves your mastery forward fastest.
+                        <p class="text-secondary mb-0" style="font-size: 0.98rem;">
+                            <strong>Personalised Learning</strong> empowers students with an individualized study environment spanning Semesters 1 through 8. Instead of static checklists, the system connects topic-wise YouTube lectures, watch-gated assessments, and Scikit-learn mastery predictions to keep your weekly schedule focused on what matters most.
                         </p>
                     </div>
                     <div class="col-lg-6">
                         <div class="row g-3">
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-4 bg-white border h-100">
-                                    <i class="bi bi-graph-up-arrow text-primary fs-5 mb-2 d-block"></i>
-                                    <div class="fw-bold text-dark small">Understand Academic Performance</div>
-                                    <div class="text-muted" style="font-size: 0.8rem;">View longitudinal scores, accuracy, and study time per subject.</div>
+                                <div class="dash-subcard h-100 p-3">
+                                    <i class="bi bi-graph-up-arrow text-info fs-5 mb-2 d-block"></i>
+                                    <div class="fw-bold text-white small mb-1">Understand Performance</div>
+                                    <div class="text-muted" style="font-size:0.8rem;">Track scores, quiz accuracy, attempts, and study hours across every subject.</div>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-4 bg-white border h-100">
+                                <div class="dash-subcard h-100 p-3">
                                     <i class="bi bi-bullseye text-danger fs-5 mb-2 d-block"></i>
-                                    <div class="fw-bold text-dark small">Identify Weak &amp; Strong Topics</div>
-                                    <div class="text-muted" style="font-size: 0.8rem;">Spot conceptual gaps early before exams arrive.</div>
+                                    <div class="fw-bold text-white small mb-1">Spot Weak &amp; Strong Topics</div>
+                                    <div class="text-muted" style="font-size:0.8rem;">Prioritize conceptual gaps backed by transparent explainable AI metrics.</div>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-4 bg-white border h-100">
-                                    <i class="bi bi-cpu-fill text-info fs-5 mb-2 d-block"></i>
-                                    <div class="fw-bold text-dark small">Predict Topic Mastery with ML</div>
-                                    <div class="text-muted" style="font-size: 0.8rem;">Scikit-learn models classify mastery from 10 real metrics.</div>
+                                <div class="dash-subcard h-100 p-3">
+                                    <i class="bi bi-cpu-fill text-primary fs-5 mb-2 d-block"></i>
+                                    <div class="fw-bold text-white small mb-1">ML Mastery Prediction</div>
+                                    <div class="text-muted" style="font-size:0.8rem;">Scikit-learn models evaluate performance into WEAK, MODERATE, or STRONG.</div>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="p-3 rounded-4 bg-white border h-100">
+                                <div class="dash-subcard h-100 p-3">
                                     <i class="bi bi-calendar-check-fill text-success fs-5 mb-2 d-block"></i>
-                                    <div class="fw-bold text-dark small">Personalized Study &amp; Tracking</div>
-                                    <div class="text-muted" style="font-size: 0.8rem;">Organize lectures, quizzes, to-do tasks, and weekly reports.</div>
+                                    <div class="fw-bold text-white small mb-1">Adaptive Study Tracking</div>
+                                    <div class="text-muted" style="font-size:0.8rem;">Organize assignments, lectures, weekly plans, and to-do milestones.</div>
                                 </div>
                             </div>
                         </div>
@@ -221,162 +267,157 @@
         </div>
     </section>
 
-    <!-- 4. CORE FEATURES (8 CARDS) -->
-    <section id="features" class="la-section">
-        <div class="container" style="max-width: 1260px;">
-            <div class="text-center mb-5 reveal-up">
-                <span class="la-section-badge"><i class="bi bi-layers-fill"></i> Core Capabilities</span>
-                <h2 class="la-section-title mb-2">Everything Built Around Your Learning Loop</h2>
+    <!-- 4. CORE AI FEATURES (8 CARDS) -->
+    <section id="features" class="fut-section">
+        <div class="fut-container">
+            <div class="text-center mb-5 fut-reveal">
+                <span class="fut-section-tag"><i class="bi bi-layers-fill"></i> Core AI Features</span>
+                <h2 class="fut-section-title mb-2">Engineered for Adaptive Academic Mastery</h2>
                 <p class="text-secondary mx-auto" style="max-width: 640px;">
-                    Eight integrated academic intelligence modules engineered to turn daily study activity into measurable improvement.
+                    Every tool inside Personalised Learning works together inside a continuous feedback loop tailored to one student's data.
                 </p>
             </div>
 
             <div class="row g-4">
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d"><i class="bi bi-bar-chart-line-fill"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">AI-Based Performance Analysis</h5>
-                        <p class="small text-secondary mb-0">Continuously aggregates quiz scores, precision accuracy, attempt counts, and time spent without overwriting past attempts.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box"><i class="bi bi-bar-chart-line-fill"></i></span>
+                        <h5 class="fw-bold text-white mb-2">AI-Based Performance Analysis</h5>
+                        <p class="small text-secondary mb-0">Logs quiz scores, accuracy rates, attempts, and solving times persistently without overwriting historical attempts.</p>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);"><i class="bi bi-search-heart"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">Weak Topic Detection</h5>
-                        <p class="small text-secondary mb-0">Multi-factor priority scoring identifies struggling concepts and shows explainable "Why this topic needs attention" metrics.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);"><i class="bi bi-search-heart"></i></span>
+                        <h5 class="fw-bold text-white mb-2">Weak Topic Detection</h5>
+                        <p class="small text-secondary mb-0">Calculates multi-factor priority scores and presents explainable reasons showing why a topic requires attention.</p>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d" style="background: linear-gradient(135deg, #06b6d4, #2563eb);"><i class="bi bi-cpu-fill"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">ML-Based Mastery Prediction</h5>
-                        <p class="small text-secondary mb-0">Trained Scikit-learn classifiers (Logistic Regression, Random Forest, Decision Tree) predict WEAK, MODERATE, or STRONG mastery.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box" style="background:linear-gradient(135deg,#06b6d4,#2563eb);"><i class="bi bi-cpu-fill"></i></span>
+                        <h5 class="fw-bold text-white mb-2">ML Mastery Prediction</h5>
+                        <p class="small text-secondary mb-0">Runtime Scikit-learn inference trained on 1,600 learning records classifies topic mastery into Strong, Moderate, or Weak.</p>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d" style="background: linear-gradient(135deg, #6366f1, #7c3aed);"><i class="bi bi-calendar2-plus-fill"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">Personalized Study Plan Generation</h5>
-                        <p class="small text-secondary mb-0">Schedules study sessions around your semester subjects, HIGH/MED/LOW priorities, weekly hours, preferred days, and target deadline.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box" style="background:linear-gradient(135deg,#6366f1,#a855f7);"><i class="bi bi-calendar2-plus-fill"></i></span>
+                        <h5 class="fw-bold text-white mb-2">Personalized Study Plan</h5>
+                        <p class="small text-secondary mb-0">Builds custom schedules around your selected semester subjects, HIGH/MEDIUM/LOW priorities, weekly budget, and target date.</p>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d" style="background: linear-gradient(135deg, #10b981, #06b6d4);"><i class="bi bi-arrow-repeat"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">Adaptive Study Plan</h5>
-                        <p class="small text-secondary mb-0">Automatically recalculates topic priorities and regenerates upcoming study tasks right after every assignment submission.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box" style="background:linear-gradient(135deg,#10b981,#0ea5e9);"><i class="bi bi-arrow-repeat"></i></span>
+                        <h5 class="fw-bold text-white mb-2">Adaptive Study Loop</h5>
+                        <p class="small text-secondary mb-0">Automatically recalculates topic priorities and regenerates future study plan tasks after every submitted quiz.</p>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d" style="background: linear-gradient(135deg, #f59e0b, #ef4444);"><i class="bi bi-shield-lock-fill"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">Assignment Management</h5>
-                        <p class="small text-secondary mb-0">Easy, Medium, and Hard MCQ quizzes remain backend-locked until you reach &ge;90% watch completion on module lectures.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"><i class="bi bi-shield-lock-fill"></i></span>
+                        <h5 class="fw-bold text-white mb-2">Assignment Management</h5>
+                        <p class="small text-secondary mb-0">Backend-enforced quiz gating unlocks Easy/Medium/Hard MCQ assessments only after &ge;90% verified lecture completion.</p>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d" style="background: linear-gradient(135deg, #ef4444, #8b5cf6);"><i class="bi bi-play-btn-fill"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">Lecture &amp; Progress Tracking</h5>
-                        <p class="small text-secondary mb-0">Topic-wise YouTube lectures track real playback time while providing transcripts, executive AI summaries, and revision notes.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box" style="background:linear-gradient(135deg,#ef4444,#8b5cf6);"><i class="bi bi-play-btn-fill"></i></span>
+                        <h5 class="fw-bold text-white mb-2">Lecture Watch Tracking</h5>
+                        <p class="small text-secondary mb-0">YouTube IFrame player tracks actual playback progress alongside transcripts, AI summaries, key concepts, and revision notes.</p>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3 reveal-up">
-                    <div class="la-feature-card">
-                        <span class="la-icon-3d" style="background: linear-gradient(135deg, #3b82f6, #10b981);"><i class="bi bi-file-earmark-bar-graph-fill"></i></span>
-                        <h5 class="fw-bold text-dark mb-2">Weekly Performance Reports</h5>
-                        <p class="small text-secondary mb-0">Auto-generates weekly score summaries, accuracy deltas, mastered vs. weak topics, and recommended focus for the next cycle.</p>
+                <div class="col-md-6 col-lg-3 fut-reveal">
+                    <div class="fut-glass-card">
+                        <span class="fut-icon-box" style="background:linear-gradient(135deg,#38bdf8,#10b981);"><i class="bi bi-file-earmark-bar-graph-fill"></i></span>
+                        <h5 class="fw-bold text-white mb-2">Weekly Progress Reports</h5>
+                        <p class="small text-secondary mb-0">Generates weekly snapshots of scores, accuracy, study hours, topics mastered, weak areas, and next-week focus.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. HOW IT WORKS (ANIMATED 7-STEP WORKFLOW) -->
-    <section id="how-it-works" class="la-section">
-        <div class="container" style="max-width: 1260px;">
-            <div class="glass-panel p-4 p-lg-5 reveal-up">
+    <!-- 5. HOW THE LEARNING SYSTEM WORKS (7-STEP WORKFLOW) -->
+    <section id="how-it-works" class="fut-section fut-section-alt">
+        <div class="fut-container fut-reveal">
+            <div class="fut-glass-card p-4 p-lg-5">
                 <div class="text-center mb-4">
-                    <span class="la-section-badge"><i class="bi bi-diagram-3-fill"></i> How It Works</span>
-                    <h2 class="la-section-title mb-2">The 7-Step Adaptive Learning Loop</h2>
-                    <p class="text-secondary small mb-0">Click any step below to inspect how the platform continuously adapts to your progress.</p>
+                    <span class="fut-section-tag"><i class="bi bi-diagram-3-fill"></i> How It Works</span>
+                    <h2 class="fut-section-title mb-2">7-Step Adaptive Learning Workflow</h2>
+                    <p class="text-secondary small mb-0">Select any stage to inspect what happens behind the scenes inside the Flask + ML pipeline.</p>
                 </div>
 
-                <div class="la-workflow-grid mb-4">
+                <div class="fut-workflow-grid mb-4">
                     <div>
-                        <div class="la-step-card active" data-detail="Step 1: Aggregates your quiz scores, accuracy, attempts, solving time, and video watch completion in MySQL.">
-                            <div class="la-step-num">1</div>
-                            <div class="fw-bold small">Analyze Student Data</div>
+                        <div class="fut-step-card active" data-detail="1. Analyze Student Data: Collects your quiz scores, accuracy, attempts, solving time, and YouTube watch completion.">
+                            <div class="fut-step-badge">1</div>
+                            <div class="fw-bold text-white small">Analyze Student Data</div>
                         </div>
                     </div>
                     <div>
-                        <div class="la-step-card" data-detail="Step 2: Computes multi-factor priority scores to flag weak topics with clear explainable AI metrics.">
-                            <div class="la-step-num">2</div>
-                            <div class="fw-bold small">Identify Weak Topics</div>
+                        <div class="fut-step-card" data-detail="2. Identify Weak Topics: Scores topic weaknesses with multi-factor weights and explains why attention is needed.">
+                            <div class="fut-step-badge">2</div>
+                            <div class="fw-bold text-white small">Identify Weak Topics</div>
                         </div>
                     </div>
                     <div>
-                        <div class="la-step-card" data-detail="Step 3: Runs the trained Scikit-learn model (ml/model.pkl) to predict WEAK, MODERATE, or STRONG topic mastery.">
-                            <div class="la-step-num">3</div>
-                            <div class="fw-bold small">Predict Topic Mastery</div>
+                        <div class="fut-step-card" data-detail="3. Predict Topic Mastery: Invokes Scikit-learn (ml/model.pkl) to predict WEAK, MODERATE, or STRONG mastery.">
+                            <div class="fut-step-badge">3</div>
+                            <div class="fw-bold text-white small">Predict Topic Mastery</div>
                         </div>
                     </div>
                     <div>
-                        <div class="la-step-card" data-detail="Step 4: Generates a weekly adaptive study plan and prioritized To-Do tasks across your preferred study days.">
-                            <div class="la-step-num">4</div>
-                            <div class="fw-bold small">Generate Study Plan</div>
+                        <div class="fut-step-card" data-detail="4. Generate Study Plan: Distributes prioritized sessions across your preferred days and weekly hour budget.">
+                            <div class="fut-step-badge">4</div>
+                            <div class="fw-bold text-white small">Generate Study Plan</div>
                         </div>
                     </div>
                     <div>
-                        <div class="la-step-card" data-detail="Step 5: Watch topic-wise YouTube lectures (>=90%), study AI summaries &amp; transcripts, and unlock module assessments.">
-                            <div class="la-step-num">5</div>
-                            <div class="fw-bold small">Complete Learning Activities</div>
+                        <div class="fut-step-card" data-detail="5. Complete Learning Activities: Watch tracked lectures (>=90%), review transcripts &amp; AI notes, and unlock quizzes.">
+                            <div class="fut-step-badge">5</div>
+                            <div class="fw-bold text-white small">Complete Activities</div>
                         </div>
                     </div>
                     <div>
-                        <div class="la-step-card" data-detail="Step 6: Attempt adaptive Easy/Medium/Hard MCQ quizzes and log persistent attempt history.">
-                            <div class="la-step-num">6</div>
-                            <div class="fw-bold small">Evaluate Performance</div>
+                        <div class="fut-step-card" data-detail="6. Evaluate Performance: Submit Easy/Medium/Hard MCQ assessments with detailed concept-tagged reviews.">
+                            <div class="fut-step-badge">6</div>
+                            <div class="fw-bold text-white small">Evaluate Performance</div>
                         </div>
                     </div>
                     <div>
-                        <div class="la-step-card" data-detail="Step 7: Automatically re-weights weak areas and regenerates future study sessions as your mastery improves.">
-                            <div class="la-step-num">7</div>
-                            <div class="fw-bold small">Adapt Study Plan</div>
+                        <div class="fut-step-card" data-detail="7. Adapt Study Plan: Re-calculates topic priorities and updates upcoming weekly tasks automatically.">
+                            <div class="fut-step-badge">7</div>
+                            <div class="fw-bold text-white small">Adapt Study Plan</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="p-3 px-4 rounded-4 bg-white border d-flex align-items-center gap-3">
-                    <span class="la-ai-orb flex-shrink-0" style="width: 34px; height: 34px; font-size: 0.9rem;"><i class="bi bi-lightning-charge-fill"></i></span>
-                    <div id="workflowDetailText" class="fw-semibold text-dark small">
-                        Step 1: Aggregates your quiz scores, accuracy, attempts, solving time, and video watch completion in MySQL.
+                <div class="dash-subcard p-3 px-4 d-flex align-items-center gap-3">
+                    <span class="fut-brand-mark flex-shrink-0" style="width:36px; height:36px; border-radius:50%;">
+                        <i class="bi bi-lightning-charge-fill text-info"></i>
+                    </span>
+                    <div id="workflowDetailText" class="fw-semibold text-white small">
+                        1. Analyze Student Data: Collects your quiz scores, accuracy, attempts, solving time, and YouTube watch completion.
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. PLATFORM PREVIEW (REAL IMPLEMENTED VIEWS) -->
-    <section id="preview" class="la-section">
-        <div class="container" style="max-width: 1260px;">
-            <div class="text-center mb-4 reveal-up">
-                <span class="la-section-badge"><i class="bi bi-window-desktop"></i> Inside The Platform</span>
-                <h2 class="la-section-title mb-2">Interactive Platform Preview</h2>
+    <!-- 6. PLATFORM DASHBOARD PREVIEW (INTERACTIVE TABS) -->
+    <section id="preview" class="fut-section">
+        <div class="fut-container">
+            <div class="text-center mb-4 fut-reveal">
+                <span class="fut-section-tag"><i class="bi bi-window-desktop"></i> Platform Preview</span>
+                <h2 class="fut-section-title mb-2">Inside the Authenticated Student Portal</h2>
                 <p class="text-secondary small mx-auto" style="max-width: 620px;">
-                    Preview the actual Glassmorphic Frosted Iris student interface you unlock immediately after logging in.
+                    Illustrative previews of the actual Option 1B Glassmorphic Frosted Iris pages available once you sign in.
                 </p>
             </div>
 
-            <ul class="nav nav-pills justify-content-center la-preview-tabs mb-4 reveal-up" id="previewTabs" role="tablist">
+            <ul class="nav nav-pills justify-content-center fut-preview-tabs mb-4 fut-reveal" id="previewTabs" role="tablist">
                 <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#prev-dash" type="button">Student Dashboard</button></li>
                 <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#prev-perf" type="button">Performance Analysis</button></li>
                 <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#prev-mastery" type="button">Topic Mastery</button></li>
@@ -385,122 +426,114 @@
                 <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#prev-report" type="button">Weekly Progress Report</button></li>
             </ul>
 
-            <div class="la-app-window reveal-up">
-                <div class="la-app-topbar">
-                    <div class="la-window-dots">
+            <div class="fut-app-frame fut-reveal">
+                <div class="fut-app-topbar">
+                    <div class="fut-dots">
                         <span style="background:#f43f5e;"></span>
                         <span style="background:#f59e0b;"></span>
                         <span style="background:#10b981;"></span>
                     </div>
-                    <div class="small text-secondary fw-semibold">Personalised Learning &bull; Option 1B Frosted Iris Interface</div>
-                    <span class="badge bg-primary bg-opacity-25 text-info rounded-pill px-3">Student View</span>
+                    <div class="small text-secondary fw-semibold">Personalised Learning &bull; Sample Student Workspace Preview</div>
+                    <span class="badge rounded-pill" style="background:rgba(56,189,248,0.16); color:#7dd3fc;">Authenticated Area</span>
                 </div>
 
                 <div class="p-4 p-lg-5 tab-content">
-                    <!-- Tab 1: Student Dashboard -->
                     <div class="tab-pane fade show active" id="prev-dash">
                         <div class="row g-3">
                             <div class="col-lg-6">
-                                <div class="la-inner-glass h-100" style="background: radial-gradient(circle at 20% 20%, rgba(139,92,246,0.32), transparent 55%), rgba(255,255,255,0.06);">
-                                    <span class="badge rounded-pill mb-3 px-3 py-1" style="background: linear-gradient(135deg,#a855f7,#38bdf8);">Highly Recommended</span>
+                                <div class="dash-subcard h-100 p-4" style="background:radial-gradient(circle at 20% 20%, rgba(139,92,246,0.28), transparent 60%), rgba(255,255,255,0.04);">
+                                    <span class="badge rounded-pill mb-3 px-3 py-1" style="background:linear-gradient(135deg,#8b5cf6,#38bdf8);">Sample Hero Card</span>
                                     <h4 class="fw-bold text-white mb-2">AI Learning Path Recommendations</h4>
-                                    <p class="small text-light opacity-75 mb-3">Next Focus: Artificial Intelligence &rarr; A* Heuristic Search (45 mins suggested based on 48% quiz accuracy).</p>
-                                    <a href="{{ url_for('register') }}" class="btn btn-light btn-sm rounded-pill px-4 fw-bold text-dark">Start Learning</a>
+                                    <p class="small text-secondary mb-3">Illustrative focus: Artificial Intelligence &rarr; A* Search Heuristics (45 mins suggested).</p>
+                                    <a href="{{ url_for('register') }}" class="btn btn-light btn-sm rounded-pill px-4 fw-bold text-dark">Sign Up to Unlock</a>
                                 </div>
                             </div>
                             <div class="col-lg-3">
-                                <div class="la-inner-glass h-100 text-center d-flex flex-column justify-content-center">
-                                    <div class="small text-info fw-bold mb-2">TOPIC MASTERY TELEMETRY</div>
+                                <div class="dash-subcard h-100 p-4 text-center d-flex flex-column justify-content-center">
+                                    <div class="small text-info fw-bold mb-2">SAMPLE MASTERY RINGS</div>
                                     <div class="d-flex justify-content-around my-2">
-                                        <div><div class="fs-3 fw-bold text-white">85%</div><div class="small opacity-75">Avg. Score</div></div>
-                                        <div><div class="fs-3 fw-bold text-info">72%</div><div class="small opacity-75">Accuracy</div></div>
+                                        <div><div class="fs-3 fw-bold text-white">85%</div><div class="small text-muted">Score</div></div>
+                                        <div><div class="fs-3 fw-bold text-info">78%</div><div class="small text-muted">Accuracy</div></div>
                                     </div>
-                                    <div class="small text-success fw-semibold mt-2">Segmented Weekly Goal: 8.5h / 12h</div>
+                                    <div class="small text-success fw-semibold mt-2">Weekly Goal Progress Bar</div>
                                 </div>
                             </div>
                             <div class="col-lg-3">
-                                <div class="la-inner-glass h-100">
-                                    <div class="small text-info fw-bold mb-2">TODAY'S TO-DO</div>
+                                <div class="dash-subcard h-100 p-4">
+                                    <div class="small text-info fw-bold mb-2">SAMPLE TO-DO LIST</div>
                                     <div class="p-2 rounded-3 bg-white bg-opacity-10 small mb-2">&#9711; Watch LL(1) Parsing (45m)</div>
-                                    <div class="p-2 rounded-3 bg-white bg-opacity-10 small">&#9711; Attempt Module 2 Quiz (30m)</div>
+                                    <div class="p-2 rounded-3 bg-white bg-opacity-10 small">&#9711; Complete Module Quiz (30m)</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tab 2: Performance Analysis -->
                     <div class="tab-pane fade" id="prev-perf">
                         <div class="row g-3 mb-3 text-center">
-                            <div class="col-6 col-md-3"><div class="la-inner-glass"><div class="small opacity-75">Average Score</div><div class="fs-4 fw-bold text-info">81.5%</div></div></div>
-                            <div class="col-6 col-md-3"><div class="la-inner-glass"><div class="small opacity-75">Average Accuracy</div><div class="fs-4 fw-bold text-white">79.0%</div></div></div>
-                            <div class="col-6 col-md-3"><div class="la-inner-glass"><div class="small opacity-75">Total Attempts</div><div class="fs-4 fw-bold text-warning">12</div></div></div>
-                            <div class="col-6 col-md-3"><div class="la-inner-glass"><div class="small opacity-75">Study Hours</div><div class="fs-4 fw-bold text-success">9.4h</div></div></div>
+                            <div class="col-6 col-md-3"><div class="dash-subcard"><div class="small text-muted">Sample Avg Score</div><div class="fs-4 fw-bold text-info">81.5%</div></div></div>
+                            <div class="col-6 col-md-3"><div class="dash-subcard"><div class="small text-muted">Sample Accuracy</div><div class="fs-4 fw-bold text-white">79.0%</div></div></div>
+                            <div class="col-6 col-md-3"><div class="dash-subcard"><div class="small text-muted">Attempts Logged</div><div class="fs-4 fw-bold text-warning">Persistent</div></div></div>
+                            <div class="col-6 col-md-3"><div class="dash-subcard"><div class="small text-muted">Active Study</div><div class="fs-4 fw-bold text-success">Tracked</div></div></div>
                         </div>
-                        <div class="la-inner-glass small">
-                            <div class="fw-bold text-info mb-2">Persistent Attempt History (Never Overwritten)</div>
-                            <div class="d-flex justify-content-between py-1 border-bottom border-white border-opacity-10"><span>Compiler Design &bull; Lexical Analysis</span><span class="text-success fw-bold">90% (+15%)</span></div>
-                            <div class="d-flex justify-content-between py-1"><span>Big Data Analysis &bull; HDFS Architecture</span><span class="text-warning fw-bold">65% (+5%)</span></div>
+                        <div class="dash-subcard p-3 small text-secondary">
+                            Historical quiz attempts are permanently recorded in MySQL (`assignment_attempts`) so improvement over time is always preserved, even when changing semesters.
                         </div>
                     </div>
 
-                    <!-- Tab 3: Topic Mastery -->
                     <div class="tab-pane fade" id="prev-mastery">
                         <div class="row g-3">
-                            <div class="col-md-4"><div class="la-inner-glass" style="border-color:rgba(16,185,129,0.4);"><div class="fw-bold text-success mb-1">STRONG MASTERY</div><div class="small opacity-75">Intelligent Agents, Relational Algebra, MapReduce Basics</div></div></div>
-                            <div class="col-md-4"><div class="la-inner-glass" style="border-color:rgba(245,158,11,0.4);"><div class="fw-bold text-warning mb-1">MODERATE MASTERY</div><div class="small opacity-75">Alpha-Beta Pruning, Thompson Construction, Hive Queries</div></div></div>
-                            <div class="col-md-4"><div class="la-inner-glass" style="border-color:rgba(244,63,94,0.4);"><div class="fw-bold text-danger mb-1">WEAK / FOCUS REQUIRED</div><div class="small opacity-75">LL(1) Parsing Tables, BioBERT Tokenization, B+ Trees</div></div></div>
+                            <div class="col-md-4"><div class="dash-subcard p-3" style="border-color:rgba(16,185,129,0.4);"><div class="fw-bold text-success mb-1">STRONG MASTERY</div><div class="small text-secondary">Topics where your score, accuracy, and completion satisfy mastery thresholds.</div></div></div>
+                            <div class="col-md-4"><div class="dash-subcard p-3" style="border-color:rgba(245,158,11,0.4);"><div class="fw-bold text-warning mb-1">MODERATE MASTERY</div><div class="small text-secondary">Topics needing targeted revision notes or additional practice questions.</div></div></div>
+                            <div class="col-md-4"><div class="dash-subcard p-3" style="border-color:rgba(244,63,94,0.4);"><div class="fw-bold text-danger mb-1">WEAK / FOCUS REQUIRED</div><div class="small text-secondary">High-priority topics prioritized automatically in your next weekly plan.</div></div></div>
                         </div>
                     </div>
 
-                    <!-- Tab 4: Personalized Study Plan -->
                     <div class="tab-pane fade" id="prev-plan">
-                        <div class="la-inner-glass">
+                        <div class="dash-subcard p-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold text-white mb-0">Adaptive Weekly Study Schedule</h5>
-                                <span class="badge bg-info text-dark rounded-pill">Synced to To-Do List</span>
+                                <h5 class="fw-bold text-white mb-0">Sample Adaptive Study Schedule</h5>
+                                <span class="badge bg-info text-dark rounded-pill">Today / This Week / Upcoming</span>
                             </div>
                             <div class="p-3 rounded-3 bg-white bg-opacity-10 mb-2 d-flex justify-content-between">
-                                <span><strong>TODAY:</strong> Compiler Design &rarr; LL(1) Parsing (Watch + Notes)</span>
+                                <span><strong>TODAY (Sample):</strong> Compiler Design &rarr; LL(1) Parsing (Watch + Notes)</span>
                                 <span class="badge bg-danger">HIGH &bull; 45m</span>
                             </div>
                             <div class="p-3 rounded-3 bg-white bg-opacity-10 d-flex justify-content-between">
-                                <span><strong>THIS WEEK:</strong> NLP for Health &rarr; Clinical NER Assessment</span>
+                                <span><strong>THIS WEEK (Sample):</strong> NLP for Health &rarr; Clinical NER Assessment</span>
                                 <span class="badge bg-warning text-dark">MEDIUM &bull; 30m</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tab 5: Assignment Management -->
                     <div class="tab-pane fade" id="prev-assign">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <div class="la-inner-glass h-100">
-                                    <div class="fw-bold text-warning mb-2"><i class="bi bi-lock-fill me-1"></i>Strict Lecture Completion Gate</div>
-                                    <p class="small opacity-75 mb-2">Backend Flask enforcement locks every module assessment until YouTube watch tracking reaches &ge;90%.</p>
+                                <div class="dash-subcard p-4 h-100">
+                                    <div class="fw-bold text-warning mb-2"><i class="bi bi-lock-fill me-1"></i>Backend Lecture Lock (&ge;90% Gate)</div>
+                                    <p class="small text-secondary mb-2">Flask routes prevent accessing module assessments until real video watch tracking reaches 90%.</p>
                                     <div class="progress" style="height:8px; background:rgba(255,255,255,0.1);"><div class="progress-bar bg-info" style="width:92%"></div></div>
-                                    <div class="small text-success fw-bold mt-2">92% Watched &rarr; Assessment Unlocked &#9989;</div>
+                                    <div class="small text-success fw-bold mt-2">Sample: 92% Watched &rarr; Assessment Unlocked &#9989;</div>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="la-inner-glass h-100">
-                                    <div class="fw-bold text-info mb-2">Multi-Difficulty MCQ Review</div>
-                                    <p class="small opacity-75 mb-0">Supports Easy, Medium, and Hard questions, live assessment timer, and concept-tagged question review upon submission.</p>
+                                <div class="dash-subcard p-4 h-100">
+                                    <div class="fw-bold text-info mb-2">Adaptive Question Review</div>
+                                    <p class="small text-secondary mb-0">Easy, Medium, and Hard MCQs with live timer, immediate scoring, ML mastery update, and concept-by-concept breakdown.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Tab 6: Weekly Progress Report -->
                     <div class="tab-pane fade" id="prev-report">
-                        <div class="la-inner-glass">
+                        <div class="dash-subcard p-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold text-white mb-0">Weekly Performance Report &amp; AI Insights</h5>
-                                <span class="badge bg-success rounded-pill">+12% Week-over-Week</span>
+                                <h5 class="fw-bold text-white mb-0">Sample Weekly Performance Report</h5>
+                                <span class="badge bg-success rounded-pill">Automated Insights</span>
                             </div>
-                            <p class="small text-light opacity-75 mb-2">
-                                "You improved by 12% this week across 6 completed lectures and 4 assessments. Your strongest area was Relational Algebra, while LL(1) Parsing remains your primary next-week focus."
+                            <p class="small text-secondary mb-2">
+                                Summarizes weekly overall score, average accuracy, logged study hours, lectures completed, assignments completed, mastered topics, and next-week priority focus from your MySQL database.
                             </p>
-                            <div class="small text-info fw-bold">Next Week Focus: Compiler Design &rarr; LL(1) Parsing</div>
+                            <div class="small text-info fw-bold">Stored persistently in `weekly_reports` for historical week-over-week comparison.</div>
                         </div>
                     </div>
                 </div>
@@ -509,47 +542,48 @@
     </section>
 
     <!-- 7. BENEFITS FOR STUDENTS -->
-    <section id="benefits" class="la-section">
-        <div class="container" style="max-width: 1260px;">
-            <div class="text-center mb-5 reveal-up">
-                <span class="la-section-badge"><i class="bi bi-award-fill"></i> Student Benefits</span>
-                <h2 class="la-section-title mb-2">Why Students Study More Effectively Here</h2>
+    <section id="benefits" class="fut-section fut-section-alt">
+        <div class="fut-container">
+            <div class="text-center mb-5 fut-reveal">
+                <span class="fut-section-tag"><i class="bi bi-award-fill"></i> Benefits for Students</span>
+                <h2 class="fut-section-title mb-2">Built to Make Every Study Hour Count</h2>
             </div>
+
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4 reveal-up">
-                    <div class="la-feature-card">
-                        <h5 class="fw-bold text-dark mb-2"><i class="bi bi-person-check-fill text-primary me-2"></i>Personalized Learning Experience</h5>
-                        <p class="small text-secondary mb-0">Content, subject priorities, and recommendations adapt strictly to your individual semester and learning pace.</p>
+                <div class="col-md-6 col-lg-4 fut-reveal">
+                    <div class="fut-glass-card">
+                        <h5 class="fw-bold text-white mb-2"><i class="bi bi-person-check-fill text-info me-2"></i>Personalized Learning Experience</h5>
+                        <p class="small text-secondary mb-0">Tailored strictly to your semester (1–8), active subjects, preferred study style, and individual progress.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 reveal-up">
-                    <div class="la-feature-card">
-                        <h5 class="fw-bold text-dark mb-2"><i class="bi bi-clock-history text-info me-2"></i>Better Time Management</h5>
-                        <p class="small text-secondary mb-0">Plans fit directly inside your declared weekly study hours and preferred days of the week.</p>
+                <div class="col-md-6 col-lg-4 fut-reveal">
+                    <div class="fut-glass-card">
+                        <h5 class="fw-bold text-white mb-2"><i class="bi bi-clock-history text-primary me-2"></i>Better Time Management</h5>
+                        <p class="small text-secondary mb-0">Schedules fit inside your available weekly hours and preferred study days without burnout.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 reveal-up">
-                    <div class="la-feature-card">
-                        <h5 class="fw-bold text-dark mb-2"><i class="bi bi-crosshair text-danger me-2"></i>Focus on Weak Topics</h5>
-                        <p class="small text-secondary mb-0">Stop wasting hours on concepts you already mastered; target weak modules first.</p>
+                <div class="col-md-6 col-lg-4 fut-reveal">
+                    <div class="fut-glass-card">
+                        <h5 class="fw-bold text-white mb-2"><i class="bi bi-crosshair text-danger me-2"></i>Focus on Weak Topics</h5>
+                        <p class="small text-secondary mb-0">Automatically shifts attention away from mastered material toward high-priority conceptual gaps.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 reveal-up">
-                    <div class="la-feature-card">
-                        <h5 class="fw-bold text-dark mb-2"><i class="bi bi-journal-bookmark-fill text-success me-2"></i>Structured Exam Preparation</h5>
-                        <p class="small text-secondary mb-0">Every module pairs topic lectures, transcripts, executive summaries, revision notes, and probable exam questions.</p>
+                <div class="col-md-6 col-lg-4 fut-reveal">
+                    <div class="fut-glass-card">
+                        <h5 class="fw-bold text-white mb-2"><i class="bi bi-journal-bookmark-fill text-success me-2"></i>Structured Exam Preparation</h5>
+                        <p class="small text-secondary mb-0">Combines topic-wise video lectures, transcripts, executive summaries, revision notes, and practice quizzes.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 reveal-up">
-                    <div class="la-feature-card">
-                        <h5 class="fw-bold text-dark mb-2"><i class="bi bi-activity text-warning me-2"></i>Continuous Progress Monitoring</h5>
-                        <p class="small text-secondary mb-0">Track improvement deltas across every quiz attempt and generate weekly analytical reports in one click.</p>
+                <div class="col-md-6 col-lg-4 fut-reveal">
+                    <div class="fut-glass-card">
+                        <h5 class="fw-bold text-white mb-2"><i class="bi bi-activity text-warning me-2"></i>Continuous Progress Monitoring</h5>
+                        <p class="small text-secondary mb-0">Watch mastery evolve over time with persistent attempt history and weekly performance reports.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 reveal-up">
-                    <div class="la-feature-card">
-                        <h5 class="fw-bold text-dark mb-2"><i class="bi bi-lightbulb-fill text-primary me-2"></i>Data-Driven Recommendations</h5>
-                        <p class="small text-secondary mb-0">Every suggested study action includes transparent evidence from your accuracy, attempts, and ML mastery state.</p>
+                <div class="col-md-6 col-lg-4 fut-reveal">
+                    <div class="fut-glass-card">
+                        <h5 class="fw-bold text-white mb-2"><i class="bi bi-lightbulb-fill text-info me-2"></i>Data-Driven Recommendations</h5>
+                        <p class="small text-secondary mb-0">Backed by real Scikit-learn mastery predictions and transparent multi-factor priority explanations.</p>
                     </div>
                 </div>
             </div>
@@ -557,20 +591,21 @@
     </section>
 
     <!-- 8. FINAL CALL TO ACTION -->
-    <section class="la-section pt-2">
-        <div class="container" style="max-width: 1120px;">
-            <div class="la-cta-banner text-center reveal-up">
-                <h2 class="display-6 fw-extrabold mb-3 position-relative" style="z-index: 2;">
+    <section id="cta" class="fut-section">
+        <div class="fut-container" style="max-width: 1120px;">
+            <div class="fut-cta-panel text-center fut-reveal">
+                <span class="fut-section-tag"><i class="bi bi-stars"></i> Ready to Begin?</span>
+                <h2 class="display-6 fw-bold text-white mb-3">
                     Start Your Personalized Learning Journey Today.
                 </h2>
-                <p class="fs-5 opacity-90 mb-4 position-relative" style="z-index: 2;">
+                <p class="fs-5 text-secondary mb-4 mx-auto" style="max-width: 600px;">
                     Create your account and experience a smarter way to learn.
                 </p>
-                <div class="d-flex flex-wrap justify-content-center gap-3 position-relative" style="z-index: 2;">
-                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-primary shadow">
-                        Create Free Account
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="{{ url_for('register') }}" class="btn-fut-primary px-5 py-3">
+                        Create Free Account <i class="bi bi-arrow-right"></i>
                     </a>
-                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold">
+                    <a href="{{ url_for('login') }}" class="btn-fut-secondary px-5 py-3">
                         Login
                     </a>
                 </div>
@@ -578,13 +613,15 @@
         </div>
     </section>
 
-    <!-- 9. FOOTER -->
-    <footer class="la-footer">
-        <div class="container" style="max-width: 1260px;">
-            <div class="row g-4 align-items-center pb-4 border-bottom">
+    <!-- 9. PROFESSIONAL FOOTER -->
+    <footer class="fut-footer">
+        <div class="fut-container">
+            <div class="row g-4 align-items-center pb-4 border-bottom border-white border-opacity-10">
                 <div class="col-lg-5">
-                    <div class="la-brand mb-2">
-                        <span class="la-brand-icon" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="bi bi-stars"></i></span>
+                    <div class="fut-brand mb-2">
+                        <span class="fut-brand-mark" style="width:32px; height:32px; font-size:0.9rem;">
+                            <i class="bi bi-cpu-fill"></i>
+                        </span>
                         <span>Personalised Learning</span>
                     </div>
                     <p class="small text-muted mb-0">
@@ -602,14 +639,14 @@
                 </div>
                 <div class="col-lg-3 text-lg-end">
                     <div class="d-flex flex-wrap justify-content-lg-end gap-3 small fw-bold">
-                        <a href="{{ url_for('login') }}" class="text-primary text-decoration-none">Login</a>
-                        <a href="{{ url_for('register') }}" class="text-primary text-decoration-none">Create Account</a>
+                        <a href="{{ url_for('login') }}" class="text-info text-decoration-none">Login</a>
+                        <a href="{{ url_for('register') }}" class="text-info text-decoration-none">Create Account</a>
                     </div>
                 </div>
             </div>
             <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
                 <span>&copy; 2026 Personalised Learning. All rights reserved.</span>
-                <span>Built with Python, Flask, MySQL &amp; Scikit-learn</span>
+                <span>Python &bull; Flask &bull; MySQL &bull; Scikit-learn</span>
             </div>
         </div>
     </footer>
