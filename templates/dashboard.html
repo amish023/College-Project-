@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — Student Dashboard{% endblock %}
+{% block page_title %}Overview &amp; Learning Telemetry{% endblock %}
 
 {% block content %}
 {% set avg_score = (attempt_stats.avg_score or 0)|float %}
@@ -11,36 +12,36 @@
 {% set hrs_pct = [((logged_hrs / target_hrs) * 100) if target_hrs > 0 else 0, 100]|min %}
 
 <!-- Top Greeting & Milestone Bar -->
-<div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-end gap-3 mb-4">
+<div class="d-flex flex-column flex-xl-row justify-content-between align-items-start align-items-xl-end gap-3 mb-4">
     <div>
         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
             <span class="badge-glass-pill">
-                <i class="bi bi-mortarboard-fill text-primary"></i> Semester {{ student.current_semester }}
+                <i class="bi bi-mortarboard-fill text-info"></i> Semester {{ student.current_semester }}
             </span>
             <span class="badge-glass-pill">
-                <i class="bi bi-sparkles text-info"></i> {{ pref.learning_style }} Style
+                <i class="bi bi-stars text-secondary"></i> {{ pref.learning_style }} Style
             </span>
         </div>
         <h1 class="greeting-text">{{ student_greeting }}</h1>
-        <p class="text-muted mb-0">Your AI-driven adaptive study path and mastery telemetry are synced.</p>
+        <p class="text-secondary mb-0">Your AI performance telemetry, topic mastery state, and adaptive study schedule.</p>
     </div>
 
-    <div class="glass-card py-2 px-4 d-flex align-items-center gap-3" style="border-radius: 18px;">
+    <div class="glass-card py-2 px-4 d-flex flex-wrap align-items-center gap-3">
         <div>
             <div class="metric-label" style="font-size: 0.68rem;">Target Milestone</div>
             <div class="fw-bold text-white" style="font-size: 0.95rem;">{{ pref.learning_goal }}</div>
         </div>
-        <div class="vr opacity-25"></div>
-        <div class="text-end text-nowrap">
+        <div class="vr opacity-25 d-none d-sm-block"></div>
+        <div class="text-sm-end text-nowrap">
             <div class="fw-bold text-warning" style="font-size: 0.92rem;">
                 <i class="bi bi-clock-history me-1"></i>{{ days_remaining }} days left
             </div>
-            <div class="text-muted" style="font-size: 0.72rem;">Due {{ pref.target_date }}</div>
+            <div class="text-secondary" style="font-size: 0.72rem;">Due {{ pref.target_date }}</div>
         </div>
     </div>
 </div>
 
-<!-- Option 1B Bento Hero Grid -->
+<!-- Hero Bento Grid -->
 <div class="row g-4 mb-4">
     <!-- Left Column (6 cols): AI Learning Path Hero Card -->
     <div class="col-lg-6">
@@ -49,70 +50,68 @@
             <div>
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
                     <span class="badge-iris-glow">
-                        <i class="bi bi-stars"></i> Highly Recommended
+                        <i class="bi bi-stars"></i> Top AI Focus
                     </span>
                     <span class="badge-glass-pill">
                         {% if top_rec %}
-                            Next Focus: {{ top_rec.subject_name }} &bull; {{ top_rec.topic_name }}
+                            {{ top_rec.subject_name }} &bull; {{ top_rec.topic_name }}
                         {% else %}
-                            Next Focus: Explore Enrolled Subjects
+                            Active Enrolled Curriculum
                         {% endif %}
                     </span>
                 </div>
 
-                <h2 class="fw-bold text-white mb-3" style="font-size: 1.75rem; letter-spacing: -0.02em;">
+                <h2 class="fw-bold text-white mb-3" style="font-size: 1.7rem; letter-spacing: -0.02em;">
                     AI Learning Path Recommendations
                 </h2>
 
                 {% if top_rec %}
-                    <p class="text-secondary mb-3" style="font-size: 0.96rem; line-height: 1.6;">
-                        <strong class="text-white">{{ top_rec.activity }}</strong> — {{ top_rec.reason }}
+                    <p class="text-secondary mb-3" style="font-size: 0.95rem; line-height: 1.6;">
+                        <strong class="text-white">{{ top_rec.activity }}</strong> &mdash; {{ top_rec.reason }}
                     </p>
                     <div class="d-flex flex-wrap gap-2 mb-4">
                         <span class="badge {% if top_rec.priority == 'HIGH' %}badge-priority-high{% elif top_rec.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}">
                             {{ top_rec.priority }} PRIORITY
                         </span>
                         <span class="badge-glass-pill">
-                            <i class="bi bi-clock"></i> {{ top_rec.duration }} mins suggested
+                            <i class="bi bi-clock text-info"></i> {{ top_rec.duration }} mins suggested
                         </span>
                     </div>
                 {% else %}
-                    <p class="text-secondary mb-4" style="font-size: 0.96rem; line-height: 1.6;">
-                        Your ML mastery model is standing by. Watch your topic-wise lectures and complete an adaptive module assessment to unlock personalized weak-topic diagnostics.
+                    <p class="text-secondary mb-4" style="font-size: 0.95rem; line-height: 1.6;">
+                        Watch your topic-wise lectures and complete an adaptive module quiz to generate individualized ML weak-topic recommendations.
                     </p>
                 {% endif %}
             </div>
 
             <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
                 <a href="{{ url_for('subjects') }}" class="btn btn-iris-white">
-                    Start Learning
+                    Start Learning <i class="bi bi-arrow-right ms-1"></i>
                 </a>
                 <a href="{{ url_for('recommendations') }}" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
-                    View All Insights <i class="bi bi-arrow-right ms-1"></i>
+                    View All Insights
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- Middle Column (3 cols): Circular Topic Mastery Gauges + Segmented Weekly Progress -->
+    <!-- Middle Column (3 cols): Circular Performance Gauges + Weekly Progress -->
     <div class="col-md-6 col-lg-3 d-flex flex-column gap-4">
-        <!-- Circular Topic Mastery Card -->
         <div class="glass-card flex-fill d-flex flex-column justify-content-between">
             <div class="d-flex align-items-center justify-content-between mb-3">
-                <h6 class="fw-bold text-white mb-0">Topic Mastery</h6>
-                <span class="text-muted small">ML Engine</span>
+                <h6 class="fw-bold text-white mb-0">Overall Performance</h6>
+                <span class="text-secondary small">ML Engine</span>
             </div>
 
-            <!-- Shared SVG Gradient -->
             <svg width="0" height="0" class="position-absolute">
                 <defs>
                     <linearGradient id="irisRingGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#a855f7" />
-                        <stop offset="100%" stop-color="#38bdf8" />
+                        <stop offset="0%" stop-color="#38BDF8" />
+                        <stop offset="100%" stop-color="#8B5CF6" />
                     </linearGradient>
                     <linearGradient id="irisRingGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#6366f1" />
-                        <stop offset="100%" stop-color="#10b981" />
+                        <stop offset="0%" stop-color="#6366F1" />
+                        <stop offset="100%" stop-color="#10B981" />
                     </linearGradient>
                 </defs>
             </svg>
@@ -129,7 +128,7 @@
                         </svg>
                         <div class="iris-gauge-value">{{ '%.0f'|format(avg_score) }}%</div>
                     </div>
-                    <div class="small text-muted mt-2 fw-semibold">Avg. Score</div>
+                    <div class="small text-secondary mt-2 fw-semibold">Avg. Score</div>
                 </div>
 
                 <div class="text-center">
@@ -143,58 +142,55 @@
                         </svg>
                         <div class="iris-gauge-value">{{ '%.0f'|format(avg_acc) }}%</div>
                     </div>
-                    <div class="small text-muted mt-2 fw-semibold">Accuracy</div>
+                    <div class="small text-secondary mt-2 fw-semibold">Accuracy</div>
                 </div>
             </div>
         </div>
 
-        <!-- Weekly Study Progress Segmented Card -->
         <div class="glass-card">
             <div class="d-flex align-items-center justify-content-between mb-2">
                 <h6 class="fw-bold text-white mb-0">Weekly Study Progress</h6>
                 <span class="small text-info fw-bold">{{ '%.0f'|format(hrs_pct) }}%</span>
             </div>
-            <div class="d-flex justify-content-between small text-muted mb-2">
+            <div class="d-flex justify-content-between small text-secondary mb-2">
                 <span>Logged: <strong class="text-white">{{ logged_hrs }}h</strong></span>
-                <span>Target: <strong class="text-white">{{ pref.hours_per_week }}h/wk</strong></span>
+                <span>Goal: <strong class="text-white">{{ pref.hours_per_week }}h/wk</strong></span>
             </div>
             <div class="segmented-bar-wrap mb-2">
                 <div class="segmented-bar-fill" style="width: {{ [hrs_pct, 8]|max if logged_hrs > 0 else 0 }}%;"></div>
             </div>
-            <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+            <div class="d-flex justify-content-between text-secondary" style="font-size: 0.72rem;">
                 <span>0h</span>
                 <span>{{ (pref.hours_per_week / 2)|round(1) }}h</span>
-                <span>Goal</span>
+                <span>Target</span>
             </div>
         </div>
     </div>
 
     <!-- Right Column (3 cols): Quick Counters + Today's To-Do -->
     <div class="col-md-12 col-lg-3 d-flex flex-column gap-4">
-        <!-- Lectures & Assessments Compact Stats -->
         <div class="glass-card">
             <div class="row g-2 text-center">
                 <div class="col-6">
                     <div class="glass-subtile p-3">
                         <div class="metric-label" style="font-size: 0.68rem;">Lectures Done</div>
                         <div class="fs-3 fw-bold text-success mt-1">{{ lecture_stats.completed_lectures or 0 }}</div>
-                        <div class="text-muted" style="font-size: 0.72rem;">Verified &ge;90%</div>
+                        <div class="text-secondary" style="font-size: 0.72rem;">Verified &ge;90%</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="glass-subtile p-3">
                         <div class="metric-label" style="font-size: 0.68rem;">Assessments</div>
                         <div class="fs-3 fw-bold text-warning mt-1">{{ attempt_stats.total_attempts or 0 }}</div>
-                        <div class="text-muted" style="font-size: 0.72rem;">Attempts Logged</div>
+                        <div class="text-secondary" style="font-size: 0.72rem;">Attempts Logged</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Today's To-Do Card -->
         <div class="glass-card flex-fill d-flex flex-column">
             <div class="d-flex align-items-center justify-content-between mb-3">
-                <h6 class="fw-bold text-white mb-0"><i class="bi bi-calendar-check text-info me-2"></i>Today's To-Do</h6>
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-calendar-check text-info me-2"></i>Current Study Plan</h6>
                 <a href="{{ url_for('todo') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1" style="font-size: 0.74rem;">Manage</a>
             </div>
 
@@ -211,7 +207,7 @@
                             </form>
                             <div class="text-truncate">
                                 <div class="fw-semibold text-white text-truncate" style="font-size: 0.84rem;">{{ task.title }}</div>
-                                <small class="text-muted" style="font-size: 0.72rem;">{{ task.duration }}m &bull; {{ task.due_date }}</small>
+                                <small class="text-secondary" style="font-size: 0.72rem;">{{ task.duration }}m &bull; {{ task.due_date }}</small>
                             </div>
                         </div>
                         <span class="badge {% if task.priority == 'HIGH' %}badge-priority-high{% elif task.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}" style="font-size: 0.65rem;">
@@ -221,8 +217,8 @@
                     {% endfor %}
                 </div>
             {% else %}
-                <div class="text-center py-3 text-muted my-auto">
-                    <p class="small mb-2">No pending study tasks for today.</p>
+                <div class="text-center py-3 text-secondary my-auto">
+                    <p class="small mb-2">No pending study tasks queued.</p>
                     <form action="{{ url_for('generate_study_plan') }}" method="POST" class="d-inline">
                         <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                         <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">
@@ -235,15 +231,14 @@
     </div>
 </div>
 
-<!-- Middle Section: Priority Recommendations List & Topic Mastery Pods -->
+<!-- Middle Section: Priority Recommendations Queue & Topic Mastery Distribution -->
 <div class="row g-4 mb-4">
-    <!-- Priority Recommendations -->
     <div class="col-lg-7">
         <div class="glass-card h-100">
             <div class="d-flex align-items-center justify-content-between mb-3">
                 <div>
-                    <h5 class="fw-bold text-white mb-1"><i class="bi bi-stars text-primary me-2"></i>Today's AI Focus Queue</h5>
-                    <p class="text-muted small mb-0">Prioritized by the ML topic mastery & priority engine</p>
+                    <h5 class="fw-bold text-white mb-1"><i class="bi bi-stars text-info me-2"></i>Today's AI Focus Queue</h5>
+                    <p class="text-secondary small mb-0">Prioritized by the ML topic mastery &amp; priority scoring engine</p>
                 </div>
                 <a href="{{ url_for('recommendations') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">View All</a>
             </div>
@@ -259,7 +254,7 @@
                             <span class="fw-bold text-white">{{ rec.subject_name }} &rarr; {{ rec.topic_name }}</span>
                         </div>
                         <p class="text-secondary small mb-1">{{ rec.activity }}</p>
-                        <div class="text-muted" style="font-size: 0.78rem;">
+                        <div class="text-secondary" style="font-size: 0.78rem;">
                             <i class="bi bi-info-circle text-info me-1"></i>{{ rec.reason }}
                         </div>
                     </div>
@@ -269,7 +264,7 @@
                 </div>
                 {% endfor %}
             {% else %}
-                <div class="text-center py-4 text-muted">
+                <div class="text-center py-4 text-secondary">
                     <i class="bi bi-check-circle fs-3 text-success d-block mb-2"></i>
                     <p class="mb-0">No urgent topic weaknesses detected. Keep studying your active subjects!</p>
                 </div>
@@ -277,16 +272,14 @@
         </div>
     </div>
 
-    <!-- Topic Mastery Breakdown Pods -->
     <div class="col-lg-5">
         <div class="glass-card h-100 d-flex flex-column justify-content-between">
             <div class="mb-3">
-                <h5 class="fw-bold text-white mb-1"><i class="bi bi-pie-chart-fill text-info me-2"></i>ML Topic Mastery Status</h5>
-                <p class="text-muted small mb-0">Live classification across enrolled topics</p>
+                <h5 class="fw-bold text-white mb-1"><i class="bi bi-pie-chart-fill text-info me-2"></i>Topic Mastery Distribution</h5>
+                <p class="text-secondary small mb-0">ML-classified mastery across enrolled topics</p>
             </div>
 
             <div class="d-flex flex-column gap-3">
-                <!-- Strong -->
                 <div class="p-3 rounded-4" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="fw-bold text-success small text-uppercase">Strong Mastery</span>
@@ -296,12 +289,11 @@
                         {% for t in strong_topics[:4] %}
                             <span class="badge-glass-pill py-1 px-2" style="font-size: 0.73rem;">{{ t.topic_name }}</span>
                         {% else %}
-                            <span class="text-muted small">No strong topics recorded yet.</span>
+                            <span class="text-secondary small">No strong topics recorded yet.</span>
                         {% endfor %}
                     </div>
                 </div>
 
-                <!-- Moderate -->
                 <div class="p-3 rounded-4" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25);">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="fw-bold text-warning small text-uppercase">Moderate Mastery</span>
@@ -311,13 +303,12 @@
                         {% for t in moderate_topics[:4] %}
                             <span class="badge-glass-pill py-1 px-2" style="font-size: 0.73rem;">{{ t.topic_name }}</span>
                         {% else %}
-                            <span class="text-muted small">No moderate topics recorded.</span>
+                            <span class="text-secondary small">No moderate topics recorded.</span>
                         {% endfor %}
                     </div>
                 </div>
 
-                <!-- Weak -->
-                <div class="p-3 rounded-4" style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.25);">
+                <div class="p-3 rounded-4" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25);">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="fw-bold text-danger small text-uppercase">Weak / Focus Required</span>
                         <span class="badge bg-danger rounded-pill">{{ weak_topics|length }}</span>
@@ -326,7 +317,7 @@
                         {% for t in weak_topics[:4] %}
                             <span class="badge badge-priority-high py-1 px-2" style="font-size: 0.73rem;">{{ t.topic_name }}</span>
                         {% else %}
-                            <span class="text-muted small">Great job! No weak topics detected.</span>
+                            <span class="text-secondary small">Great job! No weak topics detected.</span>
                         {% endfor %}
                     </div>
                 </div>
@@ -335,12 +326,12 @@
     </div>
 </div>
 
-<!-- Learning Analytics Overview (4 Chart.js Visualizations) -->
+<!-- 4 Chart.js Visualizations (Backed by Real Database Queries) -->
 <div class="row g-4 mb-2">
     <div class="col-lg-6">
         <div class="glass-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold text-white mb-0"><i class="bi bi-graph-up text-primary me-2"></i>Learning Analytics Overview</h6>
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-graph-up text-info me-2"></i>Performance Trend</h6>
                 <span class="badge-glass-pill" style="font-size: 0.72rem;">Recent Attempts</span>
             </div>
             <div style="height: 255px;">
@@ -376,7 +367,7 @@
     <div class="col-lg-6">
         <div class="glass-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold text-white mb-0"><i class="bi bi-clock-fill text-cyan me-2"></i>Weekly Study Distribution</h6>
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-clock-fill text-info me-2"></i>Planned Study Schedule</h6>
                 <span class="badge-glass-pill" style="font-size: 0.72rem;">Hours / Day</span>
             </div>
             <div style="height: 255px;">
@@ -398,7 +389,15 @@ document.addEventListener('DOMContentLoaded', () => {
             strong: {{ strong_topics|length }},
             moderate: {{ moderate_topics|length }},
             weak: {{ weak_topics|length }}
-        }
+        },
+        plannedTasks: [
+            {% for t in tasks %}
+            {
+                "day": "{{ t.due_date.strftime('%a') if t.due_date else '' }}",
+                "duration": {{ t.duration or 0 }}
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ]
     };
     initDashboardCharts(dashboardData);
 });

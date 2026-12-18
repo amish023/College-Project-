@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — {{ subject.name }}{% endblock %}
+{% block page_title %}{{ subject.name }}{% endblock %}
 
 {% block content %}
 <div class="mb-4">
@@ -36,12 +37,12 @@
                             <span class="badge-iris-glow">Module {{ m.sequence_no }}</span>
                             <h4 class="fw-bold text-white mb-0">{{ m.name }}</h4>
                         </div>
-                        <p class="text-muted small mb-0">{{ m.description }}</p>
+                        <p class="text-secondary small mb-0">{{ m.description }}</p>
                     </div>
 
                     <div class="d-flex flex-wrap align-items-center gap-3">
                         <div class="text-end d-none d-md-block">
-                            <small class="text-muted d-block fw-semibold">{{ m.completed_topics }} / {{ m.total_topics }} Topics Completed</small>
+                            <small class="text-secondary d-block fw-semibold">{{ m.completed_topics }} / {{ m.total_topics }} Topics Completed</small>
                             <div class="progress-bar-custom mt-1" style="width: 150px;">
                                 <div class="progress-bar-fill" style="width: {{ m.watch_progress }}%;"></div>
                             </div>
@@ -54,7 +55,7 @@
                                 </a>
                             {% else %}
                                 <span class="badge-glass-pill" title="Watch at least one topic lecture to unlock assessment">
-                                    <i class="bi bi-lock-fill me-1 text-warning"></i>Assessment Locked 🔒
+                                    <i class="bi bi-lock-fill me-1 text-warning"></i>Assessment Locked
                                 </span>
                             {% endif %}
                         {% endif %}
@@ -72,7 +73,7 @@
                     <thead>
                         <tr>
                             <th style="width: 60px;" class="ps-4">#</th>
-                            <th>Topic & Lecture Title</th>
+                            <th>Topic &amp; Lecture Title</th>
                             <th style="width: 130px;">Duration</th>
                             <th style="width: 180px;">Watch Progress</th>
                             <th style="width: 140px;" class="text-end pe-4">Action</th>
@@ -81,10 +82,10 @@
                     <tbody>
                         {% for top in m.topics %}
                         <tr>
-                            <td class="ps-4 fw-bold text-muted">{{ loop.index }}</td>
+                            <td class="ps-4 fw-bold text-secondary">{{ loop.index }}</td>
                             <td>
                                 <div class="fw-semibold text-white">{{ top.topic_name }}</div>
-                                <div class="small text-muted">
+                                <div class="small text-secondary">
                                     <i class="bi bi-youtube text-danger me-1"></i>{{ top.lecture_title or top.topic_name }}
                                 </div>
                             </td>
@@ -121,7 +122,7 @@
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="5" class="text-center text-muted py-3">No topics listed under this module yet.</td>
+                            <td colspan="5" class="text-center text-secondary py-3">No topics listed under this module yet.</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -131,7 +132,7 @@
     </div>
     {% else %}
     <div class="col-12">
-        <div class="glass-card p-5 text-center text-muted">
+        <div class="glass-card p-5 text-center text-secondary">
             <i class="bi bi-journal-x fs-1 mb-2 d-block"></i>
             <h5 class="text-white">No curriculum modules recorded for this subject yet.</h5>
         </div>

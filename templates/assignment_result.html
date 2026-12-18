@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — Assessment Result{% endblock %}
+{% block page_title %}Assessment Result &amp; ML Mastery Update{% endblock %}
 
 {% block content %}
-<div class="container py-3" style="max-width: 880px;">
+<div class="container py-2" style="max-width: 880px;">
     <!-- Result Summary Card -->
     <div class="glass-hero-iris p-4 p-md-5 text-center mb-4">
         <div class="d-inline-flex p-3 rounded-circle {% if attempt.score >= 70 %}bg-success-subtle{% elif attempt.score >= 40 %}bg-warning-subtle{% else %}bg-danger-subtle{% endif %} mb-3 mx-auto">
@@ -16,13 +17,13 @@
             <div class="col-6 col-sm-3">
                 <div class="glass-subtile p-3">
                     <div class="metric-label" style="font-size: 0.7rem;">Score</div>
-                    <div class="fs-3 fw-bold text-primary mt-1">{{ attempt.score }}%</div>
+                    <div class="fs-3 fw-bold text-info mt-1">{{ attempt.score }}%</div>
                 </div>
             </div>
             <div class="col-6 col-sm-3">
                 <div class="glass-subtile p-3">
                     <div class="metric-label" style="font-size: 0.7rem;">Accuracy</div>
-                    <div class="fs-3 fw-bold text-info mt-1">{{ attempt.accuracy }}%</div>
+                    <div class="fs-3 fw-bold text-white mt-1">{{ attempt.accuracy }}%</div>
                 </div>
             </div>
             <div class="col-6 col-sm-3">
@@ -34,7 +35,7 @@
             <div class="col-6 col-sm-3">
                 <div class="glass-subtile p-3">
                     <div class="metric-label" style="font-size: 0.7rem;">Time Taken</div>
-                    <div class="fs-3 fw-bold text-white mt-1">{{ attempt.time_spent_minutes }} min</div>
+                    <div class="fs-3 fw-bold text-warning mt-1">{{ attempt.time_spent_minutes }} min</div>
                 </div>
             </div>
         </div>
@@ -55,7 +56,7 @@
     </div>
 
     <!-- Question-by-Question Review -->
-    <h5 class="fw-bold text-white mb-3"><i class="bi bi-card-checklist text-primary me-2"></i>Detailed Question Review</h5>
+    <h5 class="fw-bold text-white mb-3"><i class="bi bi-card-checklist text-info me-2"></i>Detailed Question Review</h5>
 
     {% for a in answers %}
     <div class="glass-card p-4 mb-3">
@@ -84,7 +85,7 @@
             {% endif %}
         </div>
 
-        <div class="glass-subtile p-2 px-3 small text-muted">
+        <div class="glass-subtile p-2 px-3 small text-secondary">
             <i class="bi bi-lightbulb me-1 text-warning"></i>Concept: <strong class="text-white">{{ a.concept }}</strong> ({{ a.difficulty }} difficulty)
         </div>
     </div>

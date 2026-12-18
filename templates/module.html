@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — {{ module.name }}{% endblock %}
+{% block page_title %}Module {{ module.sequence_no }}: {{ module.name }}{% endblock %}
 
 {% block content %}
 <div class="mb-4">
@@ -28,7 +29,7 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div class="flex-grow-1" style="max-width: 620px;">
             <h6 class="fw-bold text-white mb-1">Module Learning Progress</h6>
-            <p class="text-secondary small mb-3">Watch all bifurcated topic lectures below to master this module and prepare for the adaptive evaluation.</p>
+            <p class="text-secondary small mb-3">Watch topic lectures below (&ge;90%) to master this module and unlock the adaptive assessment.</p>
             <div class="progress-bar-custom" style="height: 9px;">
                 <div class="progress-bar-fill" style="width: {{ overall_progress }}%;"></div>
             </div>
@@ -48,9 +49,9 @@
                 {% else %}
                     <div class="text-end">
                         <span class="badge-glass-pill px-3 py-2 fw-bold d-inline-flex mb-1">
-                            <i class="bi bi-lock-fill me-1 text-warning"></i>Assessment Locked 🔒
+                            <i class="bi bi-lock-fill me-1 text-warning"></i>Assessment Locked
                         </span>
-                        <small class="text-muted d-block">Watch any topic lecture (&ge;90%) to unlock</small>
+                        <small class="text-secondary d-block">Watch any topic lecture (&ge;90%) to unlock</small>
                     </div>
                 {% endif %}
             {% endif %}
@@ -86,12 +87,12 @@
             </div>
 
             <h6 class="fw-bold text-white mb-1 flex-grow-1">{{ tl.topic_name }}</h6>
-            <p class="text-muted small mb-3">
+            <p class="text-secondary small mb-3">
                 <i class="bi bi-youtube text-danger me-1"></i>{{ tl.lecture_title or tl.topic_name }}
             </p>
 
             <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto">
-                <span class="small text-muted">
+                <span class="small text-secondary">
                     <i class="bi bi-clock me-1"></i>{{ (tl.duration_seconds // 60) if tl.duration_seconds else 10 }} mins
                 </span>
 
@@ -107,7 +108,7 @@
     </div>
     {% else %}
     <div class="col-12">
-        <div class="glass-card p-4 text-center text-muted">
+        <div class="glass-card p-4 text-center text-secondary">
             <p class="mb-0">No topic lectures recorded for this module yet.</p>
         </div>
     </div>

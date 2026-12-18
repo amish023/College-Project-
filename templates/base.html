@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Personalised Learning{% endblock %}</title>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -14,179 +14,214 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
-    <!-- Custom CSS -->
+    <!-- Option C Global Design System -->
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
 </head>
-<body class="{% if current_student or request.endpoint != 'login' %}glass-theme{% endif %}">
+<body class="futuristic-app">
 
 {% if current_student %}
-<!-- Diffused Ambient Light Orbs (Option 1B Glassmorphic Frosted Iris) -->
-<div class="ambient-orbs" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-<div class="glass-app-shell">
-    <!-- FLOATING TOP FROSTED GLASS NAVBAR -->
-    <header class="glass-navbar-wrap">
-        <nav class="glass-navbar navbar navbar-expand-lg">
-            <div class="container-fluid px-2">
-                <!-- Brand -->
-                <a href="{{ url_for('dashboard') }}" class="glass-brand">
-                    <span class="brand-iris-badge">
+<div class="app-shell">
+    <!-- COLLAPSIBLE FUTURISTIC SIDEBAR (Real Verified Routes Only) -->
+    <aside class="app-sidebar" aria-label="Student Navigation">
+        <div class="sidebar-brand-bar">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-brand-link">
+                <span class="brand-mark-fut">
+                    <i class="bi bi-cpu-fill"></i>
+                </span>
+                <span class="sidebar-brand-text">Personalised Learning</span>
+            </a>
+            <button type="button" id="sidebarCollapseBtn" class="sidebar-collapse-btn d-none d-lg-inline-flex" title="Collapse or expand sidebar" aria-label="Toggle sidebar">
+                <i class="bi bi-layout-sidebar-inset"></i>
+            </button>
+            <button type="button" id="mobileDrawerCloseBtn" class="sidebar-collapse-btn d-lg-none" aria-label="Close navigation menu">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav-scroll">
+            <!-- Group 1: Overview -->
+            <div>
+                <div class="sidebar-group-label">Overview</div>
+                <div class="sidebar-nav-list">
+                    <a href="{{ url_for('dashboard') }}" class="sidebar-link {% if request.endpoint == 'dashboard' %}active{% endif %}" title="Dashboard">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Group 2: Learning -->
+            <div>
+                <div class="sidebar-group-label">Learning</div>
+                <div class="sidebar-nav-list">
+                    <a href="{{ url_for('subjects') }}" class="sidebar-link {% if request.endpoint in ['subjects', 'subject_detail', 'module', 'lecture'] %}active{% endif %}" title="My Subjects & Lectures">
+                        <i class="bi bi-book-half"></i>
+                        <span>My Subjects</span>
+                    </a>
+                    <a href="{{ url_for('select_subjects') }}" class="sidebar-link {% if request.endpoint == 'select_subjects' %}active{% endif %}" title="Customize Subjects & Priority">
+                        <i class="bi bi-sliders2"></i>
+                        <span>Customize Subjects</span>
+                    </a>
+                    <a href="{{ url_for('onboarding') }}" class="sidebar-link {% if request.endpoint == 'onboarding' %}active{% endif %}" title="Learning Goals & Style">
+                        <i class="bi bi-bullseye"></i>
+                        <span>Learning Goals</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Group 3: AI & Analytics -->
+            <div>
+                <div class="sidebar-group-label">AI &amp; Analytics</div>
+                <div class="sidebar-nav-list">
+                    <a href="{{ url_for('performance') }}" class="sidebar-link {% if request.endpoint in ['performance', 'assignment', 'assignment_result'] %}active{% endif %}" title="Performance & Assessments">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>Performance Analysis</span>
+                    </a>
+                    <a href="{{ url_for('recommendations') }}" class="sidebar-link {% if request.endpoint == 'recommendations' %}active{% endif %}" title="Weak Topics & AI Recommendations">
                         <i class="bi bi-stars"></i>
-                    </span>
-                    <span>Personalised Learning</span>
-                </a>
+                        <span>AI Recommendations</span>
+                    </a>
+                    <a href="{{ url_for('weekly_report') }}" class="sidebar-link {% if request.endpoint == 'weekly_report' %}active{% endif %}" title="Weekly Reports">
+                        <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                        <span>Weekly Reports</span>
+                    </a>
+                </div>
+            </div>
 
-                <!-- Mobile Toggler -->
-                <button class="navbar-toggler navbar-toggler-glass d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#irisTopNav" aria-controls="irisTopNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <i class="bi bi-list fs-4"></i>
-                </button>
+            <!-- Group 4: Study Planner -->
+            <div>
+                <div class="sidebar-group-label">Study Planner</div>
+                <div class="sidebar-nav-list">
+                    <a href="{{ url_for('study_plan') }}" class="sidebar-link {% if request.endpoint == 'study_plan' %}active{% endif %}" title="Adaptive Study Plan">
+                        <i class="bi bi-calendar2-check-fill"></i>
+                        <span>Study Plan</span>
+                    </a>
+                    <a href="{{ url_for('todo') }}" class="sidebar-link {% if request.endpoint == 'todo' %}active{% endif %}" title="Study To-Do List">
+                        <i class="bi bi-list-task"></i>
+                        <span>To-Do List</span>
+                    </a>
+                </div>
+            </div>
 
-                <!-- Center Nav Pills & Right Profile Pill -->
-                <div class="collapse navbar-collapse" id="irisTopNav">
-                    <div class="glass-nav-pills mx-auto">
-                        <a href="{{ url_for('dashboard') }}" class="glass-nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
-                            <i class="bi bi-grid-1x2-fill"></i>
-                            <span>Dashboard</span>
-                        </a>
-
-                        <!-- Courses Dropdown -->
-                        <div class="dropdown">
-                            <button class="glass-nav-link dropdown-toggle {% if request.endpoint in ['subjects', 'subject_detail', 'module', 'lecture', 'select_subjects', 'onboarding', 'browse_subjects'] %}active{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-book-half"></i>
-                                <span>Courses</span>
-                            </button>
-                            <ul class="dropdown-menu glass-dropdown-menu">
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint in ['subjects', 'subject_detail', 'module', 'lecture'] %}active-item{% endif %}" href="{{ url_for('subjects') }}">
-                                        <i class="bi bi-journal-bookmark-fill text-primary"></i> My Subjects & Lectures
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint == 'select_subjects' %}active-item{% endif %}" href="{{ url_for('select_subjects') }}">
-                                        <i class="bi bi-sliders text-info"></i> Customize Subjects & Priority
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint == 'onboarding' %}active-item{% endif %}" href="{{ url_for('onboarding') }}">
-                                        <i class="bi bi-bullseye text-warning"></i> My Goals & Preferences
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Analytics Dropdown -->
-                        <div class="dropdown">
-                            <button class="glass-nav-link dropdown-toggle {% if request.endpoint in ['performance', 'recommendations', 'weekly_report', 'assignment', 'assignment_result'] %}active{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-graph-up-arrow"></i>
-                                <span>Analytics</span>
-                            </button>
-                            <ul class="dropdown-menu glass-dropdown-menu">
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint in ['performance', 'assignment', 'assignment_result'] %}active-item{% endif %}" href="{{ url_for('performance') }}">
-                                        <i class="bi bi-activity text-info"></i> Performance & Assessments
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint == 'recommendations' %}active-item{% endif %}" href="{{ url_for('recommendations') }}">
-                                        <i class="bi bi-cpu-fill text-primary"></i> AI Recommendations
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint == 'weekly_report' %}active-item{% endif %}" href="{{ url_for('weekly_report') }}">
-                                        <i class="bi bi-file-earmark-bar-graph-fill text-success"></i> Weekly Report
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Planner Dropdown -->
-                        <div class="dropdown">
-                            <button class="glass-nav-link dropdown-toggle {% if request.endpoint in ['study_plan', 'todo'] %}active{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-calendar2-week-fill"></i>
-                                <span>Planner</span>
-                            </button>
-                            <ul class="dropdown-menu glass-dropdown-menu">
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint == 'study_plan' %}active-item{% endif %}" href="{{ url_for('study_plan') }}">
-                                        <i class="bi bi-calendar-check-fill text-primary"></i> Adaptive Study Plan
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item {% if request.endpoint == 'todo' %}active-item{% endif %}" href="{{ url_for('todo') }}">
-                                        <i class="bi bi-list-task text-info"></i> To-Do Checklist
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <a href="{{ url_for('profile') }}" class="glass-nav-link {% if request.endpoint in ['profile', 'change_semester'] %}active{% endif %}">
-                            <i class="bi bi-person-fill"></i>
-                            <span>Profile</span>
-                        </a>
-                    </div>
-
-                    <!-- Right Student Profile Pill & Sign Out -->
-                    <div class="student-pill ms-lg-3">
-                        <div class="text-end lh-sm">
-                            <a href="{{ url_for('profile') }}" class="text-decoration-none text-white fw-semibold d-block text-truncate" style="max-width: 140px; font-size: 0.84rem;">
-                                {{ current_student.full_name }}
-                            </a>
-                            <span class="text-muted" style="font-size: 0.72rem;">Semester {{ current_student.current_semester or '—' }}</span>
-                        </div>
-                        <a href="{{ url_for('profile') }}" class="iris-avatar" title="Student Profile">
-                            {{ current_student.full_name[0]|upper if current_student.full_name else 'S' }}
-                        </a>
-                        <form action="{{ url_for('logout') }}" method="POST" class="m-0">
-                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-                            <button type="submit" class="btn-glass-logout" title="Sign Out">
-                                <i class="bi bi-box-arrow-right"></i>
-                            </button>
-                        </form>
-                    </div>
+            <!-- Group 5: Account -->
+            <div>
+                <div class="sidebar-group-label">Account</div>
+                <div class="sidebar-nav-list">
+                    <a href="{{ url_for('profile') }}" class="sidebar-link {% if request.endpoint == 'profile' %}active{% endif %}" title="Profile & Preferences">
+                        <i class="bi bi-person-badge-fill"></i>
+                        <span>Profile &amp; Settings</span>
+                    </a>
+                    <a href="{{ url_for('change_semester') }}" class="sidebar-link {% if request.endpoint in ['change_semester', 'select_semester'] %}active{% endif %}" title="Change Semester">
+                        <i class="bi bi-arrow-repeat"></i>
+                        <span>Change Semester</span>
+                    </a>
                 </div>
             </div>
         </nav>
-    </header>
 
-    <!-- MAIN CONTENT AREA -->
-    <main class="glass-main">
-        <!-- Flash messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, msg in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show mb-4" role="alert">
-                        {{ msg }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+        <div class="sidebar-footer">
+            <form action="{{ url_for('logout') }}" method="POST" class="m-0">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <button type="submit" class="sidebar-logout-btn" title="Sign Out">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </aside>
 
-        {% block content %}{% endblock %}
-    </main>
+    <!-- MAIN CONTENT WORKSPACE -->
+    <div class="app-main-wrap">
+        <!-- Sticky Top Navigation Bar -->
+        <header class="app-topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileDrawerOpenBtn" class="mobile-drawer-btn d-lg-none" aria-label="Open navigation menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div class="topbar-title-group">
+                    <div class="topbar-breadcrumb">Personalised Learning &bull; Student Portal</div>
+                    <div class="topbar-page-title">{% block page_title %}Overview{% endblock %}</div>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="topbar-sem-pill">
+                    <i class="bi bi-mortarboard-fill me-1"></i>Semester {{ current_student.current_semester or '—' }}
+                </span>
+
+                <div class="dropdown">
+                    <button class="user-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar-circle">
+                            {{ current_student.full_name[0]|upper if current_student.full_name else 'S' }}
+                        </span>
+                        <span class="d-none d-sm-inline fw-semibold small text-truncate" style="max-width: 150px;">
+                            {{ current_student.full_name }}
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end fut-dropdown-menu">
+                        <li class="px-3 py-2">
+                            <div class="fw-bold text-white small text-truncate">{{ current_student.full_name }}</div>
+                            <div class="text-secondary" style="font-size: 0.74rem;">{{ current_student.email }}</div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item" href="{{ url_for('profile') }}">
+                                <i class="bi bi-person-fill text-info"></i> Profile &amp; Settings
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ url_for('onboarding') }}">
+                                <i class="bi bi-bullseye text-primary"></i> Learning Goals
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ url_for('change_semester') }}">
+                                <i class="bi bi-arrow-repeat text-warning"></i> Change Semester
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form action="{{ url_for('logout') }}" method="POST" class="m-0">
+                                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                                <button type="submit" class="dropdown-item text-danger w-100 text-start">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, msg in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show mb-4" role="alert">
+                            {{ msg }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 </div>
 
 {% else %}
 
-{% if request.endpoint != 'login' %}
-<div class="ambient-orbs" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-</div>
-{% endif %}
-
-<main class="position-relative" style="z-index: 2;">
+<main class="position-relative">
     <!-- Flash messages for Auth pages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-            <div class="container mt-3 position-relative" style="max-width: 500px; z-index: 20;">
+            <div class="container pt-3 position-relative" style="max-width: 560px; z-index: 30;">
                 {% for category, msg in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mb-2" role="alert">
                         {{ msg }}
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
@@ -198,6 +233,7 @@
     {% block auth_content %}{% endblock %}
     {% block fullpage_content %}{% endblock %}
 </main>
+
 {% endif %}
 
 <!-- Bootstrap 5 Bundle JS -->

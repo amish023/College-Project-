@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — {{ assignment.title }}{% endblock %}
+{% block page_title %}Adaptive Assessment{% endblock %}
 
 {% block content %}
-<div class="container py-3" style="max-width: 880px;">
+<div class="container py-2" style="max-width: 880px;">
     <!-- Assessment Header -->
     <div class="glass-hero-iris mb-4 d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3">
         <div>
@@ -40,22 +41,22 @@
             <div class="d-flex flex-column gap-2">
                 <label class="quiz-option-card p-3 d-flex align-items-center gap-3 cursor-pointer">
                     <input class="form-check-input fs-5 m-0" type="radio" name="q_{{ q.id }}" value="A" required>
-                    <span class="text-secondary">{{ q.option_a }}</span>
+                    <span class="text-white">{{ q.option_a }}</span>
                 </label>
 
                 <label class="quiz-option-card p-3 d-flex align-items-center gap-3 cursor-pointer">
                     <input class="form-check-input fs-5 m-0" type="radio" name="q_{{ q.id }}" value="B">
-                    <span class="text-secondary">{{ q.option_b }}</span>
+                    <span class="text-white">{{ q.option_b }}</span>
                 </label>
 
                 <label class="quiz-option-card p-3 d-flex align-items-center gap-3 cursor-pointer">
                     <input class="form-check-input fs-5 m-0" type="radio" name="q_{{ q.id }}" value="C">
-                    <span class="text-secondary">{{ q.option_c }}</span>
+                    <span class="text-white">{{ q.option_c }}</span>
                 </label>
 
                 <label class="quiz-option-card p-3 d-flex align-items-center gap-3 cursor-pointer">
                     <input class="form-check-input fs-5 m-0" type="radio" name="q_{{ q.id }}" value="D">
-                    <span class="text-secondary">{{ q.option_d }}</span>
+                    <span class="text-white">{{ q.option_d }}</span>
                 </label>
             </div>
         </div>

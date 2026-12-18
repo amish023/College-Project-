@@ -1,24 +1,74 @@
 {% extends 'base.html' %}
-{% block title %}Personalised Learning — AI Recommendations{% endblock %}
+{% block title %}Personalised Learning — AI Recommendations &amp; Weak Topics{% endblock %}
+{% block page_title %}Weak Topic Detection &amp; AI Recommendations{% endblock %}
 
 {% block content %}
-<div class="mb-4">
-    <span class="badge-iris-glow mb-2"><i class="bi bi-cpu-fill"></i> Explainable AI Engine</span>
-    <h1 class="h2 fw-bold text-white mb-1">AI Learning Priorities & Recommendations</h1>
-    <p class="text-secondary small mb-0">Explainable AI diagnoses based on your individual performance, weak topic detection, and subject priorities.</p>
+{% set weak_cnt = recommendations|selectattr('mastery', 'equalto', 'WEAK')|list|length %}
+{% set mod_cnt = recommendations|selectattr('mastery', 'equalto', 'MODERATE')|list|length %}
+{% set strong_cnt = recommendations|selectattr('mastery', 'equalto', 'STRONG')|list|length %}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+        <span class="badge-iris-glow mb-2"><i class="bi bi-cpu-fill"></i> Explainable AI Engine</span>
+        <h1 class="h2 fw-bold text-white mb-1">Weak Topic Detection &amp; AI Recommendations</h1>
+        <p class="text-secondary small mb-0">Individualized focus priorities computed from your ML topic mastery predictions and subject priority weights.</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2" id="recFilterBar">
+        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-rec-filter="ALL">All ({{ recommendations|length }})</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-rec-filter="HIGH">High Priority</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-rec-filter="MEDIUM">Medium</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-rec-filter="LOW">Low</button>
+    </div>
 </div>
 
-<div class="row g-4">
+<!-- Mastery Status Summary Strip -->
+<div class="row g-3 mb-4">
+    <div class="col-4">
+        <div class="glass-card p-3 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="metric-label" style="font-size: 0.68rem;">Weak Topics</div>
+                <div class="fs-4 fw-bold text-danger">{{ weak_cnt }}</div>
+            </div>
+            <span class="badge badge-mastery-weak rounded-pill px-2 py-1">WEAK</span>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="glass-card p-3 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="metric-label" style="font-size: 0.68rem;">Moderate</div>
+                <div class="fs-4 fw-bold text-warning">{{ mod_cnt }}</div>
+            </div>
+            <span class="badge badge-mastery-mod rounded-pill px-2 py-1">MODERATE</span>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="glass-card p-3 d-flex align-items-center justify-content-between">
+            <div>
+                <div class="metric-label" style="font-size: 0.68rem;">Strong</div>
+                <div class="fs-4 fw-bold text-success">{{ strong_cnt }}</div>
+            </div>
+            <span class="badge badge-mastery-strong rounded-pill px-2 py-1">STRONG</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4" id="recGrid">
     {% for rec in recommendations %}
-    <div class="col-lg-6">
+    <div class="col-lg-6 rec-card-col" data-priority="{{ rec.priority }}">
         <div class="glass-card h-100 d-flex flex-column justify-content-between">
             <div>
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                    <span class="badge {% if rec.priority == 'HIGH' %}badge-priority-high{% elif rec.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}">
-                        {{ rec.priority }} PRIORITY (Score: {{ rec.priority_score }})
-                    </span>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="badge {% if rec.priority == 'HIGH' %}badge-priority-high{% elif rec.priority == 'MEDIUM' %}badge-priority-med{% else %}badge-priority-low{% endif %}">
+                            {{ rec.priority }} PRIORITY (Score: {{ rec.priority_score }})
+                        </span>
+                        <span class="badge rounded-pill {% if rec.mastery == 'STRONG' %}badge-mastery-strong{% elif rec.mastery == 'MODERATE' %}badge-mastery-mod{% else %}badge-mastery-weak{% endif %}">
+                            {{ rec.mastery }}
+                        </span>
+                    </div>
                     <span class="badge-glass-pill">
-                        <i class="bi bi-clock"></i>{{ rec.duration }} minutes
+                        <i class="bi bi-clock text-info"></i>{{ rec.duration }} minutes
                     </span>
                 </div>
 
@@ -28,7 +78,7 @@
                 <!-- Explainable AI -->
                 <div class="glass-subtile p-3 mb-3">
                     <div class="small fw-bold text-white mb-1 text-uppercase">
-                        <i class="bi bi-search me-1 text-primary"></i>Why this topic needs attention
+                        <i class="bi bi-search me-1 text-info"></i>Why this topic needs attention
                     </div>
                     {% if rec.explanation_details %}
                         <ul class="small text-secondary mb-0 ps-3">
@@ -42,8 +92,8 @@
                 </div>
 
                 <!-- Recommended Action -->
-                <div class="p-3 rounded-4 mb-3" style="background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(167, 139, 250, 0.3);">
-                    <div class="small fw-bold text-primary mb-1 text-uppercase">
+                <div class="p-3 rounded-4 mb-3" style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);">
+                    <div class="small fw-bold text-info mb-1 text-uppercase">
                         <i class="bi bi-lightbulb-fill me-1"></i>Recommended Action
                     </div>
                     <p class="small text-white mb-0 fw-semibold">{{ rec.action }}</p>
@@ -51,7 +101,7 @@
             </div>
 
             <div class="pt-3 border-top d-flex align-items-center justify-content-between">
-                <small class="text-muted"><i class="bi bi-card-checklist me-1"></i>{{ rec.activity }}</small>
+                <small class="text-secondary"><i class="bi bi-card-checklist me-1"></i>{{ rec.activity }}</small>
                 {% if rec.module_id %}
                     <a href="{{ url_for('module', module_id=rec.module_id) }}" class="btn btn-iris-white btn-sm py-1 px-3">
                         Study Topic
@@ -65,7 +115,7 @@
         <div class="glass-card p-5 text-center">
             <i class="bi bi-check2-circle fs-1 text-success d-block mb-3"></i>
             <h4 class="fw-bold text-white">All Topics in Strong Standing</h4>
-            <p class="text-muted">You have no critical weak topics detected at this time. Maintain your current study pace!</p>
+            <p class="text-secondary">You have no critical weak topics detected at this time. Maintain your current study pace!</p>
             <a href="{{ url_for('study_plan') }}" class="btn btn-iris-white px-4 mx-auto">
                 View Weekly Study Plan
             </a>
@@ -73,4 +123,26 @@
     </div>
     {% endfor %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('[data-rec-filter]');
+    const cols = document.querySelectorAll('.rec-card-col');
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const p = btn.getAttribute('data-rec-filter');
+            btns.forEach(b => {
+                b.className = b === btn
+                    ? 'btn btn-sm btn-primary rounded-pill px-3'
+                    : 'btn btn-sm btn-outline-secondary rounded-pill px-3';
+            });
+            cols.forEach(c => {
+                c.style.display = (p === 'ALL' || c.getAttribute('data-priority') === p) ? '' : 'none';
+            });
+        });
+    });
+});
+</script>
 {% endblock %}

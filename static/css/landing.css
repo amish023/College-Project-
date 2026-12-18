@@ -4,13 +4,13 @@
    ========================================================================= */
 
 :root {
-  --fut-bg-0: #040714;
-  --fut-bg-1: #070d22;
-  --fut-bg-2: #0a122c;
-  --fut-surface: rgba(15, 23, 48, 0.62);
-  --fut-surface-strong: rgba(12, 18, 40, 0.82);
-  --fut-border: rgba(148, 163, 184, 0.16);
-  --fut-border-glow: rgba(56, 189, 248, 0.42);
+  --fut-bg-0: #080D1B;
+  --fut-bg-1: #0D1528;
+  --fut-bg-2: #121E35;
+  --fut-surface: rgba(18, 30, 53, 0.72);
+  --fut-surface-strong: rgba(13, 21, 40, 0.88);
+  --fut-border: rgba(37, 54, 83, 0.9);
+  --fut-border-glow: rgba(56, 189, 248, 0.45);
   --fut-blue: #38bdf8;
   --fut-electric: #2563eb;
   --fut-indigo: #6366f1;
@@ -18,7 +18,7 @@
   --fut-purple: #a855f7;
   --fut-emerald: #10b981;
   --fut-amber: #f59e0b;
-  --fut-rose: #f43f5e;
+  --fut-rose: #ef4444;
   --fut-text: #f8fafc;
   --fut-secondary: #cbd5e1;
   --fut-muted: #94a3b8;
@@ -65,7 +65,7 @@ body {
     radial-gradient(ellipse 65% 50% at 14% 18%, rgba(37, 99, 235, 0.22) 0%, transparent 70%),
     radial-gradient(ellipse 55% 48% at 86% 24%, rgba(139, 92, 246, 0.22) 0%, transparent 70%),
     radial-gradient(ellipse 50% 45% at 52% 92%, rgba(56, 189, 248, 0.14) 0%, transparent 72%),
-    linear-gradient(175deg, #040714 0%, #070d22 48%, #040817 100%);
+    linear-gradient(175deg, #080D1B 0%, #0D1528 50%, #080D1B 100%);
 }
 
 .fut-grid-overlay {

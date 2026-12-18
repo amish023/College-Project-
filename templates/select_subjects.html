@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — Customize Your Subjects{% endblock %}
+{% block page_title %}Customize Subjects &amp; Priority{% endblock %}
 
 {% block content %}
-<div class="container py-3" style="max-width: 940px;">
+<div class="container py-2" style="max-width: 940px;">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
             <span class="badge-iris-glow mb-2">Semester {{ semester_num }}</span>
@@ -42,7 +43,7 @@
                                 <label class="form-check-label fw-bold text-white d-block mb-0 cursor-pointer" for="sub_{{ sub.id }}">
                                     {{ sub.name }}
                                 </label>
-                                <small class="text-muted">{{ sub.description }}</small>
+                                <small class="text-secondary">{{ sub.description }}</small>
                             </td>
                             <td>
                                 <span class="badge-glass-pill">{{ sub.code or 'CORE' }}</span>
@@ -57,7 +58,7 @@
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">No subjects registered for this semester.</td>
+                            <td colspan="4" class="text-center text-secondary py-4">No subjects registered for this semester.</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -67,7 +68,7 @@
 
         <div class="d-flex justify-content-end gap-3">
             <button type="submit" class="btn btn-iris-white px-4 py-2 fw-semibold">
-                Save & Continue <i class="bi bi-arrow-right ms-2"></i>
+                Save &amp; Continue <i class="bi bi-arrow-right ms-2"></i>
             </button>
         </div>
     </form>

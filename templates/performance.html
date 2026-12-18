@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
-{% block title %}Personalised Learning — Performance Analytics{% endblock %}
+{% block title %}Personalised Learning — Performance Analysis{% endblock %}
+{% block page_title %}Performance Analysis &amp; ML Mastery{% endblock %}
 
 {% block content %}
-<div class="mb-4">
-    <span class="badge-iris-glow mb-2"><i class="bi bi-activity"></i> Telemetry & Mastery</span>
-    <h1 class="h2 fw-bold text-white mb-1">Student Performance Analytics</h1>
-    <p class="text-secondary small mb-0">Multi-factor learning evidence, ML mastery assessments, and historical attempt trajectories.</p>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+        <span class="badge-iris-glow mb-2"><i class="bi bi-activity"></i> Telemetry &amp; Analytics</span>
+        <h1 class="h2 fw-bold text-white mb-1">Student Performance Analysis</h1>
+        <p class="text-secondary small mb-0">Subject-wise performance, topic mastery predictions, accuracy trends, and persistent assessment attempts.</p>
+    </div>
+    <a href="{{ url_for('recommendations') }}" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+        <i class="bi bi-stars me-1"></i>View Weak-Topic Plan
+    </a>
 </div>
 
 <!-- High-Level Overview Metrics -->
@@ -13,39 +19,84 @@
     <div class="col-6 col-md-3">
         <div class="glass-card h-100">
             <span class="metric-label">Average Score</span>
-            <div class="metric-value text-primary">{{ overall.avg_score or 0.0 }}%</div>
-            <small class="text-muted">Assessment average</small>
+            <div class="metric-value text-info">{{ overall.avg_score or 0.0 }}%</div>
+            <small class="text-secondary">Assessment average</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
         <div class="glass-card h-100">
             <span class="metric-label">Average Accuracy</span>
-            <div class="metric-value text-info">{{ overall.avg_accuracy or 0.0 }}%</div>
-            <small class="text-muted">Precision rate</small>
+            <div class="metric-value text-white">{{ overall.avg_accuracy or 0.0 }}%</div>
+            <small class="text-secondary">Precision rate</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
         <div class="glass-card h-100">
             <span class="metric-label">Total Attempts</span>
             <div class="metric-value text-warning">{{ overall.total_attempts or 0 }}</div>
-            <small class="text-muted">Quizzes submitted</small>
+            <small class="text-secondary">Quizzes submitted</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
         <div class="glass-card h-100">
             <span class="metric-label">Active Study Time</span>
             <div class="metric-value text-success">{{ overall.total_study_hours or 0.0 }}h</div>
-            <small class="text-muted">Recorded assessment hours</small>
+            <small class="text-secondary">Recorded assessment hours</small>
         </div>
     </div>
 </div>
 
-<!-- Topic Mastery & Performance Table -->
+<!-- Real Database-Backed Charts Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-5">
+        <div class="glass-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-graph-up text-info me-2"></i>Performance Trend</h6>
+                <span class="badge-glass-pill" style="font-size: 0.72rem;">Attempt History</span>
+            </div>
+            <div style="height: 230px;">
+                <canvas id="perfPageTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="glass-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-bar-chart-fill text-info me-2"></i>Subject Accuracy</h6>
+                <span class="badge-glass-pill" style="font-size: 0.72rem;">Enrolled</span>
+            </div>
+            <div style="height: 230px;">
+                <canvas id="perfPageSubjectChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="glass-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-white mb-0"><i class="bi bi-pie-chart text-success me-2"></i>ML Mastery</h6>
+                <span class="badge-glass-pill" style="font-size: 0.72rem;">Topics</span>
+            </div>
+            <div style="height: 230px;">
+                <canvas id="perfPageMasteryChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Topic Mastery & Performance Table with Live Filters -->
 <div class="glass-card p-4 mb-4">
-    <h5 class="fw-bold text-white mb-3"><i class="bi bi-cpu-fill text-primary me-2"></i>Topic Mastery & Explainable Analytics</h5>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <h5 class="fw-bold text-white mb-0"><i class="bi bi-cpu-fill text-info me-2"></i>Topic Mastery &amp; Explainable Analytics</h5>
+        <div class="d-flex flex-wrap gap-2" id="masteryFilterBar">
+            <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-mastery-filter="ALL">All</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-mastery-filter="WEAK">Weak</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-mastery-filter="MODERATE">Moderate</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-mastery-filter="STRONG">Strong</button>
+        </div>
+    </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0" id="topicMasteryTable">
             <thead>
                 <tr>
                     <th>Subject</th>
@@ -53,6 +104,7 @@
                     <th>ML Mastery</th>
                     <th>Priority Score</th>
                     <th>Accuracy</th>
+                    <th>Previous Score</th>
                     <th>Attempts</th>
                     <th>Study Time</th>
                     <th>Improvement</th>
@@ -60,7 +112,7 @@
             </thead>
             <tbody>
                 {% for r in rows %}
-                <tr>
+                <tr data-mastery="{{ r.mastery }}">
                     <td class="fw-semibold text-white">{{ r.subject_name }}</td>
                     <td class="text-secondary">{{ r.topic_name }}</td>
                     <td>
@@ -74,6 +126,7 @@
                         </span>
                     </td>
                     <td class="fw-bold text-info">{{ r.accuracy }}%</td>
+                    <td class="text-secondary">{{ r.previous_score or 0 }}%</td>
                     <td>{{ r.attempts }}</td>
                     <td>{{ r.time_spent }} mins</td>
                     <td>
@@ -82,13 +135,13 @@
                         {% elif r.improvement < 0 %}
                             <span class="text-danger fw-bold">{{ r.improvement }}%</span>
                         {% else %}
-                            <span class="text-muted">0.0%</span>
+                            <span class="text-secondary">0.0%</span>
                         {% endif %}
                     </td>
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="8" class="text-center text-muted py-4">No topic performance records logged yet. Complete an assessment to initialize records.</td>
+                    <td colspan="9" class="text-center text-secondary py-4">No topic performance records logged yet. Complete an assessment to initialize records.</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -96,7 +149,7 @@
     </div>
 </div>
 
-<!-- Historical Attempts Table -->
+<!-- Historical Attempts Table (Section 25: Never Overwrite History) -->
 <div class="glass-card p-4">
     <h5 class="fw-bold text-white mb-3"><i class="bi bi-clock-history text-info me-2"></i>Assessment History (Persistent Log)</h5>
 
@@ -105,7 +158,7 @@
             <thead>
                 <tr>
                     <th>Attempt Date</th>
-                    <th>Subject & Assessment</th>
+                    <th>Subject &amp; Assessment</th>
                     <th>Score</th>
                     <th>Accuracy</th>
                     <th>Correct</th>
@@ -116,13 +169,13 @@
             <tbody>
                 {% for att in attempts %}
                 <tr>
-                    <td class="small text-muted">{{ att.submitted_at }}</td>
+                    <td class="small text-secondary">{{ att.submitted_at }}</td>
                     <td>
                         <div class="fw-bold text-white">{{ att.assignment_title }}</div>
-                        <small class="text-muted">{{ att.subject_name }} &bull; {{ att.module_name }}</small>
+                        <small class="text-secondary">{{ att.subject_name }} &bull; {{ att.module_name }}</small>
                     </td>
-                    <td class="fw-bold text-primary">{{ att.score }}%</td>
-                    <td class="fw-semibold text-info">{{ att.accuracy }}%</td>
+                    <td class="fw-bold text-info">{{ att.score }}%</td>
+                    <td class="fw-semibold text-white">{{ att.accuracy }}%</td>
                     <td>{{ att.correct_answers }} / {{ att.correct_answers + att.incorrect_answers }}</td>
                     <td>{{ att.time_spent_minutes }} mins</td>
                     <td>
@@ -133,11 +186,165 @@
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="7" class="text-center text-muted py-4">No historical attempts recorded yet.</td>
+                    <td colspan="7" class="text-center text-secondary py-4">No historical attempts recorded yet.</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Mastery Table Filtering
+    const filterButtons = document.querySelectorAll('[data-mastery-filter]');
+    const tableRows = document.querySelectorAll('#topicMasteryTable tbody tr[data-mastery]');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-mastery-filter');
+            filterButtons.forEach(b => {
+                b.className = b === btn
+                    ? 'btn btn-sm btn-primary rounded-pill px-3'
+                    : 'btn btn-sm btn-outline-secondary rounded-pill px-3';
+            });
+            tableRows.forEach(tr => {
+                tr.style.display = (val === 'ALL' || tr.getAttribute('data-mastery') === val) ? '' : 'none';
+            });
+        });
+    });
+
+    if (!window.Chart) return;
+    Chart.defaults.color = '#94A3B8';
+    Chart.defaults.font.family = "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif";
+
+    const tooltipStyle = {
+        backgroundColor: '#0D1528',
+        titleColor: '#F8FAFC',
+        bodyColor: '#CBD5E1',
+        borderColor: '#253653',
+        borderWidth: 1,
+        padding: 10,
+        cornerRadius: 10
+    };
+
+    const attemptsData = [
+        {% for att in attempts|reverse %}
+        {
+            "label": "{{ att.submitted_at.strftime('%b %d') if att.submitted_at else 'Attempt ' ~ loop.index }}",
+            "score": {{ att.score or 0 }},
+            "accuracy": {{ att.accuracy or 0 }}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const topicRowsData = [
+        {% for r in rows %}
+        {
+            "subject": {{ r.subject_name|tojson }},
+            "accuracy": {{ r.accuracy or 0 }},
+            "mastery": {{ r.mastery|tojson }}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    // Chart 1: Trend
+    const tCtx = document.getElementById('perfPageTrendChart');
+    if (tCtx) {
+        const hasAtt = attemptsData.length > 0;
+        new Chart(tCtx, {
+            type: 'line',
+            data: {
+                labels: hasAtt ? attemptsData.map(a => a.label) : ['No attempts'],
+                datasets: [
+                    {
+                        label: 'Score (%)',
+                        data: hasAtt ? attemptsData.map(a => a.score) : [0],
+                        borderColor: '#38BDF8',
+                        backgroundColor: 'rgba(56, 189, 248, 0.16)',
+                        fill: true,
+                        tension: 0.35
+                    },
+                    {
+                        label: 'Accuracy (%)',
+                        data: hasAtt ? attemptsData.map(a => a.accuracy) : [0],
+                        borderColor: '#8B5CF6',
+                        borderDash: [5, 5],
+                        tension: 0.35
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { min: 0, max: 100, grid: { color: 'rgba(148,163,184,0.1)' } }
+                },
+                plugins: { legend: { labels: { color: '#CBD5E1', usePointStyle: true } }, tooltip: tooltipStyle }
+            }
+        });
+    }
+
+    // Chart 2: Subject Accuracy
+    const sCtx = document.getElementById('perfPageSubjectChart');
+    if (sCtx) {
+        const bySubj = {};
+        topicRowsData.forEach(r => {
+            if (!bySubj[r.subject]) bySubj[r.subject] = [];
+            bySubj[r.subject].push(Number(r.accuracy) || 0);
+        });
+        const sLabels = Object.keys(bySubj);
+        const sVals = sLabels.map(k => (bySubj[k].reduce((a, b) => a + b, 0) / bySubj[k].length).toFixed(1));
+        new Chart(sCtx, {
+            type: 'bar',
+            data: {
+                labels: sLabels.length ? sLabels : ['No subjects'],
+                datasets: [{
+                    label: 'Avg Accuracy (%)',
+                    data: sVals.length ? sVals : [0],
+                    backgroundColor: '#38BDF8',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { min: 0, max: 100, grid: { color: 'rgba(148,163,184,0.1)' } }
+                },
+                plugins: { legend: { display: false }, tooltip: tooltipStyle }
+            }
+        });
+    }
+
+    // Chart 3: Mastery Doughnut
+    const mCtx = document.getElementById('perfPageMasteryChart');
+    if (mCtx) {
+        const strong = topicRowsData.filter(r => r.mastery === 'STRONG').length;
+        const mod = topicRowsData.filter(r => r.mastery === 'MODERATE').length;
+        const weak = topicRowsData.filter(r => r.mastery === 'WEAK').length;
+        new Chart(mCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Strong', 'Moderate', 'Weak'],
+                datasets: [{
+                    data: [strong, mod, weak],
+                    backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+                    borderColor: '#121E35',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: { legend: { position: 'bottom', labels: { color: '#CBD5E1', usePointStyle: true } }, tooltip: tooltipStyle }
+            }
+        });
+    }
+});
+</script>
 {% endblock %}

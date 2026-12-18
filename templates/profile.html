@@ -1,12 +1,13 @@
 {% extends 'base.html' %}
-{% block title %}Personalised Learning — Student Profile{% endblock %}
+{% block title %}Personalised Learning — Student Profile &amp; Settings{% endblock %}
+{% block page_title %}Student Profile &amp; Settings{% endblock %}
 
 {% block content %}
 <div class="container py-2" style="max-width: 920px;">
     <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
         <div>
             <span class="badge-iris-glow mb-2"><i class="bi bi-person-badge"></i> Student Identity</span>
-            <h1 class="h2 fw-bold text-white mb-1">Student Profile & Settings</h1>
+            <h1 class="h2 fw-bold text-white mb-1">Student Profile &amp; Settings</h1>
             <p class="text-secondary small mb-0">Manage your academic credentials, learning targets, and semester configuration.</p>
         </div>
         <a href="{{ url_for('change_semester') }}" class="btn btn-outline-danger rounded-pill px-4 fw-semibold">
@@ -16,7 +17,7 @@
 
     <!-- Student Credentials Card -->
     <div class="glass-card p-4 mb-4">
-        <h5 class="fw-bold text-white mb-3"><i class="bi bi-person-badge text-primary me-2"></i>Account Details</h5>
+        <h5 class="fw-bold text-white mb-3"><i class="bi bi-person-badge text-info me-2"></i>Account Details</h5>
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="metric-label">Full Name</label>
@@ -58,14 +59,14 @@
                     </span>
                 </span>
             {% else %}
-                <span class="text-muted small">No subjects active.</span>
+                <span class="text-secondary small">No subjects active.</span>
             {% endfor %}
         </div>
     </div>
 
     <!-- Preferences Edit Form -->
     <div class="glass-card p-4">
-        <h5 class="fw-bold text-white mb-3"><i class="bi bi-sliders text-primary me-2"></i>Edit Learning Preferences</h5>
+        <h5 class="fw-bold text-white mb-3"><i class="bi bi-sliders text-info me-2"></i>Edit Learning Preferences</h5>
         <form method="POST" action="{{ url_for('profile_update') }}">
             <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
 

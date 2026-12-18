@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — Change Semester{% endblock %}
+{% block page_title %}Change Academic Semester{% endblock %}
 
 {% block content %}
-<div class="container py-3" style="max-width: 860px;">
+<div class="container py-2" style="max-width: 860px;">
     <div class="mb-4">
         <a href="{{ url_for('profile') }}" class="btn btn-outline-secondary btn-sm rounded-pill mb-3 px-3">
             <i class="bi bi-arrow-left me-1"></i>Back to Profile
@@ -35,7 +36,7 @@
                         <input class="form-check-input fs-5 m-0" type="radio" name="semester" value="{{ sem.semester_number }}" {% if current_sem == sem.semester_number %}checked{% endif %} required>
                         <div>
                             <div class="fw-bold text-white">{{ sem.name }}</div>
-                            <small class="text-muted">{{ sem.description }}</small>
+                            <small class="text-secondary">{{ sem.description }}</small>
                         </div>
                     </div>
                 </label>

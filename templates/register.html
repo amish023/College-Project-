@@ -2,70 +2,145 @@
 {% block title %}Personalised Learning — Create Account{% endblock %}
 
 {% block auth_content %}
-<div class="auth-wrapper">
-    <div class="auth-box">
-        <div class="text-center mb-4">
-            <div class="brand-iris-badge mx-auto mb-3" style="width: 56px; height: 56px; font-size: 1.5rem;">
-                <i class="bi bi-person-plus-fill"></i>
+<canvas id="authNeuralCanvas" aria-hidden="true"></canvas>
+
+<div class="auth-split-wrapper">
+    <div class="auth-split-container">
+        <!-- LEFT SECTION: Consistent Branding & Onboarding Preview -->
+        <div class="auth-brand-panel">
+            <a href="{{ url_for('index') }}" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-4">
+                <span class="brand-mark-fut"><i class="bi bi-cpu-fill"></i></span>
+                <span class="fw-bold text-white fs-5">Personalised Learning</span>
+            </a>
+
+            <h1 class="display-5 fw-bold text-white mb-3" style="letter-spacing: -0.03em; line-height: 1.12;">
+                Start Your <span style="background: linear-gradient(95deg, #38BDF8, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Adaptive Journey.</span>
+            </h1>
+
+            <p class="text-secondary fs-6 mb-4" style="max-width: 490px;">
+                Create your student account once. Right after registration, you will select your semester (1&ndash;8), customize your active subjects, and configure your weekly study target.
+            </p>
+
+            <div class="auth-preview-widget d-none d-md-block text-start">
+                <div class="small fw-bold text-info text-uppercase mb-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">Quick Onboarding Flow</div>
+                <div class="d-flex flex-column gap-2 small text-secondary">
+                    <div><strong class="text-white">1.</strong> Register Account &rarr; Secure Werkzeug Password Hashing</div>
+                    <div><strong class="text-white">2.</strong> Choose Current Semester (1st &ndash; 8th Semester)</div>
+                    <div><strong class="text-white">3.</strong> Customize Subjects &amp; Priorities (HIGH / MED / LOW)</div>
+                    <div><strong class="text-white">4.</strong> Generate Your Initial Adaptive Weekly Plan</div>
+                </div>
             </div>
-            <h2 class="h3 fw-bold text-white mb-1">Create your Personalised Learning account</h2>
-            <p class="text-muted small mb-0">Join your AI-driven adaptive study platform</p>
         </div>
 
-        <form method="POST" action="{{ url_for('register') }}">
-            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-
-            <div class="mb-3">
-                <label class="form-label fw-semibold small text-secondary">Full Name</label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-person"></i></span>
-                    <input type="text" name="full_name" class="form-control border-start-0" placeholder="e.g. Amish Sharma" required autofocus>
+        <!-- RIGHT SECTION: Registration Card -->
+        <div>
+            <div class="auth-card-fut">
+                <div class="mb-4">
+                    <span class="badge-glass-pill mb-2"><i class="bi bi-person-plus-fill text-info"></i> Student Registration</span>
+                    <h2 class="h3 fw-bold text-white mb-1">Create your Personalised Learning account</h2>
+                    <p class="text-secondary small mb-0">Fill in your details below to unlock your personal study workspace.</p>
                 </div>
-            </div>
 
-            <div class="mb-3">
-                <label class="form-label fw-semibold small text-secondary">Email Address</label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                    <input type="email" name="email" class="form-control border-start-0" placeholder="amish@university.edu" required>
-                </div>
-            </div>
+                <form method="POST" action="{{ url_for('register') }}" id="registerForm">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
 
-            <div class="row g-2 mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold small text-secondary">Password (min. 8 chars)</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                        <input type="password" name="password" class="form-control border-start-0" placeholder="••••••••" minlength="8" required>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary" for="full_name">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                            <input type="text" name="full_name" id="full_name" class="form-control border-start-0" placeholder="e.g. Amish Sharma" minlength="2" required autofocus>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold small text-secondary">Confirm Password</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
-                        <input type="password" name="confirm_password" class="form-control border-start-0" placeholder="••••••••" minlength="8" required>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary" for="reg_email">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input type="email" name="email" id="reg_email" class="form-control border-start-0" placeholder="student@university.edu" required>
+                        </div>
                     </div>
+
+                    <div class="row g-3 mb-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary" for="regPassword">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                <input type="password" name="password" id="regPassword" class="form-control border-start-0 border-end-0" placeholder="Min. 8 characters" minlength="8" required>
+                                <button type="button" class="btn password-toggle-btn px-3" data-toggle-password="regPassword" aria-label="Toggle password visibility">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary" for="regConfirmPassword">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                                <input type="password" name="confirm_password" id="regConfirmPassword" class="form-control border-start-0 border-end-0" placeholder="Repeat password" minlength="8" required>
+                                <button type="button" class="btn password-toggle-btn px-3" data-toggle-password="regConfirmPassword" aria-label="Toggle confirm password visibility">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="passwordHint" class="form-text mb-3">
+                        Password must be at least 8 characters long.
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small text-secondary" for="roll_number">Roll Number <span class="text-muted fw-normal">(optional)</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                            <input type="text" name="roll_number" id="roll_number" class="form-control border-start-0" placeholder="e.g. 2026-CSE-042">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-iris-primary w-100 py-3 fs-6 mb-4">
+                        <i class="bi bi-check2-circle me-2"></i>Register &amp; Personalize
+                    </button>
+                </form>
+
+                <div class="pt-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+                    <span class="text-secondary">
+                        Already registered? <a href="{{ url_for('login') }}" class="text-info fw-bold text-decoration-none">Sign in here</a>
+                    </span>
+                    <a href="{{ url_for('index') }}" class="text-secondary text-decoration-none">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Home
+                    </a>
                 </div>
             </div>
-
-            <div class="mb-4">
-                <label class="form-label fw-semibold small text-secondary">Roll Number <span class="text-muted fw-normal">(optional)</span></label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-card-text"></i></span>
-                    <input type="text" name="roll_number" class="form-control border-start-0" placeholder="e.g. 2026-CSE-042">
-                </div>
-            </div>
-
-            <button type="submit" class="btn btn-iris-primary w-100 py-2 rounded-pill fw-semibold mb-3">
-                <i class="bi bi-check2-circle me-2"></i>Register & Personalize
-            </button>
-        </form>
-
-        <div class="text-center mt-3 pt-3 border-top">
-            <p class="text-muted small mb-0">
-                Already registered? <a href="{{ url_for('login') }}" class="text-info fw-semibold text-decoration-none">Sign in here</a>
-            </p>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth_neural.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const pw = document.getElementById('regPassword');
+    const cpw = document.getElementById('regConfirmPassword');
+    const hint = document.getElementById('passwordHint');
+    if (pw && cpw && hint) {
+        const validateMatch = () => {
+            if (!cpw.value) {
+                hint.className = 'form-text mb-3';
+                hint.textContent = 'Password must be at least 8 characters long.';
+                return;
+            }
+            if (pw.value.length < 8) {
+                hint.className = 'form-text text-warning mb-3';
+                hint.textContent = 'Password must contain at least 8 characters.';
+            } else if (pw.value !== cpw.value) {
+                hint.className = 'form-text text-danger mb-3';
+                hint.textContent = 'Passwords do not match yet.';
+            } else {
+                hint.className = 'form-text text-success mb-3';
+                hint.textContent = 'Passwords match and meet length requirements.';
+            }
+        };
+        pw.addEventListener('input', validateMatch);
+        cpw.addEventListener('input', validateMatch);
+    }
+});
+</script>
 {% endblock %}

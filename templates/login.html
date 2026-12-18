@@ -1,212 +1,135 @@
 {% extends 'base.html' %}
-{% block title %}Personalised Learning — Access Terminal{% endblock %}
+{% block title %}Personalised Learning — Login{% endblock %}
 
 {% block auth_content %}
-<div class="tech-auth-wrapper">
-    <canvas id="matrix-canvas"></canvas>
-    <div class="tech-grid"></div>
-    <div class="scanlines"></div>
-    
-    <div class="tech-auth-box">
-        <div class="tech-header">
-            <div class="terminal-bar">
-                <div class="terminal-dots">
-                    <span class="dot close"></span>
-                    <span class="dot minimize"></span>
-                    <span class="dot maximize"></span>
-                </div>
-                <div class="terminal-title">AUTH_TERMINAL_v2.4.1</div>
-            </div>
-            <div class="tech-brand">
-                <span class="bracket">[</span>
-                <span class="brand-name">PERSONALISED LEARNING</span>
-                <span class="bracket">]</span>
-                <span class="version-tag">AI_ADAPTIVE_PLATFORM</span>
-            </div>
-            <div class="status-line">
-                <span class="status-dot active"></span>
-                <span class="status-text">SYSTEM_ONLINE</span>
-                <span class="status-dot warning"></span>
-                <span class="status-text">AWAITING_CREDENTIALS</span>
-            </div>
-        </div>
+<canvas id="authNeuralCanvas" aria-hidden="true"></canvas>
 
-        <form method="POST" action="{{ url_for('login') }}" class="tech-form" id="loginForm">
-            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-            
-            <div class="tech-input-group">
-                <label class="tech-label" for="email">
-                    <span class="label-prefix">></span>
-                    <span class="label-text">USER_IDENTIFIER</span>
-                    <span class="label-suffix">_</span>
-                </label>
-                <div class="input-wrapper">
-                    <span class="input-icon">◈</span>
-                    <input 
-                        type="email" 
-                        name="email" 
-                        id="email" 
-                        class="tech-input" 
-                        placeholder="student@university.edu" 
-                        required 
-                        autofocus
-                        autocomplete="email"
-                    >
-                    <span class="input-border"></span>
-                </div>
-                <div class="input-hint">VALID_EMAIL_REQUIRED</div>
-            </div>
+<div class="auth-split-wrapper">
+    <div class="auth-split-container">
+        <!-- LEFT SECTION: Brand Identity & AI Learning Illustration -->
+        <div class="auth-brand-panel">
+            <a href="{{ url_for('index') }}" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-4">
+                <span class="brand-mark-fut"><i class="bi bi-cpu-fill"></i></span>
+                <span class="fw-bold text-white fs-5">Personalised Learning</span>
+            </a>
 
-            <div class="tech-input-group">
-                <label class="tech-label" for="password">
-                    <span class="label-prefix">></span>
-                    <span class="label-text">ACCESS_KEY</span>
-                    <span class="label-suffix">_</span>
-                </label>
-                <div class="input-wrapper">
-                    <span class="input-icon">▣</span>
-                    <input 
-                        type="password" 
-                        name="password" 
-                        id="password" 
-                        class="tech-input" 
-                        placeholder="••••••••" 
-                        required
-                        autocomplete="current-password"
-                    >
-                    <span class="input-border"></span>
-                    <button type="button" class="tech-toggle-visibility" aria-label="Toggle password visibility">
-                        <span class="eye-open">▢</span>
-                        <span class="eye-closed">▣</span>
-                    </button>
-                </div>
-                <div class="input-hint">MIN_8_CHARS_REQUIRED</div>
-            </div>
+            <h1 class="display-5 fw-bold text-white mb-3" style="letter-spacing: -0.03em; line-height: 1.12;">
+                Welcome Back to <span style="background: linear-gradient(95deg, #38BDF8, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Smarter Learning.</span>
+            </h1>
 
-            <button type="submit" class="tech-submit-btn" id="submitBtn">
-                <span class="btn-text">
-                    <span class="prefix">[</span>
-                    <span class="action">INITIATE_SESSION</span>
-                    <span class="suffix">]</span>
-                </span>
-                <span class="btn-loader">
-                    <span class="loader-dot"></span>
-                    <span class="loader-dot"></span>
-                    <span class="loader-dot"></span>
-                </span>
-                <span class="btn-glitch">INITIATE_SESSION</span>
-            </button>
-        </form>
-
-        <div class="tech-footer">
-            <div class="divider">
-                <span class="divider-line"></span>
-                <span class="divider-text">OR</span>
-                <span class="divider-line"></span>
-            </div>
-            <p class="tech-register-text">
-                <span class="bracket">[</span>
-                <a href="{{ url_for('register') }}" class="tech-link">REGISTER_NEW_AGENT</a>
-                <span class="bracket">]</span>
+            <p class="text-secondary fs-6 mb-4" style="max-width: 490px;">
+                Sign in to access your AI-powered student workspace, track lecture progress, uncover weak topics, and follow your adaptive weekly study schedule.
             </p>
+
+            <!-- Illustrative Learning Visualization -->
+            <div class="auth-preview-widget d-none d-md-block text-start">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold text-info text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.06em;">Adaptive Learning Pipeline</span>
+                    <span class="badge bg-primary-subtle rounded-pill">Illustrative View</span>
+                </div>
+                <svg viewBox="0 0 360 88" class="w-100" style="height: 82px;">
+                    <defs>
+                        <linearGradient id="loginCurveGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#38BDF8" />
+                            <stop offset="100%" stop-color="#8B5CF6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 10 70 Q 75 62, 130 46 T 245 28 T 350 12" fill="none" stroke="url(#loginCurveGrad)" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="130" cy="46" r="4.5" fill="#38BDF8" />
+                    <circle cx="245" cy="28" r="4.5" fill="#6366F1" />
+                    <circle cx="350" cy="12" r="5" fill="#8B5CF6" />
+                </svg>
+                <div class="d-flex justify-content-between small text-secondary pt-1" style="font-size: 0.76rem;">
+                    <span>Tracked Lectures</span>
+                    <span>ML Mastery Model</span>
+                    <span>Weekly Study Plan</span>
+                </div>
+            </div>
+
+            <!-- 3 Key Benefits -->
+            <div class="mt-3">
+                <div class="auth-benefit-row">
+                    <span class="auth-benefit-dot"><i class="bi bi-calendar2-check-fill"></i></span>
+                    <span>Personalized Study Plans</span>
+                </div>
+                <div class="auth-benefit-row">
+                    <span class="auth-benefit-dot"><i class="bi bi-graph-up-arrow"></i></span>
+                    <span>AI-Based Performance Analysis</span>
+                </div>
+                <div class="auth-benefit-row mb-0">
+                    <span class="auth-benefit-dot"><i class="bi bi-stars"></i></span>
+                    <span>Adaptive Learning Experience</span>
+                </div>
+            </div>
         </div>
 
-        <div class="tech-specs">
-            <div class="spec-item">
-                <span class="spec-label">ENCRYPTION</span>
-                <span class="spec-value">AES-256</span>
-            </div>
-            <div class="spec-item">
-                <span class="spec-label">PROTOCOL</span>
-                <span class="spec-value">HTTPS/TLS_1.3</span>
-            </div>
-            <div class="spec-item">
-                <span class="spec-label">AUTH</span>
-                <span class="spec-value">JWT_RS256</span>
+        <!-- RIGHT SECTION: Spacious Futuristic Login Card -->
+        <div>
+            <div class="auth-card-fut">
+                <div class="mb-4">
+                    <span class="badge-glass-pill mb-2"><i class="bi bi-person-circle text-info"></i> Student Portal</span>
+                    <h2 class="h3 fw-bold text-white mb-1">Welcome Back</h2>
+                    <p class="text-secondary small mb-0">Welcome to Personalised Learning &mdash; sign in with your student email.</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary" for="email">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                class="form-control form-control-lg border-start-0"
+                                placeholder="student@university.edu"
+                                required
+                                autofocus
+                                autocomplete="email"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small text-secondary" for="loginPassword">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input
+                                type="password"
+                                name="password"
+                                id="loginPassword"
+                                class="form-control form-control-lg border-start-0 border-end-0"
+                                placeholder="Enter your password"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="btn password-toggle-btn px-3" data-toggle-password="loginPassword" aria-label="Toggle password visibility">
+                                <i class="bi bi-eye-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-iris-primary w-100 py-3 fs-6 mb-4" id="loginSubmitBtn">
+                        Sign In <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </form>
+
+                <div class="pt-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+                    <span class="text-secondary">
+                        New here? <a href="{{ url_for('register') }}" class="text-info fw-bold text-decoration-none">Create Account</a>
+                    </span>
+                    <a href="{{ url_for('index') }}" class="text-secondary text-decoration-none">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Home
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-
-    <div class="tech-decorations">
-        <div class="corner corner-tl"></div>
-        <div class="corner corner-tr"></div>
-        <div class="corner corner-bl"></div>
-        <div class="corner corner-br"></div>
     </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Matrix rain effect
-    const canvas = document.getElementById('matrix-canvas');
-    const ctx = canvas.getContext('2d');
-    
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()';
-    const fontSize = 14;
-    let columns = 0;
-    let drops = [];
-    
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        columns = Math.floor(canvas.width / fontSize);
-        drops = Array(columns).fill(1);
-    }
-    
-    function drawMatrix() {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        ctx.fillStyle = '#06b6d4';
-        ctx.font = fontSize + 'px "JetBrains Mono", monospace';
-        
-        for (let i = 0; i < drops.length; i++) {
-            const char = chars[Math.floor(Math.random() * chars.length)];
-            const x = i * fontSize;
-            const y = drops[i] * fontSize;
-            
-            ctx.fillText(char, x, y);
-            
-            if (y > canvas.height && Math.random() > 0.975) {
-                drops[i] = 0;
-            }
-            drops[i]++;
-        }
-    }
-    
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    setInterval(drawMatrix, 50);
-    
-    // Password toggle
-    const toggleBtn = document.querySelector('.tech-toggle-visibility');
-    const passwordInput = document.getElementById('password');
-    toggleBtn.addEventListener('click', function() {
-        const type = passwordInput.type === 'password' ? 'text' : 'password';
-        passwordInput.type = type;
-        this.classList.toggle('showing');
-    });
-    
-    // Form submission loading state
-    const form = document.getElementById('loginForm');
-    const submitBtn = document.getElementById('submitBtn');
-    form.addEventListener('submit', function() {
-        submitBtn.classList.add('loading');
-        submitBtn.disabled = true;
-    });
-    
-    // Input focus effects
-    const inputs = document.querySelectorAll('.tech-input');
-    inputs.forEach(input => {
-        input.addEventListener('focus', function() {
-            this.parentElement.classList.add('focused');
-        });
-        input.addEventListener('blur', function() {
-            this.parentElement.classList.remove('focused');
-        });
-    });
-});
-</script>
+<script src="{{ url_for('static', filename='js/auth_neural.js') }}"></script>
 {% endblock %}

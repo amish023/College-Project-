@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}Personalised Learning — To-Do List{% endblock %}
+{% block title %}Personalised Learning — Study To-Do List{% endblock %}
+{% block page_title %}Study To-Do Checklist{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
@@ -17,7 +18,7 @@
     <!-- Tasks Column -->
     <div class="col-lg-8">
         <div class="glass-card p-4">
-            <h5 class="fw-bold text-white mb-3">All Active & Completed Tasks</h5>
+            <h5 class="fw-bold text-white mb-3">All Active &amp; Completed Tasks</h5>
 
             {% for task in tasks %}
             <div class="task-row {% if task.status == 'COMPLETED' %}completed{% endif %}">
@@ -25,12 +26,12 @@
                     <form action="{{ url_for('complete_todo', task_id=task.id) }}" method="POST" class="m-0">
                         <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                         <button type="submit" class="btn btn-link p-0 text-secondary" {% if task.status == 'COMPLETED' %}disabled{% endif %}>
-                            <i class="bi {% if task.status == 'COMPLETED' %}bi-check-circle-fill text-success{% else %}bi-circle text-muted{% endif %} fs-4"></i>
+                            <i class="bi {% if task.status == 'COMPLETED' %}bi-check-circle-fill text-success{% else %}bi-circle text-secondary{% endif %} fs-4"></i>
                         </button>
                     </form>
                     <div class="text-truncate">
                         <div class="fw-bold text-white text-truncate">{{ task.title }}</div>
-                        <small class="text-muted">
+                        <small class="text-secondary">
                             <span class="badge-glass-pill py-0 px-2 me-1">{{ task.source }}</span>
                             Due: {{ task.due_date }} &bull; {{ task.duration }} mins
                             {% if task.description %} &bull; {{ task.description }}{% endif %}
@@ -51,8 +52,8 @@
                 </div>
             </div>
             {% else %}
-            <div class="text-center py-5 text-muted">
-                <i class="bi bi-list-check fs-1 text-muted d-block mb-2"></i>
+            <div class="text-center py-5 text-secondary">
+                <i class="bi bi-list-check fs-1 d-block mb-2"></i>
                 <p>Your to-do list is empty. Add a task or generate an adaptive plan.</p>
             </div>
             {% endfor %}
@@ -63,20 +64,20 @@
     <div class="col-lg-4">
         <div class="glass-card p-4">
             <h6 class="fw-bold text-white mb-2">Task Sources</h6>
-            <p class="small text-muted mb-3">Tasks in this list originate from multiple sources across your study path:</p>
+            <p class="small text-secondary mb-3">Tasks in this list originate from multiple sources across your study path:</p>
 
             <div class="d-flex flex-column gap-2 small">
                 <div class="glass-subtile p-3">
-                    <strong class="text-primary">AI:</strong> Dynamically scheduled study sessions for detected weak topics.
+                    <strong class="text-info">AI:</strong> Dynamically scheduled study sessions for detected weak topics.
                 </div>
                 <div class="glass-subtile p-3">
-                    <strong class="text-success">LECTURE:</strong> Video watch & note-taking items.
+                    <strong class="text-success">LECTURE:</strong> Video watch &amp; note-taking items.
                 </div>
                 <div class="glass-subtile p-3">
                     <strong class="text-warning">ASSIGNMENT:</strong> Adaptive quiz attempts and revisions.
                 </div>
                 <div class="glass-subtile p-3">
-                    <strong class="text-info">MANUAL:</strong> Custom study reminders added by you.
+                    <strong class="text-white">MANUAL:</strong> Custom study reminders added by you.
                 </div>
             </div>
         </div>

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — {{ title or 'Error' }}{% endblock %}
+{% block page_title %}{{ title or 'Notice' }}{% endblock %}
 
 {% block content %}
 <div class="container py-5 text-center" style="max-width: 600px;">
@@ -25,8 +26,8 @@
 {% endblock %}
 
 {% block auth_content %}
-<div class="auth-wrapper">
-    <div class="auth-box text-center">
+<div class="auth-split-wrapper">
+    <div class="auth-card-fut text-center" style="max-width: 540px; width: 100%;">
         <div class="d-inline-flex p-3 rounded-circle bg-danger-subtle mb-3 mx-auto">
             <i class="bi bi-exclamation-triangle-fill fs-1"></i>
         </div>

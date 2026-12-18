@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
-{% block title %}Personalised Learning — Learning Preferences & Goals{% endblock %}
+{% block title %}Personalised Learning — Learning Preferences &amp; Goals{% endblock %}
+{% block page_title %}Learning Goals &amp; Preferences{% endblock %}
 
 {% block content %}
-<div class="container py-3" style="max-width: 840px;">
+<div class="container py-2" style="max-width: 840px;">
     <div class="mb-4 text-center">
         <span class="badge-iris-glow mb-2"><i class="bi bi-sliders"></i> Adaptive Calibration</span>
-        <h1 class="h2 fw-bold text-white mb-1">Set Your Learning Goals & Preferences</h1>
+        <h1 class="h2 fw-bold text-white mb-1">Set Your Learning Goals &amp; Preferences</h1>
         <p class="text-secondary small">The AI planner tailors your adaptive weekly schedule using these parameters.</p>
     </div>
 
@@ -13,14 +14,12 @@
         <form method="POST" action="{{ url_for('onboarding') }}">
             <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
 
-            <!-- 1. Learning Goal -->
             <div class="mb-4">
                 <label class="form-label fw-bold text-white">Primary Academic Learning Goal</label>
                 <input type="text" name="learning_goal" class="form-control form-control-lg" placeholder="e.g. Master Machine Learning and Algorithms for Placements" value="{{ pref.learning_goal if pref else '' }}" required>
                 <div class="form-text">What specific outcome or mastery milestone are you working toward?</div>
             </div>
 
-            <!-- 2. Target Date & Hours -->
             <div class="row g-3 mb-4">
                 <div class="col-md-6">
                     <label class="form-label fw-bold text-white">Target Completion Date</label>
@@ -37,7 +36,6 @@
                 </div>
             </div>
 
-            <!-- 3. Preferred Days -->
             <div class="mb-4">
                 <label class="form-label fw-bold text-white d-block mb-2">Preferred Study Days</label>
                 {% set selected_days = (pref.preferred_days if pref else 'Monday,Wednesday,Friday,Saturday').split(',') %}
@@ -51,7 +49,6 @@
                 </div>
             </div>
 
-            <!-- 4. Session Duration & Learning Style -->
             <div class="row g-3 mb-4">
                 <div class="col-md-6">
                     <label class="form-label fw-bold text-white">Preferred Session Duration</label>
@@ -75,7 +72,7 @@
 
             <div class="pt-3 border-top d-flex justify-content-end">
                 <button type="submit" class="btn btn-iris-white px-4 py-2 fw-semibold">
-                    Generate Adaptive Plan & Go to Dashboard <i class="bi bi-arrow-right ms-2"></i>
+                    Generate Adaptive Plan &amp; Go to Dashboard <i class="bi bi-arrow-right ms-2"></i>
                 </button>
             </div>
         </form>

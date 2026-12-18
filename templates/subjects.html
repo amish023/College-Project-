@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}Personalised Learning — My Subjects{% endblock %}
+{% block page_title %}My Enrolled Subjects{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
@@ -9,7 +10,7 @@
         <p class="text-secondary small mb-0">Track module progress, watch topic-wise lectures, and unlock adaptive assessments.</p>
     </div>
     <a href="{{ url_for('select_subjects') }}" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
-        <i class="bi bi-sliders me-1"></i>Customize Subjects & Priority
+        <i class="bi bi-sliders me-1"></i>Customize Subjects &amp; Priority
     </a>
 </div>
 
@@ -31,7 +32,7 @@
 
             <div>
                 <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="small fw-semibold text-muted">Syllabus Progress</span>
+                    <span class="small fw-semibold text-secondary">Syllabus Progress</span>
                     <span class="small fw-bold text-info">{{ sub.progress }}%</span>
                 </div>
                 <div class="progress-bar-custom mb-3">
@@ -39,7 +40,7 @@
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between pt-3 border-top">
-                    <small class="text-muted"><i class="bi bi-layers me-1 text-primary"></i>{{ sub.total_modules }} Modules</small>
+                    <small class="text-secondary"><i class="bi bi-layers me-1 text-info"></i>{{ sub.total_modules }} Modules</small>
                     <a href="{{ url_for('subject_detail', subject_id=sub.id) }}" class="btn btn-iris-white btn-sm py-1 px-3">
                         View Modules <i class="bi bi-arrow-right ms-1"></i>
                     </a>
@@ -50,9 +51,9 @@
     {% else %}
     <div class="col-12 text-center py-5">
         <div class="glass-card p-5 text-center">
-            <i class="bi bi-journal-x fs-1 text-muted d-block mb-3"></i>
+            <i class="bi bi-journal-x fs-1 text-secondary d-block mb-3"></i>
             <h4 class="fw-bold text-white">No Subjects Selected</h4>
-            <p class="text-muted">You haven't customized your subjects for Semester {{ current_sem }} yet.</p>
+            <p class="text-secondary">You haven't customized your subjects for Semester {{ current_sem }} yet.</p>
             <a href="{{ url_for('select_subjects') }}" class="btn btn-iris-white px-4 mx-auto">
                 Customize Subjects Now
             </a>
