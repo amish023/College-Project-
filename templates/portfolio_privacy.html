@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Personalised Learning — Portfolio Privacy &amp; QR Sharing Controls{% endblock %}
+{% block page_title %}QR Sharing &amp; Privacy Settings{% endblock %}
+
+{% block content %}
+<div class="container py-2" style="max-width: 820px;">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="badge-iris-glow mb-2"><i class="bi bi-shield-lock-fill"></i> Student Data Governance</span>
+            <h1 class="h2 fw-bold text-white mb-1">QR Sharing &amp; Privacy Controls</h1>
+            <p class="text-secondary small mb-0">Choose exactly which portfolio sections appear when someone scans your QR code.</p>
+        </div>
+        <a href="{{ url_for('portfolio') }}" class="btn btn-outline-light rounded-pill px-4 btn-sm">Back to QR Studio</a>
+    </div>
+
+    <div class="glass-card p-4">
+        <form method="POST" action="{{ url_for('portfolio_privacy') }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+            <div class="p-3 rounded-3 border border-info border-opacity-25 bg-dark mb-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="fw-bold text-white">Enable Public QR Portfolio Access</div>
+                    <div class="text-secondary small">Uncheck to immediately pause/disable all QR access without deleting your profile data.</div>
+                </div>
+                <div class="form-check form-switch fs-4 m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" {% if share.is_active and not share.revoked_at %}checked{% endif %}>
+                </div>
+            </div>
+
+            <h6 class="fw-bold text-white mb-3">Section Visibility Permissions</h6>
+            <div class="d-flex flex-column gap-3 mb-4">
+                {% set toggles = [
+                    ('show_public_profile', 'Public Profile &amp; Avatar', 'Show display name, headline, bio, city/state, and your uploaded photo or animated avatar.', share.show_public_profile),
+                    ('show_college', 'College / University Name', 'Allow your college or university name to appear on your public portfolio.', share.show_college),
+                    ('show_academic', 'Academic Background &amp; Subjects', 'Show department, degree, semester, and enrolled subjects.', share.show_academic),
+                    ('show_goals', 'Learning Goals', 'Display your active study objective publicly.', share.show_goals),
+                    ('show_skills', 'Technical Skills &amp; Career Interests', 'Show programming languages, frameworks, tools, and preferred role.', share.show_skills),
+                    ('show_projects', 'Projects &amp; Career Links', 'Show your projects, GitHub, LinkedIn, and website links.', share.show_projects),
+                    ('show_certificates', 'Certifications', 'Show certifications listed on your profile.', share.show_certificates),
+                    ('show_progress', 'Academic Progress &amp; Topic Mastery Summary', 'Show overall average score, accuracy, lecture completion, study hours, and topic mastery chart.', share.show_progress),
+                    ('show_reports', 'Approved Learning Reports', 'Show links to individual PDF/online reports you have explicitly enabled for sharing.', share.show_reports),
+                ] %}
+                {% for name, title, desc, checked in toggles %}
+                <label class="completion-pillar-row cursor-pointer">
+                    <div class="pe-3">
+                        <div class="fw-semibold text-white small">{{ title|safe }}</div>
+                        <div class="text-secondary" style="font-size: 0.78rem;">{{ desc }}</div>
+                    </div>
+                    <div class="form-check form-switch fs-5 m-0">
+                        <input class="form-check-input" type="checkbox" role="switch" name="{{ name }}" value="1" {% if checked %}checked{% endif %}>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label small fw-bold text-secondary">Optional Access Expiration Date (Leave blank for no automatic expiry)</label>
+                <input type="date" name="expires_at" class="form-control" style="max-width: 280px;"
+                       value="{{ share.expires_at.strftime('%Y-%m-%d') if share.expires_at else '' }}">
+            </div>
+
+            <div class="alert bg-dark border border-warning border-opacity-25 text-secondary small mb-4">
+                <i class="bi bi-lock-fill text-warning me-2"></i>
+                Always Private (Cannot Be Exposed Publicly): Password hashes, email address, roll number, internal database IDs, and individual assignment answers/attempts.
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ url_for('portfolio') }}" class="btn btn-outline-light rounded-pill px-4">Cancel</a>
+                <button type="submit" class="btn btn-iris-white px-5 fw-semibold">
+                    <i class="bi bi-check2-circle me-1"></i>Save Privacy Settings
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

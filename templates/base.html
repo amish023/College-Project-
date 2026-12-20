@@ -83,7 +83,15 @@
                         <i class="bi bi-stars"></i>
                         <span>AI Recommendations</span>
                     </a>
-                    <a href="{{ url_for('weekly_report') }}" class="sidebar-link {% if request.endpoint == 'weekly_report' %}active{% endif %}" title="Weekly Reports">
+                    <a href="{{ url_for('ai_advisor') }}" class="sidebar-link {% if request.endpoint == 'ai_advisor' %}active{% endif %}" title="AI Progress Advisor">
+                        <i class="bi bi-cpu-fill"></i>
+                        <span>AI Progress Advisor</span>
+                    </a>
+                    <a href="{{ url_for('ai_tasks') }}" class="sidebar-link {% if request.endpoint == 'ai_tasks' %}active{% endif %}" title="AI-Recommended Tasks">
+                        <i class="bi bi-robot"></i>
+                        <span>AI Recommended Tasks</span>
+                    </a>
+                    <a href="{{ url_for('weekly_report') }}" class="sidebar-link {% if request.endpoint == 'weekly_report' %}active{% endif %}" title="Weekly Summary">
                         <i class="bi bi-file-earmark-bar-graph-fill"></i>
                         <span>Weekly Reports</span>
                     </a>
@@ -105,13 +113,25 @@
                 </div>
             </div>
 
-            <!-- Group 5: Account -->
+            <!-- Group 5: Portfolio & Account -->
             <div>
-                <div class="sidebar-group-label">Account</div>
+                <div class="sidebar-group-label">Portfolio &amp; Reports</div>
                 <div class="sidebar-nav-list">
-                    <a href="{{ url_for('profile') }}" class="sidebar-link {% if request.endpoint == 'profile' %}active{% endif %}" title="Profile & Preferences">
+                    <a href="{{ url_for('profile') }}" class="sidebar-link {% if request.endpoint in ['profile', 'profile_edit'] %}active{% endif %}" title="My Profile">
                         <i class="bi bi-person-badge-fill"></i>
-                        <span>Profile &amp; Settings</span>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="{{ url_for('portfolio') }}" class="sidebar-link {% if request.endpoint == 'portfolio' %}active{% endif %}" title="Digital Portfolio">
+                        <i class="bi bi-patch-check-fill"></i>
+                        <span>Digital Portfolio</span>
+                    </a>
+                    <a href="{{ url_for('portfolio_privacy') }}" class="sidebar-link {% if request.endpoint == 'portfolio_privacy' %}active{% endif %}" title="QR Sharing & Privacy">
+                        <i class="bi bi-qr-code-scan"></i>
+                        <span>QR Sharing</span>
+                    </a>
+                    <a href="{{ url_for('reports') }}" class="sidebar-link {% if request.endpoint in ['reports', 'report_preview'] %}active{% endif %}" title="My Learning Reports">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                        <span>My Learning Reports</span>
                     </a>
                     <a href="{{ url_for('change_semester') }}" class="sidebar-link {% if request.endpoint in ['change_semester', 'select_semester'] %}active{% endif %}" title="Change Semester">
                         <i class="bi bi-arrow-repeat"></i>
@@ -151,11 +171,10 @@
                     <i class="bi bi-mortarboard-fill me-1"></i>Semester {{ current_student.current_semester or '—' }}
                 </span>
 
+{% from 'partials/avatar_render.html' import render_student_avatar %}
                 <div class="dropdown">
                     <button class="user-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="user-avatar-circle">
-                            {{ current_student.full_name[0]|upper if current_student.full_name else 'S' }}
-                        </span>
+                        {{ render_student_avatar(current_student.full_name, current_profile, size='sm') }}
                         <span class="d-none d-sm-inline fw-semibold small text-truncate" style="max-width: 150px;">
                             {{ current_student.full_name }}
                         </span>

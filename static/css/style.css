@@ -1258,3 +1258,184 @@ body.futuristic-app ::-webkit-scrollbar-thumb:hover {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================================
+   AI STUDENT PROFILE, ANIMATED AVATARS, QR PORTFOLIO & PROGRESS ADVISOR
+   ========================================================================= */
+.pl-avatar-frame {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(139, 92, 246, 0.28));
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
+}
+
+.pl-avatar-sm { width: 34px; height: 34px; font-size: 0.82rem; border-width: 1.5px; }
+.pl-avatar-md { width: 54px; height: 54px; font-size: 1.15rem; }
+.pl-avatar-lg { width: 118px; height: 118px; font-size: 2.35rem; }
+.pl-avatar-xl { width: 138px; height: 138px; font-size: 2.75rem; }
+
+.pl-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pl-avatar-initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #F8FAFC;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(139, 92, 246, 0.45));
+  letter-spacing: 0.03em;
+}
+
+.pl-avatar-animated {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pl-avatar-head {
+  animation: pl-avatar-float 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.pl-avatar-orbit {
+  animation: pl-avatar-pulse 4.5s ease-in-out infinite;
+  transform-origin: 60px 60px;
+}
+
+.pl-avatar-blink {
+  animation: pl-avatar-eye-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes pl-avatar-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.2px); }
+}
+
+@keyframes pl-avatar-pulse {
+  0%, 100% { transform: rotate(0deg); opacity: 0.85; }
+  50% { transform: rotate(8deg); opacity: 1; }
+}
+
+@keyframes pl-avatar-eye-glow {
+  0%, 92%, 100% { opacity: 1; }
+  96% { opacity: 0.25; }
+}
+
+.avatar-option-card {
+  background: rgba(13, 21, 40, 0.85);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.avatar-option-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.16);
+}
+
+.avatar-option-card.active {
+  border-color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.12);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.24);
+}
+
+.crop-preview-stage {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--accent-primary);
+  background: #080D1B;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
+}
+
+.crop-preview-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  transition: transform 0.08s linear;
+}
+
+.completion-pillar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(8, 13, 27, 0.55);
+  border: 1px solid rgba(37, 54, 83, 0.75);
+}
+
+.badge-achievement-card {
+  background: linear-gradient(145deg, rgba(18, 30, 53, 0.9), rgba(13, 21, 40, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.11);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #E0F2FE;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.skill-chip-violet {
+  background: rgba(139, 92, 246, 0.13);
+  border-color: rgba(139, 92, 246, 0.34);
+  color: #EDE9FE;
+}
+
+.advisor-rec-card {
+  background: linear-gradient(180deg, rgba(18, 30, 53, 0.95), rgba(13, 21, 40, 0.95));
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.advisor-rec-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.public-portfolio-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(56, 189, 248, 0.13) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 15%, rgba(139, 92, 246, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #080D1B 0%, #0D1528 100%);
+  color: #F8FAFC;
+}
+

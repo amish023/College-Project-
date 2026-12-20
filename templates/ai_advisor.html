@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+{% block title %}Personalised Learning — AI Progress Advisor{% endblock %}
+{% block page_title %}AI Progress Advisor{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Top Header -->
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="badge-iris-glow mb-2"><i class="bi bi-cpu-fill"></i> {{ analysis.ai_engine_label }}</span>
+            <h1 class="h2 fw-bold text-white mb-1">AI Learning Progress Advisor</h1>
+            <p class="text-secondary small mb-0">
+                Real-time diagnostic analysis combining your measured quiz scores, lecture progress, study-plan completion, and ML mastery predictions.
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <form method="POST" action="{{ url_for('ai_tasks_generate') }}" class="m-0">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-iris-white px-4 fw-semibold">
+                    <i class="bi bi-list-check me-1"></i>Generate AI Tasks
+                </button>
+            </form>
+            <a href="{{ url_for('ai_tasks') }}" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+                View My Tasks
+            </a>
+        </div>
+    </div>
+
+    {% if not analysis.has_data %}
+    <div class="glass-card p-5 text-center">
+        <i class="bi bi-compass fs-1 text-info mb-3 d-block"></i>
+        <h4 class="fw-bold text-white">No Learning Records Available Yet</h4>
+        <p class="text-secondary small mx-auto mb-4" style="max-width: 520px;">
+            Customize your semester subjects, complete a video lecture, and submit an assessment so the ML model and advisor can analyze your actual academic performance.
+        </p>
+        <a href="{{ url_for('subjects') }}" class="btn btn-iris-white px-4 fw-semibold">Go to My Subjects</a>
+    </div>
+    {% else %}
+    <!-- Measured Overview Strip -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="glass-card p-3 h-100">
+                <div class="metric-label">Avg Accuracy</div>
+                <div class="metric-value text-info mt-1">
+                    {% if analysis.summary_metrics.avg_accuracy is not none %}{{ analysis.summary_metrics.avg_accuracy }}%{% else %}N/A{% endif %}
+                </div>
+                <div class="text-secondary" style="font-size: 0.74rem;">{{ analysis.summary_metrics.total_attempts }} attempt(s) logged</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="glass-card p-3 h-100">
+                <div class="metric-label">Lecture Completion</div>
+                <div class="metric-value text-success mt-1">{{ analysis.summary_metrics.lecture_completion_rate }}%</div>
+                <div class="text-secondary" style="font-size: 0.74rem;">{{ analysis.summary_metrics.lectures_completed }} of {{ analysis.summary_metrics.total_lectures }} lectures</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="glass-card p-3 h-100">
+                <div class="metric-label">Study-Plan Progress</div>
+                <div class="metric-value text-white mt-1">{{ analysis.summary_metrics.plan_completion_rate }}%</div>
+                <div class="text-secondary" style="font-size: 0.74rem;">{{ analysis.summary_metrics.plan_completed }}/{{ analysis.summary_metrics.plan_total }} plan tasks done</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="glass-card p-3 h-100">
+                <div class="metric-label">Performance Trend</div>
+                <div class="fs-5 fw-bold mt-2 {% if analysis.trend_status == 'IMPROVING' %}text-success{% elif analysis.trend_status == 'DECLINING' %}text-danger{% else %}text-warning{% endif %}">
+                    {{ analysis.trend_status.replace('_', ' ').title() }}
+                </div>
+                <div class="text-secondary" style="font-size: 0.74rem;">{{ analysis.summary_metrics.study_hours }}h study logged</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8 Explanatory Advisor Insights Grid -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-trophy-fill text-success me-2"></i>1. Strong Performing Areas</h5>
+                {% if analysis.strong_areas %}
+                <div class="d-flex flex-column gap-2">
+                    {% for t in analysis.strong_areas[:5] %}
+                    <div class="completion-pillar-row">
+                        <div>
+                            <span class="fw-semibold text-white small">{{ t.topic_name }}</span>
+                            <span class="text-secondary small"> &bull; {{ t.subject_name }}</span>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">
+                            STRONG &bull; {{ '%.0f'|format(t.accuracy or 0) }}% Acc
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-secondary small mb-0">No assessed topics currently qualify as STRONG yet. Complete lectures and score 80%+ on module assignments to build verified strengths.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>2 &amp; 3. Subjects &amp; Weak Topics Requiring Attention</h5>
+                {% if analysis.weak_topics %}
+                <div class="d-flex flex-column gap-2 mb-3">
+                    {% for t in analysis.weak_topics[:4] %}
+                    <div class="completion-pillar-row">
+                        <div>
+                            <span class="fw-semibold text-white small">{{ t.topic_name }}</span>
+                            <span class="text-secondary small"> &bull; {{ t.subject_name }}</span>
+                        </div>
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">
+                            {{ t.ml_mastery }} &bull; {{ '%.0f'|format(t.accuracy or 0) }}% Acc
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-secondary small mb-3">No assessed topics flagged as weak right now.</p>
+                {% endif %}
+
+                {% if analysis.subjects_needing_attention %}
+                <div class="metric-label mb-2">Priority Subject Focus</div>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for s in analysis.subjects_needing_attention[:4] %}
+                    <span class="badge-glass-pill py-1 px-3">
+                        {{ s.subject_name }}
+                        {% if s.avg_accuracy is not none %}({{ s.avg_accuracy }}%){% else %}({{ s.incomplete_lectures }} pending lec){% endif %}
+                    </span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Trend, Next Steps & Goal Alignment (4, 5, 6, 7, 8) -->
+        <div class="col-12">
+            <div class="glass-card p-4">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="metric-label mb-1">4 &amp; 5. Measured Progress Trend</div>
+                        <p class="text-light small mb-0">{{ analysis.trend_text }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-label mb-1">6 &amp; 7. Recommended Next Steps</div>
+                        <ul class="text-secondary small ps-3 mb-0">
+                            {% for step in analysis.next_steps %}
+                            <li class="mb-1">{{ step }}</li>
+                            {% else %}
+                            <li>Continue advancing through your current module lectures and quizzes.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-label mb-1">8. Alignment With Learning Goal</div>
+                        <p class="text-light small mb-0">{{ analysis.goal_alignment }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Structured 9-Field AI Recommendation Cards -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-white mb-0"><i class="bi bi-stars text-info me-2"></i>Structured AI Recommendations</h4>
+        <span class="text-secondary small">Generated purely from your database records &amp; ML predictions</span>
+    </div>
+
+    {% if analysis.recommendation_cards %}
+    <div class="row g-4">
+        {% for card in analysis.recommendation_cards %}
+        <div class="col-lg-6">
+            <div class="advisor-rec-card h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <span class="badge {% if card.priority == 'HIGH' %}bg-danger-subtle text-danger border border-danger-subtle{% elif card.priority == 'MEDIUM' %}bg-warning-subtle text-warning border border-warning-subtle{% else %}bg-success-subtle text-success border border-success-subtle{% endif %} rounded-pill px-3 me-2">
+                                {{ card.priority }} PRIORITY
+                            </span>
+                            <span class="badge-glass-pill px-2 py-1">{{ card.duration }} min</span>
+                        </div>
+                        <span class="text-secondary small">Target: <strong class="text-white">{{ card.target_date.strftime('%d %b %Y') }}</strong></span>
+                    </div>
+
+                    <h5 class="fw-bold text-white mb-3">{{ card.title }}</h5>
+
+                    <div class="d-flex flex-column gap-2 small">
+                        <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                            <span class="text-info fw-bold">CURRENT OBSERVATION:</span>
+                            <span class="text-light">{{ card.observation }}</span>
+                        </div>
+                        <div>
+                            <span class="text-warning fw-bold">IDENTIFIED PROBLEM:</span>
+                            <span class="text-secondary">{{ card.problem }}</span>
+                        </div>
+                        <div>
+                            <span class="text-primary fw-bold">REASON FOR RECOMMENDATION:</span>
+                            <span class="text-secondary">{{ card.reason }}</span>
+                        </div>
+                        <div>
+                            <span class="text-white fw-bold">SUGGESTED ACTION:</span>
+                            <span class="text-light">{{ card.action }}</span>
+                        </div>
+                        <div>
+                            <span class="text-success fw-bold">EXPECTED LEARNING OUTCOME:</span>
+                            <span class="text-secondary">{{ card.expected_outcome }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-3 border-top border-secondary border-opacity-25">
+                    <span class="text-secondary" style="font-size: 0.72rem;"><i class="bi bi-cpu me-1"></i>{{ card.source_note }}</span>
+                    <div class="d-flex gap-2">
+                        {% if card.linked_lecture_id %}
+                        <a href="{{ url_for('lecture', lecture_id=card.linked_lecture_id) }}" class="btn btn-outline-info btn-sm rounded-pill px-3">
+                            Open Lecture
+                        </a>
+                        {% endif %}
+                        {% if card.module_id %}
+                        <a href="{{ url_for('module', module_id=card.module_id) }}" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                            Module
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="glass-card p-4 text-center text-secondary small">
+        You are performing strongly across all active assessed topics and completed lectures!
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

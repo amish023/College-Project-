@@ -1,0 +1,116 @@
+-- Additive Migration: AI Student Portfolio, QR Sharing, AI Progress Advisor, Intelligent Tasks & PDF Reports
+-- Strictly backward-compatible: creates only new tables without altering existing 22 tables.
+
+CREATE TABLE IF NOT EXISTS student_profiles (
+    student_id INT(11) NOT NULL PRIMARY KEY,
+    display_name VARCHAR(120) NULL,
+    headline VARCHAR(180) NULL,
+    short_bio TEXT NULL,
+    city VARCHAR(80) NULL,
+    state VARCHAR(80) NULL,
+    avatar_mode ENUM('INITIALS', 'PHOTO', 'ANIMATED') NOT NULL DEFAULT 'INITIALS',
+    photo_filename VARCHAR(255) NULL,
+    photo_crop_json VARCHAR(255) NULL,
+    animated_avatar_id VARCHAR(64) NULL DEFAULT 'nova-scholar',
+    college_name VARCHAR(180) NULL,
+    department VARCHAR(140) NULL,
+    degree_course VARCHAR(140) NULL,
+    academic_year VARCHAR(40) NULL,
+    enrollment_year SMALLINT NULL,
+    expected_graduation_year SMALLINT NULL,
+    subjects_of_interest TEXT NULL,
+    technical_skills TEXT NULL,
+    programming_languages TEXT NULL,
+    frameworks_tools TEXT NULL,
+    areas_of_interest TEXT NULL,
+    career_objective TEXT NULL,
+    preferred_job_role VARCHAR(140) NULL,
+    certifications TEXT NULL,
+    projects_achievements TEXT NULL,
+    github_url VARCHAR(255) NULL,
+    linkedin_url VARCHAR(255) NULL,
+    portfolio_url VARCHAR(255) NULL,
+    completion_percentage DECIMAL(5,1) NOT NULL DEFAULT 0.0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_sp_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS portfolio_shares (
+    id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    student_id INT(11) NOT NULL UNIQUE,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    token_encrypted TEXT NOT NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    expires_at DATETIME NULL,
+    revoked_at DATETIME NULL,
+    view_count INT(11) NOT NULL DEFAULT 0,
+    show_public_profile TINYINT(1) NOT NULL DEFAULT 1,
+    show_college TINYINT(1) NOT NULL DEFAULT 1,
+    show_academic TINYINT(1) NOT NULL DEFAULT 1,
+    show_skills TINYINT(1) NOT NULL DEFAULT 1,
+    show_projects TINYINT(1) NOT NULL DEFAULT 1,
+    show_goals TINYINT(1) NOT NULL DEFAULT 1,
+    show_progress TINYINT(1) NOT NULL DEFAULT 1,
+    show_reports TINYINT(1) NOT NULL DEFAULT 0,
+    show_certificates TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_ps_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS ai_advisor_tasks (
+    id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    student_id INT(11) NOT NULL,
+    subject_id INT(11) NULL,
+    topic_id INT(11) NULL,
+    title VARCHAR(255) NOT NULL,
+    observation TEXT NULL,
+    reason TEXT NOT NULL,
+    description TEXT NULL,
+    expected_outcome VARCHAR(255) NULL,
+    priority ENUM('HIGH', 'MEDIUM', 'LOW') NOT NULL DEFAULT 'MEDIUM',
+    estimated_duration INT(11) NOT NULL DEFAULT 45,
+    assigned_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    status ENUM('SUGGESTED', 'ACCEPTED', 'IN_PROGRESS', 'COMPLETED', 'POSTPONED') NOT NULL DEFAULT 'SUGGESTED',
+    linked_lecture_id INT(11) NULL,
+    linked_assignment_id INT(11) NULL,
+    linked_study_task_id INT(11) NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_aat_student_status (student_id, status),
+    CONSTRAINT fk_aat_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    CONSTRAINT fk_aat_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL,
+    CONSTRAINT fk_aat_topic FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS learning_reports (
+    id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    student_id INT(11) NOT NULL,
+    period_type ENUM('WEEKLY', 'MONTHLY', 'CUSTOM') NOT NULL DEFAULT 'WEEKLY',
+    title VARCHAR(255) NOT NULL,
+    period_start DATE NOT NULL,
+    period_end DATE NOT NULL,
+    pdf_filename VARCHAR(255) NOT NULL,
+    snapshot_json LONGTEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_lr_student_created (student_id, created_at),
+    CONSTRAINT fk_lr_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS report_shares (
+    id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    report_id INT(11) NOT NULL UNIQUE,
+    student_id INT(11) NOT NULL,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    token_encrypted TEXT NOT NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    expires_at DATETIME NULL,
+    revoked_at DATETIME NULL,
+    view_count INT(11) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_rs_report FOREIGN KEY (report_id) REFERENCES learning_reports(id) ON DELETE CASCADE,
+    CONSTRAINT fk_rs_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

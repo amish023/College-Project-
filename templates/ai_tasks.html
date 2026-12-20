@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% block title %}Personalised Learning — AI-Recommended Tasks{% endblock %}
+{% block page_title %}AI-Recommended Tasks{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="badge-iris-glow mb-2"><i class="bi bi-robot"></i> Intelligent Task Assignment</span>
+            <h1 class="h2 fw-bold text-white mb-1">My AI-Recommended Tasks</h1>
+            <p class="text-secondary small mb-0">
+                Personalized improvement actions tailored to your weak topics and incomplete lectures. Tasks never overwrite your study plan without your confirmation.
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <form method="POST" action="{{ url_for('ai_tasks_generate') }}" class="m-0">
+                <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-iris-white px-4 fw-semibold">
+                    <i class="bi bi-stars me-1"></i>Refresh AI Tasks
+                </button>
+            </form>
+            <a href="{{ url_for('ai_advisor') }}" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+                Back to AI Advisor
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        {% for fkey, flabel in [('ALL', 'All Tasks'), ('PENDING', 'Pending / Active'), ('COMPLETED', 'Completed'), ('OVERDUE', 'Overdue'), ('POSTPONED', 'Postponed')] %}
+        <a href="{{ url_for('ai_tasks', filter=fkey) }}"
+           class="btn btn-sm rounded-pill px-3 fw-semibold {% if current_filter == fkey %}btn-iris-white{% else %}btn-outline-light{% endif %}">
+            {{ flabel }} <span class="ms-1 opacity-75">({{ counts[fkey] }})</span>
+        </a>
+        {% endfor %}
+    </div>
+
+    {% if tasks %}
+    <div class="row g-4">
+        {% for task in tasks %}
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge {% if task.priority == 'HIGH' %}bg-danger-subtle text-danger border border-danger-subtle{% elif task.priority == 'MEDIUM' %}bg-warning-subtle text-warning border border-warning-subtle{% else %}bg-success-subtle text-success border border-success-subtle{% endif %} rounded-pill px-3">
+                                {{ task.priority }}
+                            </span>
+                            <span class="badge {% if task.status == 'COMPLETED' %}bg-success text-white{% elif task.status == 'IN_PROGRESS' %}bg-info text-dark{% elif task.status == 'ACCEPTED' %}bg-primary text-white{% elif task.status == 'POSTPONED' %}bg-secondary text-white{% else %}bg-dark border border-info text-info{% endif %} rounded-pill px-3">
+                                {{ task.status.replace('_', ' ') }}
+                            </span>
+                            {% if task.is_overdue %}
+                            <span class="badge bg-danger text-white rounded-pill px-2">Overdue</span>
+                            {% endif %}
+                        </div>
+                        <span class="text-secondary small">{{ task.estimated_duration }} min &bull; Due {{ task.due_date.strftime('%d %b %Y') }}</span>
+                    </div>
+
+                    <h5 class="fw-bold text-white mb-2">{{ task.title }}</h5>
+                    <div class="text-info small fw-semibold mb-2">
+                        {{ task.subject_name or 'Core Subject' }}{% if task.topic_name %} &rarr; {{ task.topic_name }}{% endif %}
+                    </div>
+
+                    <p class="text-secondary small mb-2">
+                        <strong class="text-white">Why assigned:</strong> {{ task.reason }}
+                    </p>
+                    {% if task.description %}
+                    <p class="text-light small mb-2">
+                        <strong class="text-white">Action steps:</strong> {{ task.description }}
+                    </p>
+                    {% endif %}
+                    {% if task.expected_outcome %}
+                    <p class="text-success small mb-3">
+                        <i class="bi bi-bullseye me-1"></i>{{ task.expected_outcome }}
+                    </p>
+                    {% endif %}
+
+                    <div class="text-secondary mb-3" style="font-size:0.75rem;">
+                        Assigned: {{ task.assigned_date.strftime('%d %b %Y') }}
+                        {% if task.linked_study_task_id %}
+                        &bull; <span class="text-info"><i class="bi bi-calendar2-check me-1"></i>Synced in Study Plan</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Resource Links + Lifecycle Actions -->
+                <div class="pt-3 border-top border-secondary border-opacity-25 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if task.linked_lecture_id %}
+                        <a href="{{ url_for('lecture', lecture_id=task.linked_lecture_id) }}" class="btn btn-outline-info btn-sm rounded-pill px-3">
+                            <i class="bi bi-play-circle me-1"></i>Lecture
+                        </a>
+                        {% endif %}
+                        {% if task.linked_assignment_id %}
+                        <a href="{{ url_for('assignment', assignment_id=task.linked_assignment_id) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                            <i class="bi bi-pencil-square me-1"></i>Assignment
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if task.status in ('SUGGESTED', 'POSTPONED') %}
+                        <form method="POST" action="{{ url_for('ai_task_status', task_id=task.id) }}" class="m-0">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <input type="hidden" name="status" value="ACCEPTED">
+                            <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill px-3">Accept</button>
+                        </form>
+                        {% endif %}
+
+                        {% if task.status in ('SUGGESTED', 'ACCEPTED') %}
+                        <form method="POST" action="{{ url_for('ai_task_status', task_id=task.id) }}" class="m-0">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <input type="hidden" name="status" value="IN_PROGRESS">
+                            <button type="submit" class="btn btn-outline-info btn-sm rounded-pill px-3">Start</button>
+                        </form>
+                        {% endif %}
+
+                        {% if task.status != 'COMPLETED' %}
+                        <form method="POST" action="{{ url_for('ai_task_status', task_id=task.id) }}" class="m-0">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <input type="hidden" name="status" value="COMPLETED">
+                            <button type="submit" class="btn btn-success btn-sm rounded-pill px-3">Complete</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('ai_task_status', task_id=task.id) }}" class="m-0">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <input type="hidden" name="status" value="POSTPONED">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Postpone</button>
+                        </form>
+
+                        {% if not task.linked_study_task_id %}
+                        <button type="button"
+                                class="btn btn-outline-warning btn-sm rounded-pill px-3 add-plan-confirm-trigger"
+                                data-task-id="{{ task.id }}"
+                                data-task-title="{{ task.title }}"
+                                data-bs-toggle="modal"
+                                data-bs-target="#confirmAddPlanModal">
+                            + Add to Study Plan
+                        </button>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="glass-card p-5 text-center">
+        <i class="bi bi-check2-square fs-1 text-info mb-3 d-block"></i>
+        <h5 class="fw-bold text-white">No Tasks in This View</h5>
+        <p class="text-secondary small mb-3">Click "Refresh AI Tasks" to analyze your latest academic records and generate tailored tasks.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Explicit Confirmation Modal Before Adding AI Task Into Active Study Schedule -->
+<div class="modal fade" id="confirmAddPlanModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark border border-secondary text-white" style="background: #0D1528 !important;">
+            <div class="modal-header border-secondary border-opacity-25">
+                <h5 class="modal-title fw-bold"><i class="bi bi-calendar2-plus text-info me-2"></i>Confirm Schedule Addition</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body small text-secondary">
+                <p class="mb-2">Add <strong id="confirmPlanTaskTitle" class="text-white"></strong> to your active Study Plan schedule?</p>
+                <p class="mb-0">Your existing study plan tasks will remain preserved without being overwritten.</p>
+            </div>
+            <div class="modal-footer border-secondary border-opacity-25">
+                <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+                <form id="confirmAddPlanForm" method="POST" action="#" class="m-0">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-iris-white btn-sm px-4 fw-semibold">Confirm &amp; Add</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const titleSpan = document.getElementById('confirmPlanTaskTitle');
+    const form = document.getElementById('confirmAddPlanForm');
+    document.querySelectorAll('.add-plan-confirm-trigger').forEach(btn => {
+        btn.addEventListener('click', function () {
+            if (titleSpan) titleSpan.textContent = this.dataset.taskTitle;
+            if (form) form.action = `/ai-tasks/${this.dataset.taskId}/confirm-plan`;
+        });
+    });
+});
+</script>
+{% endblock %}

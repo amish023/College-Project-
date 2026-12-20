@@ -1,0 +1,62 @@
+{# Reusable Option C Student Avatar Renderer (UPLOADED / ANIMATED SVG / INITIALS) #}
+{% macro render_student_avatar(student_name, profile, size='md', public_token=None, extra_class='') %}
+{% set display_name = (student_name or 'Student')|trim %}
+{% set name_parts = display_name.split() %}
+{% set initials = ((name_parts[0][0] ~ name_parts[-1][0]) if name_parts|length > 1 else display_name[0])|upper %}
+{% set mode = (profile.avatar_mode if profile and profile.avatar_mode else 'INITIALS') %}
+{% set anim_id = (profile.animated_avatar_id if profile and profile.animated_avatar_id else 'nova-scholar') %}
+{% set av = avatar_map.get(anim_id, avatar_map['nova-scholar']) if avatar_map else None %}
+{% set uid = anim_id ~ '-' ~ size ~ '-' ~ (range(1000, 9999)|random) %}
+
+<div class="pl-avatar-frame pl-avatar-{{ size }} {{ extra_class }}" title="{{ display_name }}">
+    {% if mode == 'PHOTO' and profile and profile.photo_filename %}
+        {% if public_token %}
+            <img src="{{ url_for('public_portfolio_avatar', token=public_token) }}" alt="{{ display_name }}" class="pl-avatar-img">
+        {% else %}
+            <img src="{{ url_for('serve_my_avatar', filename=profile.photo_filename) }}" alt="{{ display_name }}" class="pl-avatar-img">
+        {% endif %}
+    {% elif mode == 'ANIMATED' and av %}
+        <div class="pl-avatar-animated" style="--av-primary: {{ av.primary }}; --av-secondary: {{ av.secondary }};">
+            <svg viewBox="0 0 120 120" class="w-100 h-100" aria-label="{{ av.name }} avatar">
+                <defs>
+                    <linearGradient id="bg-{{ uid }}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0D1528"/>
+                        <stop offset="100%" stop-color="#172542"/>
+                    </linearGradient>
+                    <linearGradient id="suit-{{ uid }}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="{{ av.primary }}"/>
+                        <stop offset="100%" stop-color="{{ av.secondary }}"/>
+                    </linearGradient>
+                </defs>
+                <!-- Background disc -->
+                <circle cx="60" cy="60" r="56" fill="url(#bg-{{ uid }})" stroke="{{ av.primary }}" stroke-opacity="0.4" stroke-width="2"/>
+                <!-- Subtle orbital neural ring -->
+                <g class="pl-avatar-orbit">
+                    <ellipse cx="60" cy="60" rx="49" ry="18" fill="none" stroke="{{ av.accent }}" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.65" transform="rotate(-18 60 60)"/>
+                    <circle cx="104" cy="46" r="3.4" fill="{{ av.primary }}"/>
+                    <circle cx="16" cy="74" r="2.6" fill="{{ av.secondary }}"/>
+                </g>
+                <!-- Shoulders / Futuristic Collar -->
+                <path d="M24 108 C27 84, 41 77, 60 77 C79 77, 93 84, 96 108 Z" fill="url(#suit-{{ uid }})" opacity="0.92"/>
+                <path d="M46 78 L60 90 L74 78" fill="none" stroke="#F8FAFC" stroke-opacity="0.55" stroke-width="2"/>
+                <!-- Head + Hair + Glowing AI Visor -->
+                <g class="pl-avatar-head">
+                    <rect x="53" y="66" width="14" height="14" rx="5" fill="{{ av.skin }}"/>
+                    <circle cx="60" cy="52" r="21" fill="{{ av.skin }}"/>
+                    <path d="M38 50 C38 32, 49 25, 60 25 C73 25, 82 33, 82 50 C77 41, 69 37, 60 37 C50 37, 43 42, 38 50 Z" fill="{{ av.hair }}"/>
+                    <!-- Sleek smart visor / glasses -->
+                    <rect x="43" y="45" width="34" height="11" rx="5.5" fill="#080D1B" stroke="{{ av.visor }}" stroke-width="1.8"/>
+                    <circle cx="52" cy="50.5" r="2.3" fill="{{ av.visor }}" class="pl-avatar-blink"/>
+                    <circle cx="68" cy="50.5" r="2.3" fill="{{ av.visor }}" class="pl-avatar-blink"/>
+                    <!-- Subtle smile -->
+                    <path d="M54 62 Q60 66 66 62" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+    {% else %}
+        <div class="pl-avatar-initials">
+            <span>{{ initials }}</span>
+        </div>
+    {% endif %}
+</div>
+{% endmacro %}

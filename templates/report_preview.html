@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% block title %}Personalised Learning — {{ report.title }}{% endblock %}
+{% block page_title %}Learning Report Preview{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="badge-iris-glow mb-2">{{ report.period_type }} REPORT &bull; {{ report.period_start }} to {{ report.period_end }}</span>
+            <h1 class="h2 fw-bold text-white mb-1">{{ report.title }}</h1>
+            <p class="text-secondary small mb-0">Generated {{ snap.generated_at }} &bull; Private by default unless QR sharing is enabled.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('report_download', report_id=report.id) }}" class="btn btn-iris-white px-4 fw-semibold">
+                <i class="bi bi-file-earmark-pdf-fill me-1"></i>Download PDF
+            </a>
+            <a href="{{ url_for('reports') }}" class="btn btn-outline-light rounded-pill px-3">All Reports</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main 7-Section Report Preview -->
+        <div class="col-lg-8">
+            <div class="glass-card p-4 mb-4">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-person-badge text-info me-2"></i>1. Student Overview</h5>
+                <div class="row g-3 small">
+                    <div class="col-sm-6"><span class="text-secondary">Student:</span> <strong class="text-white">{{ snap.student_overview.display_name }}</strong></div>
+                    <div class="col-sm-6"><span class="text-secondary">Semester:</span> <strong class="text-white">Semester {{ snap.student_overview.semester or '—' }}</strong></div>
+                    <div class="col-sm-6"><span class="text-secondary">Program:</span> <strong class="text-white">{{ snap.student_overview.degree_course }} ({{ snap.student_overview.department }})</strong></div>
+                    <div class="col-sm-6"><span class="text-secondary">Target:</span> <strong class="text-info">{{ snap.student_overview.learning_goal }}</strong></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 mb-4">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-graph-up-arrow text-primary me-2"></i>2 &amp; 3. Measured Performance &amp; ML Mastery</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-dark border border-secondary border-opacity-25">
+                            <div class="metric-label">Period Attempts</div>
+                            <div class="fs-4 fw-bold text-white">{{ snap.performance_analysis.period_attempts_count }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-dark border border-secondary border-opacity-25">
+                            <div class="metric-label">Period Accuracy</div>
+                            <div class="fs-4 fw-bold text-info">
+                                {% if snap.performance_analysis.period_avg_accuracy is not none %}{{ snap.performance_analysis.period_avg_accuracy }}%{% else %}N/A{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-dark border border-secondary border-opacity-25">
+                            <div class="metric-label">Strong Topics</div>
+                            <div class="fs-4 fw-bold text-success">{{ snap.topic_mastery.counts.STRONG }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-dark border border-secondary border-opacity-25">
+                            <div class="metric-label">Weak Topics</div>
+                            <div class="fs-4 fw-bold text-danger">{{ snap.topic_mastery.counts.WEAK }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if snap.performance_analysis.subject_breakdown %}
+                <div class="table-responsive">
+                    <table class="table table-dark table-sm align-middle mb-0" style="--bs-table-bg: transparent;">
+                        <thead><tr class="text-secondary small"><th>Subject</th><th>Priority</th><th>Avg Score</th><th>Avg Accuracy</th></tr></thead>
+                        <tbody>
+                            {% for s in snap.performance_analysis.subject_breakdown %}
+                            <tr>
+                                <td class="fw-semibold text-white">{{ s.name }}</td>
+                                <td><span class="badge-glass-pill px-2">{{ s.priority }}</span></td>
+                                <td class="text-secondary">{{ s.avg_score ~ '%' if s.avg_score is not none else 'Not assessed' }}</td>
+                                <td class="text-info">{{ s.avg_accuracy ~ '%' if s.avg_accuracy is not none else 'Not assessed' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="glass-card p-4 mb-4">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-cpu text-info me-2"></i>4 &amp; 5. Activity &amp; AI Progress Analysis</h5>
+                <p class="small text-light mb-2">
+                    <strong>Lectures Completed (Cumulative):</strong> {{ snap.learning_activity.total_lectures_completed }} / {{ snap.learning_activity.total_active_lectures }} ({{ snap.learning_activity.lecture_completion_rate }}%)
+                    &bull; <strong>Plan Completion:</strong> {{ snap.learning_activity.plan_completion_rate }}%
+                </p>
+                <p class="small text-info mb-2"><strong>Trend ({{ snap.ai_progress_analysis.trend_status }}):</strong> {{ snap.ai_progress_analysis.trend_text }}</p>
+                <p class="small text-secondary mb-0">{{ snap.ai_progress_analysis.goal_alignment }}</p>
+            </div>
+
+            <div class="glass-card p-4">
+                <h5 class="fw-bold text-white mb-3"><i class="bi bi-list-check text-warning me-2"></i>6 &amp; 7. Action Plan &amp; Progress Summary</h5>
+                {% for item in snap.recommended_action_plan %}
+                <div class="completion-pillar-row mb-2">
+                    <div>
+                        <div class="fw-semibold text-white small">{{ item.title }}</div>
+                        <div class="text-secondary" style="font-size:0.75rem;">{{ item.reason }}</div>
+                    </div>
+                    <span class="badge-glass-pill px-2 py-1">{{ item.priority }} &bull; {{ item.duration }}m</span>
+                </div>
+                {% else %}
+                <p class="text-secondary small mb-0">No immediate remedial items flagged.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Secure QR Report Sharing Panel (Private by Default) -->
+        <div class="col-lg-4">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-white mb-0"><i class="bi bi-qr-code-scan text-info me-2"></i>Share This Report</h5>
+                    {% if is_shared %}
+                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">Shared</span>
+                    {% else %}
+                    <span class="badge bg-secondary-subtle text-secondary rounded-pill">Private</span>
+                    {% endif %}
+                </div>
+
+                {% if is_shared and share_url %}
+                <div class="text-center mb-3">
+                    <div class="p-3 bg-white rounded-4 d-inline-block mb-3 shadow">
+                        <img src="{{ url_for('report_qr_png', report_id=report.id) }}" alt="Report QR Code" style="width: 190px; height: 190px;">
+                    </div>
+                    <div class="input-group input-group-sm mb-2">
+                        <input type="text" id="reportShareUrlInput" class="form-control text-secondary" value="{{ share_url }}" readonly>
+                        <button type="button" class="btn btn-outline-info" id="copyReportUrlBtn">Copy</button>
+                    </div>
+                    <div class="d-flex gap-2 justify-content-center mb-3">
+                        <a href="{{ url_for('report_qr_png', report_id=report.id, download=1) }}" class="btn btn-outline-light btn-sm rounded-pill px-3">Download QR PNG</a>
+                        <a href="{{ share_url }}" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3">Open Public View</a>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('report_revoke', report_id=report.id) }}" class="d-grid mb-2">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">
+                        <i class="bi bi-shield-x me-1"></i>Revoke QR Share Link
+                    </button>
+                </form>
+                {% else %}
+                <p class="text-secondary small mb-3">
+                    This report is <strong>private by default</strong>. Approve generating a dedicated revocable QR link to share an online summary (never exposes raw PDF files on disk or private student credentials).
+                </p>
+                <form method="POST" action="{{ url_for('report_share', report_id=report.id) }}">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary fw-semibold">Optional Expiry Date</label>
+                        <input type="date" name="expires_at" class="form-control form-control-sm">
+                    </div>
+                    <button type="submit" class="btn btn-iris-white w-100 fw-semibold">
+                        <i class="bi bi-qr-code me-1"></i>Approve &amp; Generate Report QR
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const inp = document.getElementById('reportShareUrlInput');
+    const btn = document.getElementById('copyReportUrlBtn');
+    if (inp && btn) {
+        btn.addEventListener('click', function () {
+            navigator.clipboard.writeText(inp.value).then(() => {
+                btn.textContent = 'Copied';
+                setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

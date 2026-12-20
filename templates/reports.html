@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Personalised Learning — My Learning Reports{% endblock %}
+{% block page_title %}My Learning Reports{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="badge-iris-glow mb-2"><i class="bi bi-file-earmark-pdf-fill"></i> Professional PDF &amp; QR Sharing</span>
+            <h1 class="h2 fw-bold text-white mb-1">My Learning Reports</h1>
+            <p class="text-secondary small mb-0">
+                Generate formal multi-page PDF progress reports from your real scores, ML topic mastery, and AI Advisor insights. Reports stay private unless you explicitly enable QR sharing.
+            </p>
+        </div>
+        <a href="{{ url_for('ai_advisor') }}" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+            <i class="bi bi-cpu me-1"></i>AI Progress Advisor
+        </a>
+    </div>
+
+    <!-- Generate New Report Form -->
+    <div class="glass-card p-4 mb-4">
+        <h5 class="fw-bold text-white mb-3"><i class="bi bi-plus-circle-fill text-info me-2"></i>Generate New Learning Report</h5>
+        <form method="POST" action="{{ url_for('reports_generate') }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-secondary">Reporting Period</label>
+                    <select name="period_type" id="reportPeriodSelect" class="form-select">
+                        <option value="WEEKLY">Weekly (Last 7 Days)</option>
+                        <option value="MONTHLY">Monthly (Last 30 Days)</option>
+                        <option value="CUSTOM">Custom Date Range</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-secondary">Custom Report Title (Optional)</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g. Mid-Semester ML Progress Report">
+                </div>
+                <div class="col-md-2 custom-date-field d-none">
+                    <label class="form-label small fw-bold text-secondary">Start Date</label>
+                    <input type="date" name="period_start" class="form-control" max="{{ today_iso }}">
+                </div>
+                <div class="col-md-2 custom-date-field d-none">
+                    <label class="form-label small fw-bold text-secondary">End Date</label>
+                    <input type="date" name="period_end" class="form-control" value="{{ today_iso }}" max="{{ today_iso }}">
+                </div>
+                <div class="col-md-auto">
+                    <button type="submit" class="btn btn-iris-white px-4 fw-semibold">
+                        <i class="bi bi-file-earmark-arrow-up me-1"></i>Generate PDF Report
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Stored Reports List -->
+    <div class="glass-card p-4">
+        <h5 class="fw-bold text-white mb-3"><i class="bi bi-archive-fill text-primary me-2"></i>Generated Reports Archive</h5>
+        {% if reports %}
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
+                <thead>
+                    <tr class="text-secondary small text-uppercase">
+                        <th>Report Title</th>
+                        <th>Period</th>
+                        <th>Window</th>
+                        <th>Sharing Status</th>
+                        <th>Created</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reports %}
+                    <tr>
+                        <td>
+                            <div class="fw-bold text-white">{{ r.title }}</div>
+                            <div class="text-secondary" style="font-size: 0.74rem;">
+                                {% if r.snapshot.performance_analysis and r.snapshot.performance_analysis.period_avg_accuracy is not none %}
+                                    Period Accuracy: {{ r.snapshot.performance_analysis.period_avg_accuracy }}%
+                                {% else %}
+                                    Cumulative Accuracy: {{ r.snapshot.performance_analysis.overall_avg_accuracy ~ '%' if r.snapshot.performance_analysis and r.snapshot.performance_analysis.overall_avg_accuracy is not none else 'No attempts yet' }}
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td><span class="badge-glass-pill px-2 py-1">{{ r.period_type }}</span></td>
+                        <td class="small text-secondary">{{ r.period_start }} &rarr; {{ r.period_end }}</td>
+                        <td>
+                            {% if r.is_shared %}
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2">
+                                QR Shared ({{ r.share_views or 0 }} views)
+                            </span>
+                            {% else %}
+                            <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2">Private</span>
+                            {% endif %}
+                        </td>
+                        <td class="small text-secondary">{{ r.created_at.strftime('%d %b %Y') }}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2">
+                                <a href="{{ url_for('report_preview', report_id=r.id) }}" class="btn btn-outline-info btn-sm rounded-pill px-3">
+                                    Preview &amp; QR
+                                </a>
+                                <a href="{{ url_for('report_download', report_id=r.id) }}" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                                    <i class="bi bi-download me-1"></i>PDF
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-secondary small">
+            No learning reports generated yet. Use the form above to build your first multi-page PDF progress report.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const sel = document.getElementById('reportPeriodSelect');
+    const customFields = document.querySelectorAll('.custom-date-field');
+    function syncDates() {
+        const isCustom = sel && sel.value === 'CUSTOM';
+        customFields.forEach(f => f.classList.toggle('d-none', !isCustom));
+    }
+    if (sel) {
+        sel.addEventListener('change', syncDates);
+        syncDates();
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% from 'partials/avatar_render.html' import render_student_avatar %}
+{% block title %}Personalised Learning — Digital Portfolio &amp; QR Sharing{% endblock %}
+{% block page_title %}Digital Portfolio &amp; QR Sharing{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="badge-iris-glow mb-2"><i class="bi bi-qr-code-scan"></i> Secure Digital Identity</span>
+            <h1 class="h2 fw-bold text-white mb-1">My Shareable Learning Portfolio</h1>
+            <p class="text-secondary small mb-0">Generate and control your QR-verified student portfolio. Only explicitly approved sections appear publicly.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('portfolio_privacy') }}" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+                <i class="bi bi-shield-lock me-1"></i>Privacy Settings
+            </a>
+            {% if share.is_active and not share.revoked_at %}
+            <a href="{{ public_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-iris-white px-4 fw-semibold">
+                <i class="bi bi-box-arrow-up-right me-1"></i>Preview Portfolio
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- QR Sharing Card -->
+        <div class="col-lg-5">
+            <div class="glass-card p-4 text-center h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold text-white"><i class="bi bi-qr-code text-info me-2"></i>Portfolio QR Pass</span>
+                        {% if share.is_active and not share.revoked_at %}
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">Active &amp; Scannable</span>
+                        {% else %}
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3">Revoked / Private</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="p-3 bg-white rounded-4 d-inline-block mb-3 shadow">
+                        <img src="{{ url_for('portfolio_qr_png') }}" alt="Student Portfolio QR Code" style="width: 210px; height: 210px; display: block;">
+                    </div>
+
+                    <div class="small text-secondary mb-3">
+                        Views recorded: <strong class="text-white">{{ share.view_count or 0 }}</strong>
+                        {% if share.expires_at %}
+                        &bull; Expires: <strong class="text-warning">{{ share.expires_at.strftime('%d %b %Y') }}</strong>
+                        {% endif %}
+                    </div>
+
+                    <!-- Public URL Box + Copy + Native Share -->
+                    <div class="input-group mb-3">
+                        <input type="text" id="publicPortfolioUrlInput" class="form-control form-control-sm text-secondary" value="{{ public_url }}" readonly>
+                        <button type="button" class="btn btn-outline-primary btn-sm px-3" id="copyPortfolioUrlBtn">
+                            <i class="bi bi-clipboard me-1"></i>Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <a href="{{ url_for('portfolio_qr_png', download=1) }}" class="btn btn-outline-light btn-sm w-100 rounded-pill">
+                                <i class="bi bi-file-earmark-image me-1"></i>Download PNG
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="{{ url_for('portfolio_qr_pdf') }}" class="btn btn-outline-light btn-sm w-100 rounded-pill">
+                                <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF
+                            </a>
+                        </div>
+                        <div class="col-12">
+                            <button type="button" id="nativeSharePortfolioBtn" class="btn btn-outline-info btn-sm w-100 rounded-pill">
+                                <i class="bi bi-share-fill me-1"></i>Share Portfolio Link
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 justify-content-center border-top border-secondary border-opacity-25 pt-3">
+                        <form method="POST" action="{{ url_for('portfolio_regenerate') }}" class="m-0">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-warning btn-sm rounded-pill px-3">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Regenerate Token
+                            </button>
+                        </form>
+                        {% if share.is_active and not share.revoked_at %}
+                        <form method="POST" action="{{ url_for('portfolio_revoke') }}" class="m-0">
+                            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                <i class="bi bi-shield-x me-1"></i>Revoke QR Access
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Public Exposure Audit & Preview Summary -->
+        <div class="col-lg-7">
+            <div class="glass-card p-4 mb-4">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    {{ render_student_avatar(student.full_name, profile, size='lg') }}
+                    <div>
+                        <div class="badge-iris-glow mb-1">Public Portfolio Card Preview</div>
+                        <h4 class="fw-bold text-white mb-0">{{ profile.display_name or student.full_name }}</h4>
+                        <div class="text-info small">{{ profile.headline or 'Personalized Learning Scholar' }}</div>
+                        <div class="text-secondary small mt-1">
+                            {{ profile.college_name or 'College not added' }} &bull; Semester {{ student.current_semester or '—' }}
+                        </div>
+                    </div>
+                </div>
+                <div class="alert bg-dark border border-info border-opacity-25 text-secondary small mb-0">
+                    <i class="bi bi-shield-check text-info me-2"></i>
+                    <strong class="text-white">Zero Private Leakage Guarantee:</strong> Your email (<code class="text-info">{{ student.email }}</code>), roll number, password, raw student ID, and private assignment submissions are <strong>strictly excluded</strong> from public QR endpoints.
+                </div>
+            </div>
+
+            <!-- Granular Privacy Visibility Summary -->
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-white mb-0"><i class="bi bi-eye-fill text-primary me-2"></i>Visible Sections on QR Scan</h5>
+                    <a href="{{ url_for('portfolio_privacy') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">Configure Controls</a>
+                </div>
+                <div class="row g-2">
+                    {% set rules = [
+                        ('Public Profile & Avatar', share.show_public_profile),
+                        ('College / University Name', share.show_college),
+                        ('Academic Details', share.show_academic),
+                        ('Learning Goals', share.show_goals),
+                        ('Technical Skills & Interests', share.show_skills),
+                        ('Projects & Links', share.show_projects),
+                        ('Certifications', share.show_certificates),
+                        ('Progress & Topic Mastery', share.show_progress),
+                        ('Shared Learning Reports', share.show_reports),
+                    ] %}
+                    {% for label, enabled in rules %}
+                    <div class="col-md-6">
+                        <div class="completion-pillar-row">
+                            <span class="small fw-semibold text-white">{{ label }}</span>
+                            {% if enabled %}
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">Visible</span>
+                            {% else %}
+                            <span class="badge bg-secondary-subtle text-secondary rounded-pill">Hidden</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const urlInput = document.getElementById('publicPortfolioUrlInput');
+    const copyBtn = document.getElementById('copyPortfolioUrlBtn');
+    const shareBtn = document.getElementById('nativeSharePortfolioBtn');
+
+    if (copyBtn && urlInput) {
+        copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText(urlInput.value).then(() => {
+                copyBtn.innerHTML = '<i class="bi bi-check2 me-1"></i>Copied';
+                setTimeout(() => { copyBtn.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copy'; }, 2000);
+            });
+        });
+    }
+
+    if (shareBtn && urlInput) {
+        shareBtn.addEventListener('click', async function () {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'My Verified AI Learning Portfolio',
+                        text: 'View my verified academic progress and skills portfolio on Personalised Learning.',
+                        url: urlInput.value
+                    });
+                } catch (e) {}
+            } else if (copyBtn) {
+                copyBtn.click();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
