@@ -56,14 +56,19 @@ def execute(sql, params=()):
 
 
 def ensure_portfolio_schema():
-    """Applies additive tables idempotently from migrations/add_portfolio_advisor_reports.sql."""
+    """Applies additive tables idempotently from migrations/*.sql."""
     from pathlib import Path
-    mig_path = Path(__file__).resolve().parent.parent / 'migrations' / 'add_portfolio_advisor_reports.sql'
-    if not mig_path.exists():
-        return
-    raw_sql = mig_path.read_text(encoding='utf-8')
-    statements = [s.strip() for s in raw_sql.split(';') if s.strip() and not all(line.strip().startswith('--') for line in s.strip().splitlines())]
-    with connection() as conn:
-        with conn.cursor() as cur:
-            for stmt in statements:
-                cur.execute(stmt)
+    mig_dir = Path(__file__).resolve().parent.parent / 'migrations'
+    for fname in ('add_portfolio_advisor_reports.sql', 'add_nova_chatbot.sql'):
+        mig_path = mig_dir / fname
+        if not mig_path.exists():
+            continue
+        raw_sql = mig_path.read_text(encoding='utf-8')
+        statements = [
+            s.strip() for s in raw_sql.split(';')
+            if s.strip() and not all(line.strip().startswith('--') for line in s.strip().splitlines())
+        ]
+        with connection() as conn:
+            with conn.cursor() as cur:
+                for stmt in statements:
+                    cur.execute(stmt)

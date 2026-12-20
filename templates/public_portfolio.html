@@ -1,4 +1,4 @@
-{% from 'partials/avatar_render.html' import render_student_avatar %}
+{% from 'partials/avatar_render.html' import render_student_avatar with context %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nova.css') }}">
 </head>
 <body class="public-portfolio-shell py-4 py-md-5">
 <div class="container" style="max-width: 1020px;">
@@ -237,5 +238,7 @@ new Chart(document.getElementById('pubMasteryChart'), {
 });
 </script>
 {% endif %}
+{% include 'partials/nova_widget.html' %}
+<script src="{{ url_for('static', filename='js/nova.js') }}"></script>
 </body>
 </html>

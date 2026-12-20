@@ -8,6 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/nova.css') }}">
 </head>
 <body class="public-portfolio-shell d-flex align-items-center justify-content-center p-4">
 <div class="glass-card p-4 p-md-5 text-center" style="max-width: 520px;">
@@ -22,5 +23,7 @@
         Return to Personalised Learning
     </a>
 </div>
+{% include 'partials/nova_widget.html' %}
+<script src="{{ url_for('static', filename='js/nova.js') }}"></script>
 </body>
 </html>

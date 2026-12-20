@@ -32,6 +32,11 @@ from utils.advisor_service import (
     generate_advisor_tasks_for_student, confirm_add_advisor_task_to_plan
 )
 from utils.report_pdf import build_report_snapshot, generate_learning_report_pdf
+from utils.nova_service import (
+    PUBLIC_WELCOME, STUDENT_WELCOME, PUBLIC_SUGGESTIONS, STUDENT_SUGGESTIONS,
+    service_metadata, detect_page_context, context_suggestion_for_page,
+    load_student_nova_history, clear_student_nova_history, handle_nova_chat
+)
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -50,9 +55,13 @@ def csrf_token():
     return session['_csrf']
 
 app.jinja_env.globals['csrf_token'] = csrf_token
+app.jinja_env.globals['avatar_map'] = AVATAR_MAP
 
 @app.before_request
 def csrf_guard():
+    if request.endpoint != 'static' and session.get('student_id'):
+        if not db.fetch_one('SELECT id FROM students WHERE id=%s', (session['student_id'],)):
+            session.clear()
     if request.method == 'POST' and request.endpoint not in {'login', 'register', 'lecture_progress'}:
         token = request.form.get('_csrf') or request.headers.get('X-CSRF-Token')
         if not token or token != session.get('_csrf'):
@@ -2275,6 +2284,82 @@ def generate_weekly_report():
     
     flash('Weekly performance report generated with customized insights!', 'success')
     return redirect(url_for('weekly_report'))
+
+
+# ---------------------------------------------------------
+# NOVA — PERSISTENT FLOATING AI CHATBOT API
+# ---------------------------------------------------------
+@app.route('/api/nova/init')
+def nova_init():
+    sid = session.get('student_id')
+    page_path = request.args.get('path', '/')
+    page_ctx = detect_page_context(page_path)
+    meta = service_metadata()
+
+    if sid and db.fetch_one('SELECT id FROM students WHERE id=%s', (sid,)):
+        suggestions = list(STUDENT_SUGGESTIONS)
+        ctx_prompt = context_suggestion_for_page(page_ctx, True)
+        if ctx_prompt and ctx_prompt not in suggestions:
+            suggestions.insert(0, ctx_prompt)
+        history = load_student_nova_history(sid, limit=40)
+        return jsonify({
+            'ok': True,
+            'mode': 'STUDENT_AUTHENTICATED',
+            'page_context': page_ctx,
+            'welcome_message': STUDENT_WELCOME,
+            'suggestions': suggestions[:5],
+            'history': history,
+            'meta': meta,
+        })
+
+    suggestions = list(PUBLIC_SUGGESTIONS)
+    ctx_prompt = context_suggestion_for_page(page_ctx, False)
+    if ctx_prompt and ctx_prompt not in suggestions:
+        suggestions.insert(0, ctx_prompt)
+    return jsonify({
+        'ok': True,
+        'mode': 'PUBLIC_VISITOR',
+        'page_context': page_ctx,
+        'welcome_message': PUBLIC_WELCOME,
+        'suggestions': suggestions[:5],
+        'history': [],
+        'meta': meta,
+    })
+
+
+@app.route('/api/nova/chat', methods=['POST'])
+def nova_chat():
+    sid = session.get('student_id')
+    rl_key = f"nova_chat:{request.remote_addr}:{sid or 'anon'}"
+    if not check_rate_limit(rl_key, max_requests=25, window_seconds=60):
+        return jsonify({
+            'ok': False,
+            'error': 'You are sending messages too quickly. Please wait a minute before trying again.'
+        }), 429
+
+    payload = request.get_json(silent=True) or {}
+    raw_message = payload.get('message', '')
+    page_path = payload.get('path', '/')
+
+    try:
+        res = handle_nova_chat(sid, raw_message, page_path=page_path)
+        return jsonify(res)
+    except ValueError as err:
+        return jsonify({'ok': False, 'error': str(err)}), 400
+    except Exception:
+        return jsonify({
+            'ok': False,
+            'error': 'NOVA encountered a temporary internal issue. Please try again.'
+        }), 500
+
+
+@app.route('/api/nova/clear', methods=['POST'])
+def nova_clear():
+    sid = session.get('student_id')
+    if sid:
+        clear_student_nova_history(sid)
+    return jsonify({'ok': True})
+
 
 # ---------------------------------------------------------
 # ERROR HANDLERS

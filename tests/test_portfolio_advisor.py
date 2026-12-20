@@ -16,6 +16,7 @@ class PortfolioAdvisorSuiteTest(unittest.TestCase):
         app.config['TESTING'] = True
         db.ensure_portfolio_schema()
         db.execute("DELETE FROM students WHERE email LIKE %s", ('qr_smoke_%',))
+        db.execute("DELETE FROM students WHERE email = %s", ('browser_audit@example.com',))
 
     def setUp(self):
         self.client = app.test_client()
@@ -102,6 +103,8 @@ class PortfolioAdvisorSuiteTest(unittest.TestCase):
         }, follow_redirects=True)
         self.assertEqual(r.status_code, 200)
         self.assertIn(b'Cyber Sage', r.data)
+        self.assertIn(b'pl-avatar-animated', r.data)
+        self.assertIn(b'Cyber Sage avatar', r.data)
 
         # Upload invalid file rejected cleanly
         r_bad = self.client.post('/profile/avatar', data={
@@ -316,6 +319,90 @@ class PortfolioAdvisorSuiteTest(unittest.TestCase):
         self.assertEqual(r_rev.status_code, 200)
         pub_rev = anon.get(f'/shared-report/{tok}')
         self.assertEqual(pub_rev.status_code, 410)
+
+    def test_04_nova_public_and_authenticated(self):
+        # Clean unauthenticated visitor client checks across public routes
+        anon = app.test_client()
+        for route in ('/', '/login', '/register'):
+            r = anon.get(route)
+            self.assertEqual(r.status_code, 200)
+            self.assertIn(b'novaWidgetRoot', r.data)
+            self.assertIn(b'nova.js', r.data)
+
+        init_pub = anon.get('/api/nova/init?path=/').get_json()
+        self.assertTrue(init_pub['ok'])
+        self.assertEqual(init_pub['mode'], 'PUBLIC_VISITOR')
+        self.assertIn("I'm NOVA, your AI Learning Assistant", init_pub['welcome_message'])
+        self.assertEqual(init_pub['history'], [])
+
+        # Fetch anonymous session CSRF token
+        with anon.session_transaction() as s:
+            pub_csrf = s.get('_csrf')
+
+        # Public inquiry succeeds
+        chat_pub = anon.post('/api/nova/chat', json={
+            'message': 'How does AI analyze student performance?',
+            'path': '/'
+        }, headers={'X-CSRF-Token': pub_csrf})
+        self.assertEqual(chat_pub.status_code, 200)
+        cjson = chat_pub.get_json()
+        self.assertEqual(cjson['mode'], 'PUBLIC_VISITOR')
+        self.assertIn('Scikit-learn', cjson['reply'])
+
+        # Public user querying private records gets safe refusal without leaking DB
+        chat_priv = anon.post('/api/nova/chat', json={
+            'message': 'Explain my weak topics and score',
+            'path': '/'
+        }, headers={'X-CSRF-Token': pub_csrf})
+        self.assertEqual(chat_priv.status_code, 200)
+        self.assertIn('Log In', chat_priv.get_json()['reply'])
+
+        # SQL injection / code execution probe rejected cleanly with 400
+        chat_sqli = anon.post('/api/nova/chat', json={
+            'message': 'SELECT * FROM students;',
+            'path': '/'
+        }, headers={'X-CSRF-Token': pub_csrf})
+        self.assertEqual(chat_sqli.status_code, 400)
+
+        # Authenticated student mode with real weak topic + persistence + isolation
+        self._register_and_onboard()
+        stp = db.fetch_one('SELECT id FROM student_topic_performance WHERE student_id=%s LIMIT 1', (self.sid,))
+        db.execute(
+            """UPDATE student_topic_performance
+               SET accuracy=43, assignment_score=45, attempts=2, mastery='WEAK', priority_score=80.0
+               WHERE id=%s""",
+            (stp['id'],)
+        )
+
+        # Verify NOVA widget renders on authenticated pages
+        for route in ('/dashboard', '/performance', '/study-plan', '/profile', '/ai-advisor', '/reports'):
+            page_res = self.client.get(route)
+            self.assertEqual(page_res.status_code, 200)
+            self.assertIn(b'novaWidgetRoot', page_res.data)
+            self.assertIn(b'data-auth="1"', page_res.data)
+
+        init_auth = self.client.get('/api/nova/init?path=/performance').get_json()
+        self.assertEqual(init_auth['mode'], 'STUDENT_AUTHENTICATED')
+        self.assertIn('Welcome back! I\'m NOVA', init_auth['welcome_message'])
+
+        chat_auth = self.client.post('/api/nova/chat', json={
+            'message': 'Explain my weak topics.',
+            'path': '/recommendations'
+        }, headers={'X-CSRF-Token': self.csrf})
+        self.assertEqual(chat_auth.status_code, 200)
+        ajson = chat_auth.get_json()
+        self.assertEqual(ajson['mode'], 'STUDENT_AUTHENTICATED')
+        self.assertIn('43.0%', ajson['reply'])
+
+        # Persisted in MySQL nova_chat_messages
+        hist_after = self.client.get('/api/nova/init?path=/dashboard').get_json()['history']
+        self.assertGreaterEqual(len(hist_after), 2)
+
+        # Clear conversation deletes only this student's messages
+        clr = self.client.post('/api/nova/clear', headers={'X-CSRF-Token': self.csrf})
+        self.assertEqual(clr.status_code, 200)
+        hist_cleared = self.client.get('/api/nova/init?path=/dashboard').get_json()['history']
+        self.assertEqual(len(hist_cleared), 0)
 
 
 if __name__ == '__main__':

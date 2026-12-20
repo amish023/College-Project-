@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'partials/avatar_render.html' import render_student_avatar %}
+{% from 'partials/avatar_render.html' import render_student_avatar with context %}
 {% block title %}Personalised Learning — Student Profile &amp; Portfolio Overview{% endblock %}
 {% block page_title %}My Profile{% endblock %}
 
@@ -556,7 +556,7 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}
+{% block scripts %}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const chartFont = { color: '#94A3B8' };

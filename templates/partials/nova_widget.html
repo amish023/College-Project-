@@ -1,0 +1,91 @@
+<!-- Persistent Floating AI Learning Assistant: NOVA -->
+<div id="novaWidgetRoot"
+     class="nova-root"
+     data-init-url="{{ url_for('nova_init') }}"
+     data-chat-url="{{ url_for('nova_chat') }}"
+     data-clear-url="{{ url_for('nova_clear') }}"
+     data-csrf="{{ csrf_token() }}"
+     data-auth="{{ '1' if current_student else '0' }}">
+
+    <!-- Floating Chat Panel -->
+    <section id="novaChatPanel" class="nova-panel" role="dialog" aria-label="NOVA AI Learning Assistant" aria-hidden="true">
+        <!-- Header -->
+        <header class="nova-header">
+            <div class="nova-header-identity">
+                <div class="nova-avatar-badge" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" width="24" height="24">
+                        <circle cx="18" cy="18" r="15" fill="#0D1528" stroke="#38BDF8" stroke-width="1.5"/>
+                        <rect x="9" y="13" width="18" height="9" rx="4.5" fill="#080D1B" stroke="#8B5CF6" stroke-width="1.5"/>
+                        <circle cx="14" cy="17.5" r="1.8" fill="#38BDF8"/>
+                        <circle cx="22" cy="17.5" r="1.8" fill="#38BDF8"/>
+                        <path d="M18 4 V8" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+                        <circle cx="18" cy="4" r="1.8" fill="#A855F7"/>
+                    </svg>
+                </div>
+                <div class="min-width-0">
+                    <div class="nova-header-title">NOVA &ndash; AI Learning Assistant</div>
+                    <div class="nova-header-sub">
+                        <span id="novaStatusIndicator" class="nova-status-pill">Connecting...</span>
+                        <span id="novaEngineLabel" class="text-truncate">Checking status</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nova-header-actions">
+                <button type="button" id="novaClearBtn" class="nova-icon-btn" title="Clear conversation" aria-label="Clear conversation">
+                    <i class="bi bi-trash3"></i>
+                </button>
+                <button type="button" id="novaMinBtn" class="nova-icon-btn" title="Minimize" aria-label="Minimize NOVA">
+                    <i class="bi bi-dash-lg"></i>
+                </button>
+                <button type="button" id="novaCloseBtn" class="nova-icon-btn" title="Close" aria-label="Close NOVA">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Messages -->
+        <div id="novaMessagesFeed" class="nova-messages" aria-live="polite"></div>
+
+        <!-- Inline Error & Retry -->
+        <div id="novaErrorBar" class="nova-error-bar d-none">
+            <span id="novaErrorText">Message could not be sent.</span>
+            <button type="button" id="novaRetryBtn" class="btn btn-outline-light btn-sm py-0 px-2 rounded-pill" style="font-size:0.72rem;">Retry</button>
+        </div>
+
+        <!-- Context-Aware Suggested Prompts -->
+        <div id="novaSuggestionsRow" class="nova-suggestions" aria-label="Suggested questions"></div>
+
+        <!-- Input Bar -->
+        <footer class="nova-footer">
+            <textarea id="novaMessageInput"
+                      class="nova-input"
+                      rows="1"
+                      maxlength="1000"
+                      placeholder="Ask NOVA anything... (Enter to send)"
+                      aria-label="Message NOVA"></textarea>
+            <button type="button" id="novaSendBtn" class="nova-send-btn" title="Send message" aria-label="Send message">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </footer>
+    </section>
+
+    <!-- Floating Circular Launcher -->
+    <button type="button"
+            id="novaLauncherBtn"
+            class="nova-launcher"
+            title="Ask NOVA – AI Learning Assistant"
+            aria-label="Ask NOVA – AI Learning Assistant"
+            aria-expanded="false"
+            aria-controls="novaChatPanel">
+        <span class="nova-launcher-tooltip">Ask NOVA &ndash; AI Learning Assistant</span>
+        <span id="novaOnlineDot" class="nova-online-dot is-offline"></span>
+        <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <circle cx="20" cy="21" r="13" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <rect x="9" y="13" width="22" height="14" rx="7" fill="#080D1B" stroke="#8B5CF6" stroke-width="1.8"/>
+            <circle cx="15.5" cy="20" r="2.2" fill="#38BDF8"/>
+            <circle cx="24.5" cy="20" r="2.2" fill="#38BDF8"/>
+            <path d="M20 5 V12" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="20" cy="5" r="2.2" fill="#A855F7"/>
+        </svg>
+    </button>
+</div>

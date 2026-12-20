@@ -16,6 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <!-- Option C Global Design System -->
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/nova.css') }}" rel="stylesheet">
 </head>
 <body class="futuristic-app">
 
@@ -171,7 +172,7 @@
                     <i class="bi bi-mortarboard-fill me-1"></i>Semester {{ current_student.current_semester or '—' }}
                 </span>
 
-{% from 'partials/avatar_render.html' import render_student_avatar %}
+{% from 'partials/avatar_render.html' import render_student_avatar with context %}
                 <div class="dropdown">
                     <button class="user-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         {{ render_student_avatar(current_student.full_name, current_profile, size='sm') }}
@@ -255,9 +256,12 @@
 
 {% endif %}
 
+{% include 'partials/nova_widget.html' %}
+
 <!-- Bootstrap 5 Bundle JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/nova.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
