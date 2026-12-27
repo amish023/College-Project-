@@ -8,6 +8,12 @@ class Config:
     MYSQL_PASSWORD = os.environ.get('MYSQL_PASSWORD', '')
     MYSQL_DB = os.environ.get('MYSQL_DB', 'personalised_learning')
     MYSQL_DATABASE = os.environ.get('MYSQL_DATABASE', 'personalised_learning')
+    MYSQL_SSL_CA = os.environ.get(
+        'MYSQL_SSL_CA',
+        r'C:\Users\PC World\Downloads\isrgrootx1.pem'
+    )
+    MYSQL_SSL_VERIFY_CERT = True
+    MYSQL_SSL_VERIFY_IDENTITY = True
     MYSQL_CURSORCLASS = 'DictCursor'
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'

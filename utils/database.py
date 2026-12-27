@@ -6,24 +6,37 @@ from flask import has_app_context, current_app
 from config import Config
 
 
+
 @contextmanager
 def connection():
     if has_app_context():
         cfg = current_app.config
     else:
         cfg = Config.__dict__
-        
-    db_name = cfg.get('MYSQL_DB') or cfg.get('MYSQL_DATABASE') or 'personalised_learning'
+
+    db_name = (
+        cfg.get('MYSQL_DB')
+        or cfg.get('MYSQL_DATABASE')
+        or 'personalised_learning'
+    )
+
+    host = cfg.get('MYSQL_HOST', '127.0.0.1')
+    is_remote = host not in ('127.0.0.1', 'localhost')
+
     conn = pymysql.connect(
-        host=cfg.get('MYSQL_HOST', '127.0.0.1'),
+        host=host,
         port=int(cfg.get('MYSQL_PORT', 3306)),
         user=cfg.get('MYSQL_USER', 'root'),
         password=cfg.get('MYSQL_PASSWORD', ''),
         database=db_name,
         cursorclass=pymysql.cursors.DictCursor,
         charset='utf8mb4',
-        autocommit=False
+        autocommit=False,
+        ssl_ca=cfg.get('MYSQL_SSL_CA') if is_remote else None,
+        ssl_verify_cert=cfg.get('MYSQL_SSL_VERIFY_CERT', True) if is_remote else False,
+        ssl_verify_identity=cfg.get('MYSQL_SSL_VERIFY_IDENTITY', True) if is_remote else False
     )
+
     try:
         yield conn
         conn.commit()
@@ -32,6 +45,7 @@ def connection():
         raise
     finally:
         conn.close()
+
 
 
 def fetch_one(sql, params=()):
